@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createWorld, type SeasonInput } from './world';
 import { ensureManager, managerDay } from './manager';
+import { crisis } from './testCrisis';
 import { scandalDay } from './scandal';
 import { autoResolve } from './autoResolve';
 import { costLimit } from './rules';
@@ -57,10 +58,8 @@ describe('설정', () => {
       const w = fresh();
       w.settings = { patience };
       const m = ensureManager(w);
-      const t = w.competitions.eng1.table;
-      Object.keys(t).forEach((c, i) => Object.assign(t[c], { p: 10, pts: 60 - i }));
-      Object.assign(t[LIV], { p: 10, pts: 70 });   // 1위 (신뢰도 소폭 상승)
-      m.confidence = 12;
+      crisis(w, LIV);          // 위기 (꼴찌 · 12연패): 시즌 중 해임은 신뢰도 + 위기가 함께여야
+      m.confidence = 20;       // 이번 달 −8 × 인내심 (엄격 1.3 → 9.6 · 너그러움 0.7 → 14.4)
       w.date = '2025-11-01';
       managerDay(w, createRng(1));
       return !!m.pendingJob;

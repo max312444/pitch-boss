@@ -1,7 +1,9 @@
 // 감독 카드 (구단 메뉴): 계약 · 이사회 신뢰도 · 감독 명성 · 받은 제안 (수락 · 거절) · 다른 구단 제안 받기 · 감독 경력
 // + 새 구단 고르기 창 (경질 · 계약 만료 때, 고를 때까지 진행 멈춤)
 import { useState } from 'react';
-import { confidenceLabel, ensureManager } from '../../engine/manager';
+import { BOND_OK, bondLabel, confidenceLabel, ensureManager, FOLLOW_MAX, followCheck, managerBond, sackRisk } from '../../engine/manager';
+import { clubKo as clubName, playerKo } from '../../data/db';
+import { PosTag } from './bits';
 import { approvalChance, askCooldown, budgetFactor, relationLabel, relationOf, type BoardAsk } from '../../engine/board';
 import { clubRevenue } from '../../engine/finance';
 import { fanMoodLabel, fanMoodOf } from '../../engine/boardEvents';
@@ -20,6 +22,7 @@ export function ManagerCard() {
   const w = useWorld();
   const m = w.manager ?? ensureManager(w);
   const { managerAccept, managerDecline, managerSetOpen } = useGame();
+  const [pick, setPick] = useState<number | null>(null);   // 수락 창을 연 제안
   const left = (Date.parse(m.contract) - Date.parse(w.date)) / (365.25 * 864e5);
   const tone = m.confidence >= 60 ? 'bg-neon' : m.confidence >= 40 ? 'bg-amber' : 'bg-red';
   return (
@@ -36,8 +39,15 @@ export function ManagerCard() {
         <div>
           <div className="mb-1 flex justify-between text-[12px]"><span className="text-lo">이사회 신뢰도</span><span className="font-semibold">{confidenceLabel(m.confidence)} <span className="tnum text-lo">{Math.round(m.confidence)}</span></span></div>
           <div className="h-1.5 overflow-hidden rounded-full bg-ink-700"><div className={`h-full rounded-full ${tone}`} style={{ width: `${m.confidence}%` }} /></div>
-          <div className="mt-1 text-[11px] text-lo">순위가 목표보다 높으면 오르고 낮으면 떨어집니다 · 너무 낮으면 경질</div>
+          <div className="mt-1 text-[11px] text-lo">순위가 목표보다 높으면 오르고 낮으면 떨어집니다</div>
+          <SackRisk />
         </div>
+        {m.pendingMove && (
+          <div className="rounded-lg bg-sky/10 px-3 py-2.5 ring-1 ring-sky/30" data-testid="pending-move">
+            <div className="flex items-center gap-2 font-semibold"><Crest clubId={m.pendingMove.club} size={18} />시즌이 끝나면 {clubKo(m.pendingMove.club)} 감독으로 갑니다</div>
+            <div className="mt-1 text-[11px] text-mid">{m.pendingMove.players.length ? `함께 가는 선수: ${m.pendingMove.players.map((id) => playerKo(id, w.players[id]?.name ?? id)).join(', ')} — 여름 이적시장에 새 구단이 시장가로 영입` : '함께 가는 선수 없음'} · 남은 시즌은 지금 구단을 맡습니다</div>
+          </div>
+        )}
         <FanMood />
         <BoardRelation />
         {m.offers.length > 0 && (
@@ -51,12 +61,13 @@ export function ManagerCard() {
                   <div className="truncate text-[11px] text-lo">{o.kind === 'renew' ? '이사회 제안' : `${compKo(w.clubs[o.club]?.league ?? '')} · 명성 ${w.clubs[o.club]?.reputation ?? '–'}`} · {koDate(o.until).replace(/\s*\(.\)$/, '')}까지</div>
                 </div>
                 <button onClick={() => managerDecline(i)} className="h-8 rounded-md px-3 text-[12px] text-lo ring-1 ring-line hover:text-hi">거절</button>
-                <button onClick={() => managerAccept(i)} className="h-8 rounded-md bg-neon px-3 text-[12px] font-semibold text-ink-950">수락</button>
+                <button onClick={() => (o.kind === 'renew' ? managerAccept(i) : setPick(i))} className="h-8 rounded-md bg-neon px-3 text-[12px] font-semibold text-ink-950">수락</button>
               </div>
             ))}
-            {m.offers.some((o) => o.kind === 'offer') && <div className="text-[11px] text-lo">다른 구단 제안을 수락하면 바로 그 구단으로 옮깁니다. 오래 함께한 선수 중 몇 명이 따라오고 싶어 할 수 있습니다.</div>}
+            {m.offers.some((o) => o.kind === 'offer') && <div className="text-[11px] text-lo">다른 구단 제안을 수락할 때 지금 선수를 최대 {FOLLOW_MAX}명까지 데려가는 조건을 걸 수 있습니다. 시즌 중에 수락하면 시즌이 끝나고 옮깁니다.</div>}
           </div>
         )}
+        {pick != null && m.offers[pick] && <AcceptOffer idx={pick} onClose={() => setPick(null)} accept={managerAccept} />}
         <div>
           <div className="mb-1.5 text-[12px] text-lo">감독 경력</div>
           {[...m.history].reverse().map((h) => (
@@ -155,6 +166,82 @@ export function JobModal() {
               <span className="text-[12px] font-semibold text-neon">맡기</span>
             </button>
           ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** 시즌 중 해임 위험: 단계 · 이유 (엔진 sackRisk 와 같은 규칙) */
+function SackRisk() {
+  const w = useWorld();
+  if (w.manager?.pendingMove) return null;
+  const r = sackRisk(w);
+  const tone = r.level === 'danger' ? 'text-red' : r.level === 'watch' ? 'text-amber' : 'text-neon';
+  const label = r.level === 'danger' ? '해임 위험 높음' : r.level === 'watch' ? '해임 주의' : '해임 걱정 없음';
+  return (
+    <div className="mt-2 text-[11px]" data-testid="sack-risk">
+      <span className={`font-semibold ${tone}`}>{label}</span>
+      {r.reasons.length > 0 && <span className="text-lo"> · {r.reasons.join(' · ')}</span>}
+      <div className="mt-0.5 text-lo">시즌 중 해임: 신뢰도가 낮고 + 강등권 · 목표보다 5계단 아래 · 최근 6경기 승점 4 이하 중 하나 (부임 10경기는 유예)</div>
+    </div>
+  );
+}
+
+/** 다른 구단 제안 수락 창: 데려갈 선수 (최대 FOLLOW_MAX 명) 고르기 · 새 구단이 받아들이는지 미리 보기 */
+function AcceptOffer({ idx, onClose, accept }: { idx: number; onClose: () => void; accept: (i: number, players?: string[]) => import('../../engine/types').GameEvent[] }) {
+  const w = useWorld();
+  const o = w.manager!.offers[idx];
+  const [sel, setSel] = useState<string[]>([]);
+  const [msg, setMsg] = useState<string | null>(null);
+  const squad = w.clubs[w.userClubId].squad.map((id) => w.players[id]).filter((p) => !p.loan)
+    .map((p) => ({ p, bond: managerBond(w, p) })).sort((a, b) => b.bond - a.bond || overall(b.p) - overall(a.p));
+  const check = followCheck(w, o.club, sel);
+  const verdict = (id: string) => followCheck(w, o.club, [id]).items[0];
+  const inSeason = w.competitions[w.clubs[w.userClubId].league]?.fixtures.some((f) => !f.result);
+  const go = (players: string[]) => {
+    const ev = accept(idx, players);
+    const no = ev.find((e) => e.type === 'manager' && e.kind === 'condRefused');
+    if (no && no.type === 'manager') { setMsg(`${clubName(o.club)}가 조건을 받아들이지 않았습니다: ${no.reason ?? ''}`); return; }
+    onClose();
+  };
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-center bg-ink-950/80 p-2 backdrop-blur-sm sm:p-6" onClick={onClose} data-testid="accept-offer">
+      <div className="panel flex max-h-[calc(100dvh-1rem)] w-full max-w-[560px] flex-col overflow-hidden" onClick={(e) => e.stopPropagation()}>
+        <header className="flex items-center gap-3 border-b border-line px-5 py-4">
+          <Crest clubId={o.club} size={28} />
+          <div className="min-w-0 flex-1"><div className="truncate text-[16px] font-semibold">{clubName(o.club)} 감독 제안 수락</div>
+            <div className="text-[12px] text-lo">{inSeason ? '시즌 중이라 이번 시즌이 끝나고 옮깁니다 (그때까지 지금 구단을 맡음)' : '바로 옮깁니다'}</div></div>
+          <button onClick={onClose} className="h-9 rounded-lg px-3 text-[13px] text-mid ring-1 ring-line hover:text-hi">닫기</button>
+        </header>
+        <div className="border-b border-line px-5 py-3 text-[12px] text-mid">
+          선임 조건으로 지금 선수를 최대 {FOLLOW_MAX}명 데려갈 수 있습니다. 감독과 사이가 {BOND_OK} 이상이어야 하고, 새 구단이 수준 · 이적 예산 · 주급 여유를 보고 받아들입니다. 여름 이적시장에 새 구단이 지금 구단에 시장가를 냅니다.
+        </div>
+        <ul className="min-h-0 flex-1 overflow-y-auto px-3 py-2">
+          {squad.map(({ p, bond }) => {
+            const v = verdict(p.id);
+            const on = sel.includes(p.id);
+            const can = v.ok && (on || sel.length < FOLLOW_MAX);
+            return (
+              <li key={p.id}>
+                <label className={`flex items-center gap-3 rounded-lg px-2 py-2 ${can ? 'cursor-pointer hover:bg-ink-850' : 'opacity-50'}`}>
+                  <input type="checkbox" disabled={!can} checked={on} onChange={() => setSel(on ? sel.filter((x) => x !== p.id) : [...sel, p.id])} className="accent-[#39ff14]" />
+                  <PosTag pos={p.pos} />
+                  <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{playerKo(p.id, p.name)} <span className="tnum font-normal text-lo">{overall(p)}</span></span>
+                    <span className="block truncate text-[11px] text-lo">{v.ok ? `시장가 ${money(v.fee)}` : v.why}</span></span>
+                  <span className={`tnum shrink-0 text-right text-[11px] ${bond >= BOND_OK ? 'text-neon' : 'text-lo'}`}>감독과 사이<br />{bondLabel(bond)} {bond}</span>
+                </label>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="space-y-2 border-t border-line px-5 py-3">
+          {sel.length > 0 && <div className={`text-[12px] ${check.ok ? 'text-mid' : 'text-red'}`}>이적료 합계 {money(check.fee)} · 새 구단 이적 예산 {money(check.budget)}{check.why ? ` — ${check.why}` : ''}</div>}
+          {msg && <div className="text-[12px] text-red">{msg}</div>}
+          <div className="flex gap-2">
+            <button onClick={() => go([])} className="h-10 flex-1 rounded-lg text-[13px] text-mid ring-1 ring-line hover:text-hi">조건 없이 수락</button>
+            <button onClick={() => go(sel)} disabled={!sel.length || !check.ok} className="h-10 flex-1 rounded-lg bg-neon text-[13px] font-semibold text-ink-950 disabled:bg-ink-700 disabled:text-lo">{sel.length ? `${sel.length}명 데려가는 조건으로 수락` : '선수를 고르세요'}</button>
+          </div>
         </div>
       </div>
     </div>

@@ -520,10 +520,15 @@ export function aiFreeAgentDay(w: World, rng: Rng): GameEvent[] {
  */
 export function faCleanup(w: World): string[] {
   const out: string[] = [];
+  const leave = (p: PlayerState) => { p.retired = true; p.retiredOn = w.season; delete p.faSince; out.push(p.id); };
   for (const p of Object.values(w.players)) {
-    if (p.clubId || p.retired) continue;
+    if (p.retired) continue;
+    if (p.clubId) { if (p.faSince) delete p.faSince; continue; }   // 팀을 찾았으면 FA 기록 지움
     const age = ageOn(p.birth, w.date), ovr = overall(p);
-    if (age >= 33 || (age >= 22 && ovr < 62) || (age < 22 && (p.potential ?? ovr) < 65)) { p.retired = true; p.retiredOn = w.season; out.push(p.id); }
+    if (age >= 33 || (age >= 22 && ovr < 62) || (age < 22 && (p.potential ?? ovr) < 65)) { leave(p); continue; }
+    // 1년 가까이 (이적시장 두 번) 아무도 데려가지 않은 FA 는 게임 밖 (하부 리그 · 해외) 으로 — 어린 유망주가 끝없이 쌓이지 않게
+    if (!p.faSince) p.faSince = w.date;
+    else if (Date.parse(w.date) - Date.parse(p.faSince) >= 300 * 864e5) leave(p);
   }
   return out;
 }

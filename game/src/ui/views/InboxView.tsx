@@ -207,7 +207,11 @@ export function describe(e: GameEvent, w: World): { tag: string; tone: string; t
         case 'sacked': return { tag: '감독', tone: 'text-red', title: `${c} 감독직에서 경질됐습니다`, body: '새로 맡을 구단을 고르세요' };
         case 'expired': return { tag: '감독', tone: 'text-amber', title: `${c}와 계약이 끝났습니다`, body: '새로 맡을 구단을 고르세요' };
         case 'moved': return { tag: '감독', tone: 'text-neon', title: `${c} 감독으로 부임했습니다`, body: e.from ? `전 구단: ${clubKo(e.from)}` : undefined };
-        case 'follow': return { tag: '감독', tone: 'text-sky', title: `${names} — 감독님을 따라가고 싶어 합니다`, body: `${c} 소속 · 이적시장이 열리면 시장가로 영입을 시도합니다` };
+        case 'follow': return e.deal
+          ? { tag: '감독', tone: 'text-sky', title: `${names} — 선임 조건대로 함께 갑니다`, body: `${c} 소속 · 이적시장이 열리면 새 구단이 시장가로 영입합니다` }
+          : { tag: '감독', tone: 'text-sky', title: `${names} — 감독님을 따라가고 싶어 합니다`, body: `${c} 소속 · 이적시장이 열리면 시장가로 영입을 시도합니다` };
+        case 'agreed': return { tag: '감독', tone: 'text-sky', title: `${c}와 감독 계약에 합의했습니다 — 시즌이 끝나면 옮깁니다`, body: `${names ? `함께 가는 선수: ${names} · ` : ''}소식이 알려져 지금 구단 이사회 · 팬들이 서운해합니다. 남은 시즌은 끝까지 맡습니다` };
+        case 'condRefused': return { tag: '감독', tone: 'text-amber', title: `${c}가 선임 조건을 받아들이지 않았습니다`, body: e.reason };
         case 'followDone': return { tag: '이적', tone: 'text-neon', title: `${names}이(가) 감독님을 따라 ${clubKo(w.userClubId)}에 합류했습니다`, body: `이적료 ${money(e.fee ?? 0)}` };
         case 'followFail': return { tag: '이적', tone: 'text-amber', title: `${names} 영입 무산`, body: `이적료 ${money(e.fee ?? 0)} · 예산 또는 재정 규정 때문에 데려올 수 없었습니다` };
       }

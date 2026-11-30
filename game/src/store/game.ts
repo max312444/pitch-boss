@@ -300,7 +300,8 @@ interface GameStore {
   /** 훈련 초점 · 강도 */
   setTraining(t: Partial<Training>): void;
   /** 감독: 제안 수락 · 거절 · 새 구단 고르기 · 다른 구단 제안 받기 */
-  managerAccept(idx: number): void;
+  /** 감독 제안 수락 (players: 선임 조건으로 데려갈 선수). 결과 소식을 돌려줌 (조건 거절이면 condRefused) */
+  managerAccept(idx: number, players?: string[]): GameEvent[];
   managerDecline(idx: number): void;
   managerChoose(club: string): void;
   managerSetOpen(open: boolean): void;
@@ -699,15 +700,18 @@ export const useGame = create<GameStore>((set, get) => {
       bump();
     },
 
-    managerAccept(idx) {
+    managerAccept(idx, players = []) {
       const w = get().world;
-      if (!w) return;
+      if (!w) return [];
       const rng = createRng((w.rng ^ 0x77) >>> 0);
-      w.inbox.push(...acceptOffer(w, idx, rng));
+      const ev = acceptOffer(w, idx, rng, players);
+      if (ev.some((e) => e.type === 'manager' && e.kind === 'condRefused')) return ev;   // 조건 거절: 제안은 그대로, 받은편지함에 넣지 않음
+      w.inbox.push(...ev);
       w.rng = rng.state();
       registerGeneratedNames({ ...w.players, ...Object.fromEntries((w.academy?.players ?? []).map((x) => [x.id, x])) });
       autosave(w);
       bump();
+      return ev;
     },
     managerDecline(idx) {
       const w = get().world;

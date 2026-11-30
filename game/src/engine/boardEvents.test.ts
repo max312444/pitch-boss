@@ -5,6 +5,7 @@ import path from 'node:path';
 import { createWorld, type SeasonInput } from './world';
 import { boardEventDay, fanMoodOf, resolveBoardEvent } from './boardEvents';
 import { ensureManager, managerDay } from './manager';
+import { crisis } from './testCrisis';
 import { relationOf } from './board';
 import { overall } from './ratings';
 import { createRng } from './rng';
@@ -115,14 +116,12 @@ describe('팬 여론 · 이사회 이벤트', () => {
     expect(relationOf(w)).toBe(r0 - 6);
   });
 
-  it('팬 여론이 높으면 신뢰도 12.5 에서도 경질되지 않는다 (보통은 경질)', () => {
+  it('팬 여론이 높으면 위기 (꼴찌 · 연패) 에 신뢰도 12 에서도 경질되지 않는다 (보통은 경질)', () => {
     const run = (fan: number) => {
       const w = fresh();
       const m = ensureManager(w);
-      const t = w.competitions.eng1.table;
-      Object.keys(t).forEach((c, i) => Object.assign(t[c], { p: 10, pts: 60 - i }));
-      Object.assign(t[LIV], { p: 10, pts: 70 });   // 1위라 신뢰도는 그대로
-      m.confidence = 8; m.fanMood = fan;   // 1위라 이번 달 +4.5 → 12.5
+      crisis(w, LIV);                      // 꼴찌 · 12연패 → 이번 달 −8
+      m.confidence = 20; m.fanMood = fan;  // 20 − 8 = 12: 보통 경질선 15 아래, 팬 여론 높으면 경질선 10
       w.date = '2025-11-01';
       managerDay(w, createRng(1));
       return !!m.pendingJob;

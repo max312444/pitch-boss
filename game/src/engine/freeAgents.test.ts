@@ -58,4 +58,21 @@ describe('임대 선수 방출', () => {
     expect(w.clubs[b].squad).not.toContain(p.id);
     expect(w.clubs[a].loanedOut).not.toContain(p.id);
   });
+
+  it('1년 가까이 (이적시장 두 번) 아무도 안 데려간 FA 는 유망주라도 게임 밖으로 · 팀을 찾으면 기록이 지워진다', () => {
+    const w = createWorld(load('2025-26', ['eng1']), LIV, 5);
+    const c = Object.values(w.clubs).find((x) => x.id !== LIV)!;
+    const [young, signed] = c.squad.map((id) => w.players[id]).slice(-2);
+    for (const p of [young, signed]) { releasePlayer(w, p); p.birth = '2006-01-01'; p.potential = 80; }
+    w.date = '2025-09-01'; faCleanup(w);                 // 여름 마감: 처음 확인
+    expect(young.retired).toBeFalsy();
+    expect(young.faSince).toBe('2025-09-01');
+    signed.clubId = c.id; c.squad.push(signed.id);         // 한 명은 팀을 찾음
+    w.date = '2026-02-02'; faCleanup(w);                 // 겨울 마감: 아직 (5개월)
+    expect(young.retired).toBeFalsy();
+    expect(signed.faSince).toBeUndefined();
+    w.date = '2026-09-01'; faCleanup(w);                 // 다음 여름 마감: 1년 → 게임 밖
+    expect(young.retired).toBe(true);
+    expect(signed.retired).toBeFalsy();
+  });
 });

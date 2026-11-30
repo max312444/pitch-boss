@@ -8,6 +8,7 @@ import { completeTransfer, wageDemand } from './transfer';
 import { currentAsData, MY_YOUTH, myStart, newMyClubId, setupMyClub, squadNeeds, swapInput, weakestClub, type MyClubState } from './myclub';
 import { overall } from './ratings';
 import { ensureManager, managerDay, managerNewSeason } from './manager';
+import { crisis } from './testCrisis';
 import { createRng } from './rng';
 import { posGroup } from '../data/rating';
 import type { ClubSeasonFile, LeagueSeasonFile } from '../data/types';
@@ -76,7 +77,7 @@ describe('나의 구단 만들기', () => {
     const m = ensureManager(w);
     // 시즌 중: 신뢰도 바닥 · 11월 1일 · 꼴찌
     w.date = '2025-11-01';
-    for (const r of Object.values(w.competitions.eng1.table)) r.p = 10;
+    crisis(w, w.userClubId);   // 꼴찌 · 12연패
     m.confidence = 0;
     managerDay(w, createRng(1));
     expect(m.pendingJob).toBeUndefined();
@@ -90,7 +91,7 @@ describe('나의 구단 만들기', () => {
     const w2 = createWorld(load('2025-26', ['eng1']), w.competitions.eng1 && Object.keys(w.competitions.eng1.table).find((id) => id !== w.userClubId)!, 23);
     const m2 = ensureManager(w2);
     w2.date = '2025-11-01';
-    for (const r of Object.values(w2.competitions.eng1.table)) r.p = 10;
+    crisis(w2, w2.userClubId);
     m2.confidence = 0;
     managerDay(w2, createRng(1));
     expect(m2.pendingJob?.reason).toBe('sacked');

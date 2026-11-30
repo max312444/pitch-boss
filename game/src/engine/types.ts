@@ -90,6 +90,8 @@ export interface PlayerState {
   unhappy?: boolean;   // 출전 시간 불만 알림을 보냈는지
   /** 호칭 판정용 시즌 행동 기록 */
   tlog?: import('./traits').TraitLog;
+  /** 무소속 (FA) 으로 처음 확인된 날 (이적시장 마감 정리, transfer.ts faCleanup). 1년 가까이 팀이 없으면 게임 밖으로 */
+  faSince?: string;
   /** 마지막 이적료 (먹튀 판정) */
   lastFee?: number;
   /** 바이아웃 금액 (0 = 없음) · 정한 구단 (구단이 바뀌면 새로 정함, clauses.ts) */
@@ -285,7 +287,7 @@ export type GameEvent =
   | { type: 'press'; date: string; kind: 'pre' | 'post' | 'free'; opp?: string }
   /** 이사회 이벤트 (선택지) · 구단주 교체 */
   | { type: 'board'; date: string; kind: import('./boardEvents').BoardEventKind | 'ownerRich' | 'ownerCut'; player?: string }
-  | { type: 'manager'; date: string; kind: 'offer' | 'renew' | 'norenew' | 'renewed' | 'sacked' | 'expired' | 'moved' | 'follow' | 'followDone' | 'followFail'; club: string; from?: string; years?: number; players?: string[]; fee?: number }
+  | { type: 'manager'; date: string; kind: 'offer' | 'renew' | 'norenew' | 'renewed' | 'sacked' | 'expired' | 'moved' | 'follow' | 'followDone' | 'followFail' | 'agreed' | 'condRefused'; club: string; from?: string; years?: number; players?: string[]; fee?: number; /** 선임 조건으로 약속된 영입 */ deal?: boolean; /** 조건 거절 이유 */ reason?: string }
   | { type: 'transfer'; date: string; player: string; from: string | null; to: string; fee: number; user: boolean }
   | { type: 'offer'; date: string; player: string; from: string; fee: number; /** 우리 선수가 먼저 그 구단에 연락해서 온 제안 (이적 어필) */ appeal?: boolean }
   /** 다른 구단이 내 선수의 바이아웃을 내고 데려감 */

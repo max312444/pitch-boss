@@ -1,4 +1,8 @@
 // 감독 (사용자): 계약 · 이사회 신뢰도 · 재계약 · 다른 구단 제안 (러브콜) · 경질 · 구단 이동 · 따라오는 선수
+//  - 시즌 중 다른 구단 제안 수락 = 사전 합의: 시즌 끝까지 지금 구단을 맡고 새 시즌에 옮긴다 (소식이 알려져 이사회 관계 · 팬 여론 조금 ↓)
+//  - 선임 조건: 지금 구단 선수 최대 3명을 데려가는 조건 (감독과 사이 60 이상 · 새 구단 수준 · 예산 · 주급 여유). 새 구단이 여름에 시장가로 사 온다
+//  - 시즌 중 경질: 신뢰도가 낮은 것만으로는 안 되고 위기 (강등권 · 목표보다 5위 이상 아래 · 최근 6경기 승점 4 이하) 가 함께여야. 부임 10경기는 유예
+//  - 다른 구단 제안: 감독을 바꾸고 싶은 구단만 (자기 목표보다 4위 이상 아래 · 강등권 · 봄에 목표 못 미침)
 //  - 감독 연봉은 다루지 않는다
 //  - 실업 상태는 없다: 경질 · 계약 만료 · 재계약 거절이면 갈 수 있는 구단 몇 곳 중 하나를 고른다 (pendingJob)
 import { patienceOf } from './gameSettings';
@@ -56,8 +60,12 @@ export interface ManagerState {
   dropSeason?: string;
   /** 새 구단을 골라야 함 (계속 진행 막음) */
   pendingJob?: { reason: 'sacked' | 'expired' | 'declined'; clubs: string[] };
-  /** 감독을 따라 이적하고 싶어 하는 선수 (다음 이적시장에 처리) */
-  followers?: { player: string; from: string; to: string; until: string }[];
+  /** 감독을 따라 이적하고 싶어 하는 선수 (다음 이적시장에 처리). deal: 선임 조건으로 새 구단이 약속한 영입 */
+  followers?: { player: string; from: string; to: string; until: string; deal?: boolean }[];
+  /** 시즌 중 수락한 다른 구단 (시즌이 끝나면 이동) · 데려갈 선수 */
+  pendingMove?: { club: string; date: string; players: string[] };
+  /** 목표보다 5위 이상 못 미친 마지막 시즌 (두 시즌 연속이면 경질) */
+  missSeason?: string;
 }
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -115,8 +123,102 @@ export function jobOffers(w: World, rng: Rng, n = 3): string[] {
   return shuffle(rng, candidates(w, 0, 100, ex)).slice(0, n);
 }
 
+/** 선임 조건으로 데려갈 수 있는 최대 인원 */
+export const FOLLOW_MAX = 3;
+/** 데려가려면 감독과 이 정도 사이여야 한다 */
+export const BOND_OK = 60;
+
+/** 감독과 선수 사이 (0~100): 함께한 시즌 · 출전 기회 · 사기 · 충성도, 벤치 연속 · 불만은 깎임 */
+export function managerBond(w: World, p: PlayerState): number {
+  const m = w.manager;
+  if (!m || p.clubId !== w.userClubId) return 0;
+  const since = m.since.slice(0, 4);
+  // 함께한 시즌: 감독 부임 뒤 이 구단에서 뛴 지난 시즌 + 이번 시즌
+  const past = p.career.filter((c) => c.club === w.userClubId && c.season.slice(0, 4) >= since && c.season !== w.season && (c.apps + (c.cupApps ?? 0)) > 0).length;
+  const together = Math.min(25, past * 10 + 5);
+  const played = Object.values(w.competitions[w.clubs[w.userClubId].league]?.table ?? {}).find((r) => r.club === w.userClubId)?.p ?? 0;
+  const share = played ? Math.min(1, (p.stats.apps + p.stats.subApps * 0.5) / played) : 0.5;
+  const v = 30 + together + share * 20 + (p.morale - 50) * 0.3 + (p.loyalty - 50) * 0.25 - (p.unhappy ? 15 : 0) - Math.min(10, p.benchStreak * 1.5);
+  return Math.round(clamp(v, 0, 100));
+}
+export const bondLabel = (v: number) => (v >= 80 ? '매우 가까움' : v >= BOND_OK ? '가까움' : v >= 40 ? '보통' : '서먹함');
+
+export interface FollowCheck { ok: boolean; fee: number; wage: number; budget: number; items: { id: string; ok: boolean; fee: number; why?: string }[]; why?: string }
+/** 선임 조건 (데려갈 선수) 을 새 구단이 받아들일지: 선수마다 (사이 · 수준 · 나이 · 임대) + 합계 (이적 예산 · 주급 여유) */
+export function followCheck(w: World, club: string, ids: string[]): FollowCheck {
+  const bar = strength(w, club) - 8;
+  const items = ids.map((id) => {
+    const p = w.players[id];
+    const fee = Math.round(marketValue(w, p) / 1e5) * 1e5;
+    const why = p.clubId !== w.userClubId ? '지금 우리 선수가 아님'
+      : p.loan || p.precontract ? '임대 · 사전 계약 선수'
+      : ageOn(p.birth, w.date) > 33 ? '나이가 많아 새 구단이 원하지 않음'
+      : managerBond(w, p) < BOND_OK ? `감독과 사이가 아직 ${bondLabel(managerBond(w, p))} (${BOND_OK} 이상 필요)`
+      : overall(p) < bar ? '새 구단 수준에 못 미친다고 봄' : undefined;
+    return { id, ok: !why, fee, ...(why ? { why } : {}) };
+  });
+  const fee = items.reduce((a, x) => a + x.fee, 0);
+  const wage = ids.reduce((a, id) => a + Math.max(w.players[id].wage, Math.round(wageDemand(w, w.players[id]) * 0.9 / 500) * 500), 0);
+  const budget = w.clubs[club].finance.transferBudget;
+  const why = ids.length > FOLLOW_MAX ? `최대 ${FOLLOW_MAX}명까지`
+    : fee > budget ? '이적료 합계가 새 구단 이적 예산을 넘음'
+    : !canAfford(w, club, fee, wage, 3) ? '새 구단 주급 여유 · 재정 규정을 넘음' : undefined;
+  return { ok: !why && items.every((x) => x.ok), fee, wage, budget, items, ...(why ? { why } : {}) };
+}
+
+/** 지금 시즌이 진행 중인가 (내 리그 경기가 남음) */
+const inSeason = (w: World) => !!w.competitions[w.clubs[w.userClubId].league]?.fixtures.some((f) => !f.result);
+
+/** 이번 시즌 이 감독이 지휘한 리그 경기 · 최근 6경기 승점 */
+function recentLeague(w: World, club: string, since: string) {
+  const fx = (w.competitions[w.clubs[club].league]?.fixtures ?? []).filter((f) => f.result && (f.home === club || f.away === club)).sort((a, b) => a.date.localeCompare(b.date));
+  const pts = (f: (typeof fx)[number]) => { const r = f.result!; const [g, o] = f.home === club ? [r.homeGoals, r.awayGoals] : [r.awayGoals, r.homeGoals]; return g > o ? 3 : g === o ? 1 : 0; };
+  const last6 = fx.slice(-6);
+  return { under: fx.filter((f) => f.date >= since).length, form: last6.reduce((a, f) => a + pts(f), 0), n6: last6.length };
+}
+
+/** 시즌 중 해임 위험 (화면 · 판정 같은 규칙): 신뢰도가 낮고 + 위기가 하나라도 있으면 위험. 부임 10경기 유예 */
+export function sackRisk(w: World): { level: 'safe' | 'watch' | 'danger'; reasons: string[] } {
+  const m = ensureManager(w);
+  if (ownClub(w) || w.intl) return { level: 'safe', reasons: ['내가 만든 구단'] };
+  const club = w.clubs[w.userClubId];
+  const table = w.competitions[club.league] ? sortTable(w.competitions[club.league].table) : [];
+  const pos = table.findIndex((r) => r.club === club.id) + 1;
+  const n = table.length;
+  const target = boardTarget(w);
+  const nat = nationOf(club.league);
+  const rule = nat ? pairRule(nat, w.season) : null;
+  const down = levelOf(club.league) === 1 ? rule?.topDown ?? 3 : rule?.secondDown ?? 3;
+  const { under, form, n6 } = recentLeague(w, club.id, m.since);
+  const reasons: string[] = [];
+  const played = table.find((r) => r.club === club.id)?.p ?? 0;   // 3경기도 안 치렀으면 순위로 판단하지 않음
+  if (played >= 3 && pos > 0 && pos > n - down) reasons.push(`강등권 (${pos}위)`);
+  if (played >= 3 && pos > 0 && pos - target >= 5) reasons.push(`목표 ${target}위보다 ${pos - target}계단 아래`);
+  if (n6 >= 6 && form <= 4) reasons.push(`최근 6경기 승점 ${form}`);
+  const pat = patienceOf(w);
+  const line = pat.mid - ((m.fanMood ?? 60) >= 70 ? 5 : 0);
+  if (under < 10) return { level: reasons.length ? 'watch' : 'safe', reasons: [...reasons, `부임 초기 (${under}/10경기 유예)`] };
+  if (m.confidence < line && reasons.length) return { level: 'danger', reasons };
+  if (m.confidence < line + 15 && reasons.length) return { level: 'watch', reasons };
+  return { level: 'safe', reasons };
+}
+
+/** 감독을 바꾸고 싶은 구단인가 (다른 구단 제안이 오는 구단): 자기 목표보다 4계단 이상 아래 · 강등권, 봄 (3월~) 이면 목표 못 미침 */
+function wantsChange(w: World, club: string, mon: number): boolean {
+  const lg = w.clubs[club].league;
+  const table = w.competitions[lg] ? sortTable(w.competitions[lg].table) : [];
+  if (!table.some((r) => r.p >= 8)) return false;
+  const pos = table.findIndex((r) => r.club === club) + 1;
+  if (pos <= 0) return false;
+  const target = boardTarget(w, club);
+  const nat = nationOf(lg);
+  const rule = nat ? pairRule(nat, w.season) : null;
+  const down = levelOf(lg) === 1 ? rule?.topDown ?? 3 : rule?.secondDown ?? 3;
+  return pos - target >= 4 || pos > table.length - down || (mon >= 3 && mon <= 5 && pos > target);
+}
+
 /** 감독 이동: 사용자 구단을 바꾼다 (선발 · 협상 · 제안 정리) + 따라오고 싶은 선수 */
-export function moveTo(w: World, club: string, why: ManagerStint['why'], rng: Rng): GameEvent[] {
+export function moveTo(w: World, club: string, why: ManagerStint['why'], rng: Rng, chosen?: string[]): GameEvent[] {
   const m = ensureManager(w);
   const old = w.userClubId;
   const events: GameEvent[] = [];
@@ -124,8 +226,14 @@ export function moveTo(w: World, club: string, why: ManagerStint['why'], rng: Rn
   const cur = m.history.find((h) => h.to === null);
   if (cur) { cur.to = w.date; cur.why = why; }
   m.history.push({ club, from: w.date, to: null });
-  // 따라오고 싶은 선수: 1시즌 넘게 함께한 · 충성도 높은 · 32세 이하 · 새 구단 수준에 맞는 선수 (최대 2명, 반반 확률)
-  if (tenure >= 300) {
+  // 선임 조건으로 데려가는 선수: 새 구단이 약속한 영입 (이적시장이 열리면 시장가로)
+  const deal = (chosen ?? []).map((id) => w.players[id]).filter((p) => p && !p.retired && p.clubId === old);
+  if (deal.length) {
+    m.followers = [...(m.followers ?? []), ...deal.map((p) => ({ player: p.id, from: old, to: club, until: addDays(w.date, 240), deal: true }))];
+    events.push({ type: 'manager', date: w.date, kind: 'follow', club: old, players: deal.map((p) => p.id), deal: true });
+  }
+  // 따라오고 싶은 선수: 1시즌 넘게 함께한 · 충성도 높은 · 32세 이하 · 새 구단 수준에 맞는 선수 (최대 2명, 반반 확률) — 조건을 걸지 않았을 때만
+  else if (tenure >= 300) {
     const bar = strength(w, club) - 4;
     const fans = w.clubs[old].squad.map((id) => w.players[id])
       .filter((p) => !p.loan && !p.precontract && p.loyalty >= 70 && ageOn(p.birth, w.date) <= 32 && overall(p) >= bar && p.stats.apps + p.stats.subApps + p.career.filter((c) => c.club === old).reduce((s, c) => s + c.apps, 0) >= 20)
@@ -156,6 +264,8 @@ export function moveTo(w: World, club: string, why: ManagerStint['why'], rng: Rn
   m.offers = [];
   m.renewal = undefined;
   m.sackAtEnd = false;
+  m.pendingMove = undefined;
+  m.missSeason = undefined;
   m.dropSeason = undefined;   // 2부 강등권 연속 판정은 새 구단에서 처음부터
   delete w.clubs[club].ledger;   // 예전에 맡았던 구단으로 돌아와도 그때 장부 (매출 기준 · 수입 합계) 를 다시 쓰지 않게
   m.pendingJob = undefined;
@@ -179,7 +289,7 @@ function followerDay(w: World): GameEvent[] {
     const wage = Math.max(p.wage, Math.round(wageDemand(w, p) * 0.9 / 500) * 500);
     if (!canAfford(w, f.to, fee, wage, 3)) { events.push({ type: 'manager', date: w.date, kind: 'followFail', club: f.from, players: [p.id], fee }); continue; }
     events.push(completeTransfer(w, p, f.to, fee, wage, 3));
-    events.push({ type: 'manager', date: w.date, kind: 'followDone', club: f.from, players: [p.id], fee });
+    events.push({ type: 'manager', date: w.date, kind: 'followDone', club: f.from, players: [p.id], fee, ...(f.deal ? { deal: true } : {}) });
   }
   m.followers = left;
   return events;
@@ -192,6 +302,7 @@ export const ownClub = (w: World) => !!w.myClub && w.userClubId === w.myClub.id;
 export function managerDay(w: World, rng: Rng): GameEvent[] {
   const m = ensureManager(w);
   if (m.pendingJob) return [];
+  if (m.pendingMove) return followerDay(w);   // 시즌 끝에 옮기기로 합의: 남은 시즌 지휘만 (제안 · 재계약 · 시즌 중 경질 없음)
   const events: GameEvent[] = [];
   const d = w.date, day = d.slice(8), mon = +d.slice(5, 7);
   const club = w.clubs[w.userClubId];
@@ -206,12 +317,15 @@ export function managerDay(w: World, rng: Rng): GameEvent[] {
     const pat = patienceOf(w);   // 설정: 이사회 인내심
     const dlt = clamp((target - pos) * 1.5, -8, 6) + (club.finance.balance < 0 ? -3 : 0);
     m.confidence = clamp(m.confidence + (dlt < 0 ? dlt * pat.drop : dlt), 0, 100);
-    // 시즌 중 경질 (10월 ~ 4월, 신뢰도 15 미만)
-    // 팬 여론이 높으면 (70+) 이사회가 쉽게 경질하지 못한다
-    if (!ownClub(w) && m.confidence < pat.mid - ((m.fanMood ?? 60) >= 70 ? 5 : 0) && (mon >= 10 || mon <= 4)) {
+    // 시즌 중 경질 (10월 ~ 4월): 신뢰도가 경질선 아래 + 위기 (강등권 · 목표보다 5계단↓ · 최근 6경기 승점 4↓), 부임 10경기는 유예
+    // 팬 여론이 높으면 (70+) 이사회가 쉽게 경질하지 못한다 (sackRisk)
+    const risk = sackRisk(w);
+    if (!ownClub(w) && risk.level === 'danger' && (mon >= 10 || mon <= 4)) {
+      m.sackWhy = risk.reasons.join(' · ');
       m.pendingJob = { reason: 'sacked', clubs: jobOffers(w, rng) };
       m.reputation = clamp(m.reputation - 4, 20, 99);
-      events.push({ type: 'manager', date: d, kind: 'sacked', club: club.id });
+      events.push({ type: 'manager', date: d, kind: 'sacked', club: club.id }, { type: 'info', date: d, text: `이사회: 신뢰가 바닥난 데다 ${m.sackWhy} — 시즌 중 경질을 결정했습니다` });
+      m.sackWhy = undefined;
       return events;
     }
   }
@@ -235,7 +349,8 @@ export function managerDay(w: World, rng: Rng): GameEvent[] {
     const good = started && pos > 0 && pos < boardTarget(w);
     const p = 0.03 + (lastYear ? 0.1 : 0) + (m.open ? 0.15 : 0) + (good ? 0.05 : 0) + (m.reputation > club.reputation + 3 ? 0.05 : 0);
     if (rng.chance(p)) {
-      const pool = candidates(w, m.reputation - 10, m.reputation + 6, [club.id, ...m.offers.map((o) => o.club)]);
+      // 감독을 바꾸고 싶은 구단만 (명성이 감독 명성 근처)
+      const pool = candidates(w, m.reputation - 12, m.reputation + 6, [club.id, ...m.offers.map((o) => o.club)]).filter((c) => wantsChange(w, c, mon));
       if (pool.length) {
         const pick = rng.pick(pool);
         m.offers.push({ club: pick, date: d, until: addDays(d, 21), kind: 'offer', years: 3 });
@@ -253,8 +368,9 @@ export function managerDay(w: World, rng: Rng): GameEvent[] {
   return events;
 }
 
-/** 제안 수락: 재계약이면 계약 연장, 다른 구단이면 그 자리에서 이동 */
-export function acceptOffer(w: World, idx: number, rng: Rng): GameEvent[] {
+/** 제안 수락: 재계약이면 계약 연장. 다른 구단이면 시즌 중엔 사전 합의 (시즌 끝에 이동), 시즌 밖이면 바로 이동.
+ *  players: 선임 조건으로 데려갈 선수 (새 구단이 받아들이지 않으면 수락되지 않고 이유를 돌려줌) */
+export function acceptOffer(w: World, idx: number, rng: Rng, players: string[] = []): GameEvent[] {
   const m = ensureManager(w);
   const o = m.offers[idx];
   if (!o) return [];
@@ -264,7 +380,18 @@ export function acceptOffer(w: World, idx: number, rng: Rng): GameEvent[] {
     m.offers.splice(idx, 1);
     return [{ type: 'manager', date: w.date, kind: 'renewed', club: w.userClubId, years: o.years }];
   }
-  return moveTo(w, o.club, 'offer', rng);
+  if (players.length) {
+    const fc = followCheck(w, o.club, players);
+    if (!fc.ok) return [{ type: 'manager', date: w.date, kind: 'condRefused', club: o.club, players: fc.items.filter((x) => !x.ok).map((x) => x.id), reason: fc.why ?? fc.items.find((x) => !x.ok)?.why }];
+  }
+  if (inSeason(w)) {
+    m.pendingMove = { club: o.club, date: w.date, players };
+    m.offers = [];
+    m.relation = clamp((m.relation ?? 55) - 8, 0, 100);   // 떠난다는 소식: 이사회 · 팬이 서운해한다
+    m.fanMood = clamp((m.fanMood ?? 55) - 6, 0, 100);
+    return [{ type: 'manager', date: w.date, kind: 'agreed', club: o.club, players }];
+  }
+  return moveTo(w, o.club, 'offer', rng, players);
 }
 
 export function declineOffer(w: World, idx: number) {
@@ -315,7 +442,12 @@ export function managerSeasonEnd(w: World, recs: SeasonRecord[]): { titles: numb
   // 처음 2부 강등권 (관계가 괜찮으면): 이사회가 마지막 기회를 준다 — 신뢰도를 시즌 중 경질선 조금 위로, 다음 시즌 성적이 안 나오면 시즌 중에도 경질
   if (dropped && !m.sackAtEnd) m.confidence = Math.max(m.confidence, patienceOf(w).mid + 10);
   if (dropped) m.dropSeason = w.season;
-  if (m.confidence < patienceOf(w).end && !(dropped && m.dropSeason === w.season && !m.sackAtEnd)) sack('이사회 신뢰가 바닥나 시즌이 끝나고 경질됐습니다');
+  // 목표보다 5계단 이상 아래로 두 시즌 연속 → 경질 (우승이 있으면 봐줌)
+  const missed = pos - target >= 5;
+  if (missed && !titles && m.missSeason === prevSeason) sack(`두 시즌 연속 목표 (${target}위) 에 크게 못 미쳤습니다 (${pos}위)`);
+  m.missSeason = missed ? w.season : undefined;
+  // 신뢰 바닥: 이번 시즌 우승 (리그 · 컵 · 유럽) 이 있으면 이사회가 한 번 더 기회를 준다
+  if (m.confidence < patienceOf(w).end && !titles && !(dropped && m.dropSeason === w.season && !m.sackAtEnd)) sack('이사회 신뢰가 바닥나 시즌이 끝나고 경질됐습니다');
   if (ownerGoalSeasonEnd(w, recs)) { m.sackAtEnd = true; m.sackWhy ??= '구단주 조건을 채우지 못해 해임됐습니다'; }   // 투자 인수: 구단주 조건 실패 → 해임
   return { titles, relegated, met: pos <= target };
 }
@@ -324,6 +456,12 @@ export function managerSeasonEnd(w: World, recs: SeasonRecord[]): { titles: numb
 export function managerNewSeason(w: World, rng: Rng): GameEvent[] {
   if (w.intl) return [];
   const m = ensureManager(w);
+  if (m.pendingMove) {   // 시즌 중 합의한 구단으로 (경질 · 계약 만료보다 먼저)
+    const pm = m.pendingMove;
+    m.pendingMove = undefined;
+    m.sackAtEnd = false; m.sackWhy = undefined;
+    return moveTo(w, pm.club, 'offer', rng, pm.players);
+  }
   m.offers = m.offers.filter((o) => o.kind === 'offer');
   const expired = m.contract < w.date;
   // 나의 구단: 경질 없음 · 계약이 끝나면 자동 연장 (내가 만든 구단)
