@@ -97,6 +97,9 @@ async function photos({ club, season, league, limit, log }) {
   if (process.env.PHOTO_ONLY) ids = ids.filter((id) => process.env.PHOTO_ONLY.split(',').includes(id));   // 시험용: 이 선수만
   if (limit) ids = ids.slice(0, limit);
   log(`  대상 선수 ${ids.length}명`);
+  // 이어서 하기: 앞의 N명은 건너뜀 (PHOTO_FROM=900 → 901번째 선수부터). 선수 순서는 데이터가 같으면 늘 같다
+  const total = ids.length, from = Math.max(0, +(process.env.PHOTO_FROM ?? 0) || 0);
+  if (from) { ids = ids.slice(from); log(`  ${from}명 다음부터 이어서 (남은 ${ids.length}명)`); }
 
   const manifestFile = path.join(OUT, 'manifest.json');
   const manifest = fs.existsSync(manifestFile) ? readJson(manifestFile) : { players: {}, files: {} };
@@ -196,7 +199,7 @@ async function photos({ club, season, league, limit, log }) {
   const NATIONAL = /\b(national|world cup|euro 20\d\d|nations league|copa america|africa cup|asian cup|gold cup|olympic|qualif|u 21|u21|u 23|u23)\b/;
   const BAD = /\b(bus|arrival|arriving|arrives|training|warm ?up|warming|airport|hotel|fans|signing|press|conference|parade|celebration parade|ceremony|gala|award|portrait session|autograph)\b/;
 
-  let done = 0, withPhoto = 0, seasonsFilled = 0, files = 0;
+  let done = from, withPhoto = 0, seasonsFilled = 0, files = 0;
   // 얼굴 분석기 (처음 필요할 때 크롬을 띄운다)
   let az = null;
   const analyzer = () => (az ??= openAnalyzer());
@@ -334,7 +337,7 @@ async function photos({ club, season, league, limit, log }) {
       seasonsFilled++;
     }
     if (entry.default || Object.keys(entry.seasons).length) { manifest.players[id] = entry; withPhoto++; }
-    if (done % 50 === 0) { save(); log(`  ${done}/${ids.length} · 사진 있는 선수 ${withPhoto} · 시즌 사진 ${seasonsFilled} · 받은 파일 ${files} · 거절 ${dl.refused}`); }
+    if (done % 50 === 0) { save(); log(`  ${done}/${total} · 사진 있는 선수 ${withPhoto} · 시즌 사진 ${seasonsFilled} · 받은 파일 ${files} · 거절 ${dl.refused}`); }
   }
   save();
   if (az) await (await az).close();
