@@ -12,7 +12,7 @@ import { PosTag } from './bits';
 import { Bubble, type Msg } from './NegotiationModal';
 import { SaleImpactBox } from './SaleImpactBox';
 import type { UnitReport } from '../../engine/analysis';
-import { money, ratingTone } from '../format';
+import { money, ratingTone, moneyExact } from '../format';
 
 export function SellNegotiationModal({ offerId, onClose, onPick }: { offerId: string; onClose: () => void; onPick?: (r: UnitReport) => void }) {
   const w = useWorld();
@@ -33,7 +33,7 @@ export function SellNegotiationModal({ offerId, onClose, onPick }: { offerId: st
     return { amount: Math.round(bAmt * 1e6), apps: +n, ...(k !== 'apps' ? { kind: k as BonusKind } : {}) };
   };
   const [msgs, setMsgs] = useState<Msg[]>(() => [
-    { who: 'club', text: `${playerKo(p.id, p.name)} 영입을 원합니다. 이적료 ${money(o.fee)}${o.bonus ? `에 조건(${bonusLabel(o.bonus)})을 채우면 보너스 ${money(o.bonus.amount)}를 더` : '를'} 제안합니다.` },
+    { who: 'club', text: `${playerKo(p.id, p.name)} 영입을 원합니다. 이적료 ${moneyExact(o.fee)}${o.bonus ? `에 조건(${bonusLabel(o.bonus)})을 채우면 보너스 ${money(o.bonus.amount)}를 더` : '를'} 제안합니다.` },
     { who: 'sys', text: o.unsolicited ? '이적 명단에 없는 선수에게 온 제안입니다. 원하는 금액을 불러 보세요.' : '수락하거나, 원하는 금액을 불러 역제안할 수 있습니다.' },
   ]);
   const log = useRef<HTMLDivElement>(null);
@@ -48,7 +48,7 @@ export function SellNegotiationModal({ offerId, onClose, onPick }: { offerId: st
 
   const sendCounter = () => {
     const b = bonus();
-    push({ who: 'me', text: `${money(ask * 1e6)}${sellOn ? ` + 셀온 ${sellOn}%` : ''}${b ? ` + 보너스 ${money(b.amount)} (${bonusLabel(b)})` : ''}이면 보내겠습니다` });
+    push({ who: 'me', text: `${moneyExact(ask * 1e6)}${sellOn ? ` + 셀온 ${sellOn}%` : ''}${b ? ` + 보너스 ${money(b.amount)} (${bonusLabel(b)})` : ''}이면 보내겠습니다` });
     const r = counter(o.id, ask * 1e6, sellOn, b);
     if (r.result === 'accept') {
       push({ who: 'club', tone: 'ok', text: r.reason.split(' · ')[0] });
@@ -74,7 +74,7 @@ export function SellNegotiationModal({ offerId, onClose, onPick }: { offerId: st
           <button onClick={onClose} className="h-8 w-8 rounded-md text-[18px] text-lo hover:bg-ink-800 hover:text-hi" aria-label="닫기">×</button>
         </header>
         <div className="flex items-center gap-4 border-b border-line px-6 py-3 text-[12px] text-lo">
-          <span>현재 제안 <span className="tnum text-[14px] font-semibold text-neon">{money(o.fee)}</span>{o.bonus && <span className="text-mid"> + 보너스 {money(o.bonus.amount)} ({bonusLabel(o.bonus)})</span>}</span>
+          <span>현재 제안 <span className="tnum text-[14px] font-semibold text-neon">{moneyExact(o.fee)}</span>{o.bonus && <span className="text-mid"> + 보너스 {money(o.bonus.amount)} ({bonusLabel(o.bonus)})</span>}</span>
           <span>시장 가치 <span className="tnum text-mid">{money(value)}</span></span>
           <span className="ml-auto flex items-center gap-1.5">남은 기회{Array.from({ length: MAX_TRIES }, (_, i) => <span key={i} className={`h-2 w-2 rounded-full ${i < left ? 'bg-neon' : 'bg-ink-700'}`} />)}</span>
         </div>
@@ -109,7 +109,7 @@ export function SellNegotiationModal({ offerId, onClose, onPick }: { offerId: st
               </div>
               <div className="flex gap-2">
                 <button onClick={reject} className="h-10 rounded-lg px-5 text-[13px] text-mid ring-1 ring-line hover:text-hi">거절</button>
-                <button onClick={accept} className="h-10 flex-1 rounded-lg bg-neon text-[14px] font-semibold text-ink-950 hover:bg-[#5bff3d]">{money(o.fee)}{o.sellOn ? ` · 셀온 ${o.sellOn}%` : ''}{o.bonus ? ' + 보너스' : ''}에 수락</button>
+                <button onClick={accept} className="h-10 flex-1 rounded-lg bg-neon text-[14px] font-semibold text-ink-950 hover:bg-[#5bff3d]">{moneyExact(o.fee)}{o.sellOn ? ` · 셀온 ${o.sellOn}%` : ''}{o.bonus ? ' + 보너스' : ''}에 수락</button>
               </div>
             </div>
           )}

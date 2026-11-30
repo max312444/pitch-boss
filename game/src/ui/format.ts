@@ -38,6 +38,12 @@ export function money(eur: number): string {
   return `€${won.format(eur)}`;
 }
 
+/** 이적료처럼 정확해야 하는 금액: 백만 단위는 소수 한 자리까지 그대로 (€27.5M · €27M), 그 아래는 money 와 같음 */
+export function moneyExact(eur: number): string {
+  if (eur >= 1_000_000) { const m = Math.round(eur / 1e5) / 10; return `€${Number.isInteger(m) ? m : m.toFixed(1)}M`; }
+  return money(eur);
+}
+
 export function koDate(iso: string): string {
   const d = new Date(iso + 'T00:00:00');
   const w = '일월화수목금토'[d.getDay()];

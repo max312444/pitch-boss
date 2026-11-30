@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createWorld, type SeasonInput } from './world';
 import { askingPrice, joinFactors, playerWillJoin, talkBanned } from './transfer';
-import { FEE_TRIES, negotiateFee, sellerFloor, sellerHint } from './negotiation';
+import { feeUnit, LAST_MOOD, negotiateFee, sellerFloor, sellerHint } from './negotiation';
 import type { ClubSeasonFile, LeagueSeasonFile } from '../data/types';
 import type { World } from './types';
 
@@ -45,11 +45,12 @@ describe('이적료 협상', () => {
     expect(talkBanned(w, p.id)).not.toBeNull();
   });
 
-  it('마지막 기회엔 최저선까지 내려와 "마지막" · 최저선은 원하는 값보다 낮다', () => {
+  it('인내심이 얼마 안 남으면 최저선까지 내려와 "마지막" · 최저선은 원하는 값보다 낮다', () => {
     const w = fresh(); const p = target(w, 2);
     const ask = askingPrice(w, p);
     let r = negotiateFee(w, p, ask * 0.8);
-    for (let i = 1; i < FEE_TRIES - 1 && !r.final; i++) r = negotiateFee(w, p, ask * 0.82);
+    for (let i = 0; i < 30 && !r.final && !r.broken; i++) r = negotiateFee(w, p, ask * 0.82);
+    expect(r.mood).toBeLessThanOrEqual(LAST_MOOD);
     expect(r.final).toBe(true);
     expect(r.counterCash!).toBeLessThan(ask);
     expect(r.counterCash!).toBeGreaterThanOrEqual(Math.floor(ask * 0.78 / 1e5) * 1e5);
@@ -65,11 +66,35 @@ describe('이적료 협상', () => {
     }
   });
 
-  it('원하는 값 이상이면 첫 제안에 바로 수락 · 기회 안 씀', () => {
+  it('원하는 값 이상이면 첫 제안에 바로 수락 · 인내심 그대로', () => {
     const w = fresh(); const p = target(w, 3);
     const r = negotiateFee(w, p, askingPrice(w, p));
     expect(r.decision).toBe('accept');
-    expect(r.left).toBe(FEE_TRIES);
+    expect(r.mood).toBe(100);
+  });
+
+  it('버그 수정: 역제안은 버튼으로 맞출 수 있는 금액이고, 화면에 보이는 그 금액을 내면 수락 (예전: 27.4M 이 27M 으로 보여 27 을 내면 거절)', () => {
+    for (let i = 0; i < 6; i++) {
+      const w = fresh(); const p = target(w, i);
+      const a = negotiateFee(w, p, askingPrice(w, p) * 0.7);
+      const c = a.counterCash!;
+      expect(c % feeUnit(c)).toBe(0);                                   // 1,000만↑ 50만 단위 · 그 아래 10만 단위
+      expect(Math.round(c / 1e5) / 10).toBe(+(c / 1e6).toFixed(1));     // 화면 (소수 한 자리) 과 같은 값
+      const ok = negotiateFee(w, p, Math.round(c / 1e5) * 1e5);          // 화면 금액 그대로 입력
+      expect(ok.decision).toBe('accept');
+    }
+  });
+
+  it('횟수 제한 없음: 인내심이 남아 있으면 4번을 넘어도 계속 협상, 바닥나야 결렬', () => {
+    const w = fresh(); const p = target(w, 4);
+    const ask = askingPrice(w, p);
+    let r = negotiateFee(w, p, ask * 0.88);
+    let n = 1;
+    while (!r.broken && n < 40) { r = negotiateFee(w, p, ask * 0.88); n++; }
+    expect(n).toBeGreaterThan(4);       // 예전에는 4번이면 끝
+    expect(r.broken).toBe(true);        // 결국 인내심이 바닥나면 결렬
+    expect(r.mood).toBe(0);
+    expect(talkBanned(w, p.id)).not.toBeNull();
   });
 
   it('구단 분위기 힌트: 핵심 선수는 비싸게, 내놓은 선수는 싸게', () => {

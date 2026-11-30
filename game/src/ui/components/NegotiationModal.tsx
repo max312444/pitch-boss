@@ -11,14 +11,14 @@ import { useEffect, useRef, useState } from 'react';
 import type { PlayerState } from '../../engine/types';
 import { ageOn } from '../../engine/condition';
 import { JOIN_LINE, joinFactors, MAX_TRIES, marketValue, talkBanned, wageDemand } from '../../engine/transfer';
-import { FEE_TRIES, feeState, sellerHint } from '../../engine/negotiation';
+import { feeState, sellerHint } from '../../engine/negotiation';
 import { wageRoomInfo } from '../../engine/rules';
 import { clubKo, playerKo } from '../../data/db';
 import { useGame } from '../../store/game';
 import { useWorld } from '../hooks';
 import { Crest } from './Crest';
 import { PosTag } from './bits';
-import { money } from '../format';
+import { money, moneyExact } from '../format';
 import { buyoutOf, buyoutOptions, buyoutWageFactor, relClauseAllowed, relegationRisk, relOptions, relWageFactor } from '../../engine/clauses';
 import { bosmanEligible } from '../../engine/bosman';
 import { bargainOf, relClauseOf } from '../../engine/firesale';
@@ -131,8 +131,9 @@ export function NegotiationModal({ p, onClose }: { p: PlayerState; onClose: () =
   }, [onClose]);
 
   const fst = feeState(w, p, terms());
-  const tries = stage === 'fee' ? FEE_TRIES : MAX_TRIES;
-  const used = stage === 'fee' ? fst.used : w.talks?.[p.id]?.wage ?? 0;
+  // 개인 계약 (선수) 만 기회 횟수가 있다. 이적료는 구단 인내심이 남아 있는 동안 계속
+  const tries = MAX_TRIES;
+  const used = w.talks?.[p.id]?.wage ?? 0;
   const left = broken ? 0 : tries - used;
   const push = (...m: Msg[]) => setMsgs((x) => [...x, ...m]);
   const fail = () => { setBroken(true); push({ who: 'sys', tone: 'bad', text: '협상 결렬 — 이번 이적시장 동안 이 선수와는 다시 협상할 수 없습니다.' }); };
@@ -140,10 +141,10 @@ export function NegotiationModal({ p, onClose }: { p: PlayerState; onClose: () =
   const sendFee = (f = fee, cashOnly = false) => {
     const tm = cashOnly ? undefined : terms();
     const r = bid(p.id, f * 1e6, tm);
-    push({ who: 'me', text: f * 1e6 >= theirClause && theirClause > 0 ? `바이아웃 ${money(f * 1e6)} 지불` : `이적료 ${money(f * 1e6)} 제안${tm ? ` + ${termsText(tm)}` : ''}` });
+    push({ who: 'me', text: f * 1e6 >= theirClause && theirClause > 0 ? `바이아웃 ${moneyExact(f * 1e6)} 지불` : `이적료 ${moneyExact(f * 1e6)} 제안${tm ? ` + ${termsText(tm)}` : ''}` });
     if (r.blocked) return push({ who: 'sys', tone: 'warn', text: r.blocked });
     if (r.decision === 'accept') {
-      push(f * 1e6 >= theirClause && theirClause > 0 ? { who: 'club', tone: 'warn', text: '바이아웃 조항이라 거절할 수 없습니다. 선수와 이야기해 보시죠.' } : { who: 'club', tone: 'ok', text: `좋습니다. ${money(f * 1e6)}에 보내겠습니다.` }, { who: 'sys', text: '이적료 합의 완료 — 이제 선수와 개인 계약을 협상하세요.' });
+      push(f * 1e6 >= theirClause && theirClause > 0 ? { who: 'club', tone: 'warn', text: '바이아웃 조항이라 거절할 수 없습니다. 선수와 이야기해 보시죠.' } : { who: 'club', tone: 'ok', text: `좋습니다. ${moneyExact(f * 1e6)}에 보내겠습니다.` }, { who: 'sys', text: '이적료 합의 완료 — 이제 선수와 개인 계약을 협상하세요.' });
       setStage('contract');
       return;
     }
@@ -203,9 +204,11 @@ export function NegotiationModal({ p, onClose }: { p: PlayerState; onClose: () =
           {!fa && <Step n={1} label="이적료 (구단)" on={stage === 'fee'} done={stage === 'contract'} />}
           {!fa && <span className="h-px w-5 bg-line-strong" />}
           <Step n={fa ? 1 : 2} label="개인 계약 (선수)" on={stage === 'contract'} done={false} />
-          <span className="ml-auto flex items-center gap-1.5 text-lo"><span className="max-sm:hidden">남은 기회</span>
-            {Array.from({ length: tries }, (_, i) => <span key={i} className={`h-2 w-2 rounded-full ${i < left ? 'bg-neon' : 'bg-ink-700'}`} />)}
-          </span>
+          {stage === 'fee'
+            ? <span className="ml-auto text-right text-lo">{fst.used ? <span className="tnum">제안 {fst.used}번 · </span> : null}<span className="max-sm:hidden">인내심이 남아 있는 동안 계속 협상</span><span className="sm:hidden">인내심만큼 계속</span></span>
+            : <span className="ml-auto flex items-center gap-1.5 text-lo"><span className="max-sm:hidden">남은 기회</span>
+              {Array.from({ length: tries }, (_, i) => <span key={i} className={`h-2 w-2 rounded-full ${i < left ? 'bg-neon' : 'bg-ink-700'}`} />)}
+            </span>}
         </div>
 
         {/* 상황판 */}
@@ -213,7 +216,7 @@ export function NegotiationModal({ p, onClose }: { p: PlayerState; onClose: () =
           <div className="grid shrink-0 grid-cols-3 gap-px border-b border-line bg-line text-[12px]">
             <div className="bg-ink-900 px-3 py-2.5 sm:px-4">
               <div className="text-lo">구단 요구</div>
-              <div className={`tnum mt-0.5 text-[15px] font-semibold ${fst.final ? 'text-amber' : fst.counterCash ? 'text-hi' : 'text-lo'}`}>{fst.counterCash ? money(fst.counterCash) : '아직 모름'}</div>
+              <div className={`tnum mt-0.5 text-[15px] font-semibold ${fst.final ? 'text-amber' : fst.counterCash ? 'text-hi' : 'text-lo'}`}>{fst.counterCash ? moneyExact(fst.counterCash) : '아직 모름'}</div>
               <div className="text-[11px] text-lo">{fst.final ? '마지막 양보' : fst.counterCash ? '역제안 · 이 조건 기준' : '제안하면 역제안'}</div>
             </div>
             <div className="bg-ink-900 px-3 py-2.5 sm:px-4">
@@ -254,10 +257,10 @@ export function NegotiationModal({ p, onClose }: { p: PlayerState; onClose: () =
             <button onClick={onClose} className="h-11 w-full rounded-lg bg-ink-700 text-[14px] font-semibold text-hi transition-colors hover:bg-ink-750">닫기</button>
           ) : stage === 'fee' ? (
             <div className="space-y-2.5">
-              <Amount label="이적료" unit="백만 유로" value={fee} step={[0.5, 2]} onChange={setFee} onEnter={() => sendFee()} />
+              <Amount label="이적료" unit="백만 유로" value={fee} step={fee >= 10 ? [0.5, 2] : [0.1, 0.5]} onChange={setFee} onEnter={() => sendFee()} />
               <div className="flex flex-wrap items-center gap-1.5">
                 <Chip onClick={() => setFee(Math.round(value / 1e5) / 10)}>시장 가치 {money(value)}</Chip>
-                {fst.counterCash && <Chip on onClick={() => setFee(Math.round(fst.counterCash! / 1e5) / 10)} title="구단 역제안 금액 (지금 고른 셀온 · 보너스 기준)">역제안 맞추기 {money(fst.counterCash)}</Chip>}
+                {fst.counterCash && <Chip on onClick={() => setFee(Math.round(fst.counterCash! / 1e5) / 10)} title="구단 역제안 금액 (지금 고른 셀온 · 보너스 기준)">역제안 맞추기 {moneyExact(fst.counterCash)}</Chip>}
                 <Chip on={extra || !!t} onClick={() => setExtra((v) => !v)} title="셀온 · 보너스를 걸면 구단이 그만큼 현금을 덜 받습니다">추가 조건{t ? ` · ${termsText(t)}` : ''} {extra ? '▴' : '▾'}</Chip>
               </div>
               {extra && (
@@ -286,7 +289,7 @@ export function NegotiationModal({ p, onClose }: { p: PlayerState; onClose: () =
                 </div>
               )}
               <button onClick={() => sendFee()} disabled={fee * 1e6 > budget || fee <= 0} className="h-11 w-full rounded-lg bg-neon text-[14px] font-semibold text-ink-950 transition-colors hover:bg-[#5bff3d] disabled:bg-ink-700 disabled:text-lo">
-                {fee * 1e6 > budget ? '이적 예산 부족' : `${money(fee * 1e6)}${t ? ` + ${termsText(t)}` : ''} 제안하기`}
+                {fee * 1e6 > budget ? '이적 예산 부족' : `${moneyExact(fee * 1e6)}${t ? ` + ${termsText(t)}` : ''} 제안하기`}
               </button>
               {bargain && (
                 <button onClick={() => { setFee(bargain.price / 1e6); sendFee(bargain.price / 1e6, true); }} disabled={bargain.price > budget}
