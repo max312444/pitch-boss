@@ -8,6 +8,7 @@ import { MatchScreen } from './ui/screens/MatchScreen';
 import { CrestGallery } from './ui/screens/CrestGallery';
 import { UpdateBanner } from './ui/components/UpdateBanner';
 import { useEffect, useState } from 'react';
+import { setBgm } from './ui/sound';
 
 export function App() {
   const screen = useApp((s) => s.screen);
@@ -23,6 +24,9 @@ export function App() {
     try { slot = sessionStorage.getItem('pitchboss.resume'); sessionStorage.removeItem('pitchboss.resume'); } catch { /* 무시 */ }
     if (slot) void load(slot).then((ok) => ok && go('hub'));
   }, [load, go]);
+
+  // 배경: 경기 중에는 관중 소리, 그 밖에는 메뉴 음악
+  useEffect(() => { setBgm(inMatch ? 'crowd' : 'menu'); }, [inMatch]);
 
   if (import.meta.env.DEV && location.search.includes('crests')) return <CrestGallery />;
   const view = screen === 'newgame' ? <NewGameScreen /> : screen === 'hub' && hasWorld ? (inMatch ? <MatchScreen /> : <HubScreen />) : <TitleScreen />;

@@ -10,6 +10,7 @@ import { clubs, clubKo, compKo, playerKo } from '../../data/db';
 import { AWARD_KO, type Award } from '../../engine/awards';
 import { ceremonySlides, comboName, type Slide } from '../awardSlides';
 import { Crest } from './Crest';
+import { fanfare } from '../sound';
 import { PosTag } from './bits';
 import { AWARD_KEYFRAMES, AwardArt, AwardIcon, Confetti, Fireworks, Rays, Sparkles, Spotlights } from './AwardArt';
 
@@ -29,6 +30,12 @@ export function AwardCeremony() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   });
+  // 슬라이드마다 팡파르: 트로피 · 여러 상 · 세계 올해의 선수는 크게
+  useEffect(() => {
+    const cur = slides[Math.min(i, slides.length - 1)];
+    if (!cur) return;
+    fanfare(cur.t === 'trophy' || cur.t === 'combo' || (cur.t === 'solo' && cur.a.kind === 'world') ? 3 : 2);
+  }, [i, slides]);
   if (!slides.length) return null;
   const s = slides[Math.min(i, slides.length - 1)];
   return (

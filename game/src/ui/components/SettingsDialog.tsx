@@ -110,6 +110,18 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
             </Row>
           </Section>
 
+          <Section title="소리">
+            <Row label="효과음" hint="킥오프 휘슬 · 골 함성 · 이적 사진 찰칵 · 우승 · 시상 팡파르">
+              <Seg value={s.sfx ? 'on' : 'off'} options={[['on', '켬'], ['off', '끔']]} onChange={(v) => change({ sfx: v === 'on' })} />
+            </Row>
+            <Row label="배경 음악" hint="메뉴에서는 응원가 느낌 음악 · 경기 중에는 관중 소리">
+              <Seg value={s.music ? 'on' : 'off'} options={[['on', '켬'], ['off', '끔']]} onChange={(v) => change({ music: v === 'on' })} />
+            </Row>
+            <Row label="음량">
+              <Seg value={s.volume} options={[[0.3, '작게'], [0.6, '보통'], [0.85, '크게'], [1, '아주 크게']]} onChange={(v) => change({ volume: v })} />
+            </Row>
+          </Section>
+
           <Section title="화면">
             <Row label="글자 크기">
               <Seg value={s.fontScale} options={[[0.9, '작게'], [1, '보통'], [1.1, '크게'], [1.2, '아주 크게']]} onChange={(v) => change({ fontScale: v })} />

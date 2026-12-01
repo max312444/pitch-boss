@@ -5,6 +5,7 @@ import { clubs, clubKo, playerKo } from '../../data/db';
 import { Crest } from './Crest';
 import { money } from '../format';
 import { useWorld } from '../hooks';
+import { applause, fanfare, shutter } from '../sound';
 
 export interface Ceremony {
   player: string;
@@ -25,6 +26,7 @@ export function TransferCeremony({ c, onClose }: { c: Ceremony; onClose: () => v
   const [phase, setPhase] = useState<0 | 1 | 2 | 3>(0);
   useEffect(() => {
     const ts = [setTimeout(() => setPhase(1), 2100), setTimeout(() => setPhase(2), 3500), setTimeout(() => setPhase(3), 7100)];
+    applause(1.6);   // 서명
     return () => ts.forEach(clearTimeout);
   }, []);
   useEffect(() => {
@@ -35,6 +37,7 @@ export function TransferCeremony({ c, onClose }: { c: Ceremony; onClose: () => v
 
   const left = c.from, right = c.to;
   const leftColor = colorOf(left, '#5c6660'), rightColor = colorOf(right, '#39ff14');
+  useEffect(() => { if (phase === 3) { fanfare(1); applause(2.2); } }, [phase]);   // 입단 발표
   const name = playerKo(c.player, c.playerName);
   const number = useWorld().players[c.player]?.number ?? null;
   const headline = c.kind === 'in' ? `${clubKo(c.to)} 입단` : `${clubKo(c.to)}로 이적`;
@@ -154,6 +157,8 @@ function PhotoShoot({ club, name, number }: { club: string; name: string; number
   const trim = kit?.secondary && kit.secondary.toLowerCase() !== shirt.toLowerCase() ? kit.secondary : '#ffffff';
   // 플래시 위치 (%) · 때 (초) — 고정 값이라 매번 같은 연출
   const flashes = [[14, 22, 0.5], [82, 18, 0.85], [24, 70, 1.2], [76, 64, 1.5], [50, 12, 1.85], [10, 46, 2.1], [90, 40, 2.35]] as const;
+  // 플래시마다 셔터 찰칵
+  useEffect(() => { const ts = flashes.map(([, , t]) => setTimeout(shutter, t * 1000)); return () => ts.forEach(clearTimeout); }, []);
   return (
     <div className="flex flex-col items-center">
       <div className="relative w-[min(340px,86vw)] bg-white p-2.5 pb-12 shadow-2xl" style={{ animation: 'tc-polaroid .6s 2.9s var(--ease-out-quart) both' }} data-testid="photo-shoot">

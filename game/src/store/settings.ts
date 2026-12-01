@@ -4,6 +4,7 @@ import type { Difficulty, Freq, GameSettings, PopupKind } from '../engine/gameSe
 import type { World } from '../engine/types';
 import { registerFormations } from '../engine/squad';
 import { setNameStyle } from '../data/db';
+import { setSoundPrefs } from '../ui/sound';
 
 export interface Settings {
   /** '계속' 이 어디서 멈출지: 내 경기마다 · 중요한 일만 (큰 경기 · 사건) · 이적시장 · 시즌 끝까지 */
@@ -29,6 +30,12 @@ export interface Settings {
   fontScale: 0.9 | 1 | 1.1 | 1.2;
   /** 선수 이름 표기 */
   names: 'full' | 'short';
+  /** 효과음 (휘슬 · 골 함성 · 셔터 · 팡파르) */
+  sfx: boolean;
+  /** 배경 음악 (메뉴) · 경기장 관중 소리 */
+  music: boolean;
+  /** 음량 0~1 */
+  volume: number;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -36,7 +43,10 @@ export const DEFAULT_SETTINGS: Settings = {
   popups: { press: 'normal', board: 'normal', scandal: 'normal', saga: 'normal' },
   difficulty: 'normal', patience: 'normal', rules: 'normal', transfers: 'normal', scoutFog: true,
   autosave: 'day', fontScale: 1, names: 'full',
+  // 휴대폰 · 태블릿 (터치) 은 처음에 소리 끔 — 지하철에서 갑자기 소리 나지 않게
+  sfx: !touchDevice(), music: !touchDevice(), volume: 0.6,
 };
+function touchDevice() { try { return matchMedia('(pointer: coarse)').matches; } catch { return false; } }
 
 const KEY = 'pitchboss.settings';
 function read(): Settings {
@@ -53,6 +63,7 @@ function read(): Settings {
 function apply(s: Settings) {
   try { document.documentElement.style.zoom = String(s.fontScale); } catch { /* 무시 */ }
   setNameStyle(s.names);
+  setSoundPrefs({ sfx: s.sfx, music: s.music, volume: s.volume });
 }
 
 /** 게임 규칙 설정만 골라 세이브에 */

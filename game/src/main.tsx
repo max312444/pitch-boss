@@ -4,6 +4,7 @@ import './styles.css';
 import { boot } from './data/realStore';
 import { bootCustom } from './data/custom';
 import { startMarquee } from './ui/marquee';
+import { installSoundUnlock } from './ui/sound';
 
 // 배포판: 홈 화면 앱 · 오프라인 실행 (public/sw.js)
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
@@ -21,4 +22,5 @@ Promise.all([boot(wantReal), bootCustom()])   // 실명 데이터 · 내 데이�
       </StrictMode>,
     );
     startMarquee();   // 잘린 이름 · 글자 흐르기
+    installSoundUnlock();   // 첫 터치 · 클릭 때 소리 켜기
   });

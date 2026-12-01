@@ -5,6 +5,7 @@ import type { Side } from '../../engine/types';
 import { clubKo, compKo, playerKo } from '../../data/db';
 import { useWorld } from '../hooks';
 import { Crest } from './Crest';
+import { fanfare } from '../sound';
 
 /** 결승 (컵 · 유럽 대회 · 승격 플레이오프 결승) */
 export const isFinal = (f: { stage?: string; name?: string }) =>
@@ -118,6 +119,7 @@ export function ShootoutOverlay({ seq, home, away, mySide, onDone }: { seq: Shoo
 
 /** 우승 축하: 트로피 · 꽃가루 */
 export function TrophyOverlay({ club, title, onDone, headline = '우승!', sub }: { club: string; title: string; onDone: () => void; headline?: string; sub?: string }) {
+  useEffect(() => { fanfare(3); }, []);
   const bits = useMemo(() => Array.from({ length: 46 }, (_, i) => ({
     left: (i * 37) % 100, delay: (i % 12) * 0.18, dur: 2.4 + (i % 5) * 0.4, color: ['#39ff14', '#f2c94c', '#5ab0ff', '#ffffff', '#ff5a5a'][i % 5], r: (i * 47) % 360,
   })), []);
