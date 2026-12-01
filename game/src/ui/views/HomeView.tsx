@@ -41,6 +41,7 @@ function WindowBar({ w, onOpen }: { w: World; onOpen: () => void }) {
 }
 import { resultFor, userFixtures } from './ScheduleView';
 import { goalText } from '../../engine/myclub';
+import { ManagerOffers } from '../components/ManagerCard';
 
 /** 주전 11명 평균 능력 */
 export const strength = (w: World, club: string) => {
@@ -95,6 +96,11 @@ export function HomeView() {
         {next ? <NextMatch w={w} home={next.home} away={next.away} date={next.date} round={roundLabel(next)} fx={next} />
           : <section className="panel px-5 py-5 text-[15px] lg:px-8 lg:py-6">시즌이 끝났습니다 · 최종 {pos}위 · 승점 {row.pts}</section>}
         <WindowBar w={w} onOpen={() => setTab('transfers')} />
+        {(w.manager?.offers.length ?? 0) > 0 && (
+          <Card title={`감독 제안 ${w.manager!.offers.length}건`} action={<ActionLink onClick={() => setTab('club')}>감독 정보</ActionLink>}>
+            <div className="px-5 py-4 text-[13px]" data-testid="home-offers"><ManagerOffers home /></div>
+          </Card>
+        )}
 
         <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-3">
           <div className="flex flex-col gap-6">

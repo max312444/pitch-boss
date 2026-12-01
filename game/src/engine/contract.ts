@@ -18,9 +18,11 @@ export const expiring = (w: World, p: PlayerState) => !!p.contract && p.contract
 /** 주급 인상 요구 (사가) 중인 선수가 요구하는 주급 (없으면 0) */
 export const sagaWant = (p: PlayerState) => (p.saga?.kind === 'wage' && p.saga.club === p.clubId ? p.saga.wantWage ?? 0 : 0);
 
-/** 재계약 때 원하는 주급: 이적 때 요구액 기준, 충성도가 높으면 덜 요구 (최대 −10%), 지금 주급보다는 낮추지 않음 */
+/** 재계약 때 원하는 주급: 우리 구단 수준의 능력 시세 (지금 주급 +10% 이상), 충성도가 높으면 덜 요구 (최대 −10%).
+ *  한 번에 오르는 폭은 지금 주급의 1.5배까지 (23세 이하 · 크게 성장한 선수는 2배) — 갑자기 2~3배를 부르지 않게. 지금 주급보다는 낮추지 않음 */
 export function renewDemand(w: World, p: PlayerState): number {
-  const d = wageDemand(w, p) * (1 - clamp((p.loyalty - 50) / 500, -0.05, 0.1));
+  const cap = Math.max(3000, p.wage * (ageOn(p.birth, w.date) <= 23 ? 2 : 1.5));
+  const d = Math.min(wageDemand(w, p), cap) * (1 - clamp((p.loyalty - 50) / 500, -0.05, 0.1));
   // 주급 인상을 공개 요구 중 (saga.ts) 이면 그 요구액 아래로는 원하지 않는다
   return Math.max(p.wage, Math.round(d / 500) * 500, sagaWant(p));
 }

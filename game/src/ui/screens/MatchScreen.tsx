@@ -18,7 +18,7 @@ import { LivePitch } from '../components/LivePitch';
 import { FinalIntro, isFinal, ShootoutOverlay, TrophyOverlay } from '../components/BigMoments';
 import { money, roundLabel } from '../format';
 import { gateAmount } from '../../engine/finance';
-import { crowdRoar, whistle } from '../sound';
+import { whistle } from '../sound';
 
 /** 경기 속도: id 는 설정에 저장되는 값 (예전 값 0 · 1 · 2 그대로, 느리게는 3) · 화면에는 느린 순으로 */
 const SPEEDS = [{ id: 3, label: '느리게', ms: 2200 }, { id: 0, label: '보통', ms: 1100 }, { id: 1, label: '빠르게', ms: 450 }, { id: 2, label: '매우 빠르게', ms: 150 }];
@@ -40,17 +40,15 @@ export function MatchScreen() {
   }, [seg, half, m?.phase]);
   const resume = () => { setHalf('done'); setPlaying(true); layoutEnd(); whistle('kickoff'); };
 
-  // 소리: 킥오프 휘슬 (경기마다 한 번) · 전반 끝 · 경기 끝 · 골 함성 (우리 골은 크게, 상대 골은 탄식)
-  const heard = useRef({ fx: '', kick: false, full: false, goals: 0 });
-  const goalsNow = m?.state?.summary.goals ?? [];
+  // 소리: 휘슬만 — 킥오프 (경기마다 한 번) · 전반 끝 · 후반 시작 · 경기 끝
+  const heard = useRef({ fx: '', kick: false, full: false });
   useEffect(() => {
     const h = heard.current, id = m?.fixture.id ?? '';
-    if (h.fx !== id) heard.current = { fx: id, kick: false, full: false, goals: goalsNow.length };
+    if (h.fx !== id) heard.current = { fx: id, kick: false, full: false };
     const r = heard.current;
     if (m?.phase === 'live' && playing && !r.kick) { r.kick = true; whistle('kickoff'); }
-    if (goalsNow.length > r.goals) { crowdRoar(goalsNow[goalsNow.length - 1].side === m?.side); r.goals = goalsNow.length; }
     if (m?.phase === 'full' && !r.full) { r.full = true; whistle('full'); }
-  }, [m?.fixture.id, m?.phase, playing, goalsNow.length]);
+  }, [m?.fixture.id, m?.phase, playing]);
   useEffect(() => { if (half === 'now') whistle('half'); }, [half]);
 
   // 큰 경기 연출: 결승 시작 · 승부차기 · 우승

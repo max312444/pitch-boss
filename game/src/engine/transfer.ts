@@ -134,11 +134,31 @@ export function wageForAbility(w: World, ovr: number): number {
   }
   return formulaWage(w, ovr);
 }
-/** 선수가 바라는 주급 (유로/주). 소속 선수는 지금 주급보다 10% 이상, 자유계약 선수는 능력 기준 (예전 주급은 따지지 않음) */
+/** 구단 주급 수준: 이 구단 선수들이 같은 능력의 세계 시세 대비 받는 비율 (중간값, 일주일에 한 번 계산).
+ *  세계 시세는 1부 큰 구단 주급이 끌어올리므로, 2부 · 작은 구단은 1보다 작다 (예: 챔피언십 0.3~0.5) */
+const scaleCache = new WeakMap<World, { date: string; m: Map<string, number> }>();
+export function payScale(w: World, clubId: string): number {
+  let hit = scaleCache.get(w);
+  if (!hit || Math.abs(Date.parse(w.date) - Date.parse(hit.date)) >= 7 * 864e5) { hit = { date: w.date, m: new Map() }; scaleCache.set(w, hit); }
+  const got = hit.m.get(clubId);
+  if (got != null) return got;
+  const c = w.clubs[clubId];
+  const rs = (c?.squad ?? []).map((id) => w.players[id]).filter((p) => p && !p.loan && p.wage >= 1000).map((p) => p.wage / wageForAbility(w, overall(p))).sort((a, b) => a - b);
+  const v = rs.length >= 5 ? clamp(rs[rs.length >> 1], 0.2, 2.5) : 1;
+  hit.m.set(clubId, v);
+  return v;
+}
+/** 선수가 바라는 주급 (유로/주).
+ *  - 소속 선수: 지금 주급 +10% 와 그 구단 수준의 능력 시세 중 큰 값 (2부 선수가 갑자기 1부 큰 구단 주급을 부르지 않게)
+ *    더 큰 구단으로 옮기면 그 구단 수준 시세의 85% 까지는 바란다
+ *  - 자유계약 선수: 능력 시세 × 데려가는 구단 수준 (0.4~1.3) — 받아 줄 구단의 형편에 맞춘다 */
 export function wageDemand(w: World, p: PlayerState, buyer?: string): number {
   const byAbility = wageForAbility(w, overall(p));
+  const own = p.clubId ? byAbility * payScale(w, p.clubId) : 0;
+  const theirs = buyer && buyer !== p.clubId ? byAbility * payScale(w, buyer) : 0;
+  const want = p.clubId ? Math.max(p.wage * 1.1, own, theirs * 0.85) : buyer ? byAbility * clamp(payScale(w, buyer), 0.4, 1.3) : byAbility;
   // 이적 어필한 선수: 우리 구단과 계약할 때는 덜 요구 (이적료는 그대로)
-  const base = (p.clubId ? Math.max(byAbility, p.wage * 1.1) : byAbility) * (buyer && buyer === w.userClubId && appealOf(w, p) ? APPEAL_WAGE : 1);
+  const base = want * (buyer && buyer === w.userClubId && appealOf(w, p) ? APPEAL_WAGE : 1);
   return Math.max(500, Math.round(base / 500) * 500);
 }
 

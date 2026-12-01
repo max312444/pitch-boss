@@ -16,6 +16,7 @@ export function App() {
   useEffect(() => onCustomChange(() => tick((x) => x + 1)), []);   // 바꾼 이름 · 사진 → 다시 그리기
   const hasWorld = useGame((s) => !!s.world);
   const inMatch = useGame((s) => !!s.match);
+  const matchPhase = useGame((s) => s.match?.phase);
   const load = useGame((s) => s.load);
   const go = useApp((s) => s.go);
   // 데이터 전환 뒤 새로 고침된 경우: 이어서 불러오기
@@ -25,8 +26,8 @@ export function App() {
     if (slot) void load(slot).then((ok) => ok && go('hub'));
   }, [load, go]);
 
-  // 배경: 경기 중에는 관중 소리, 그 밖에는 메뉴 음악
-  useEffect(() => { setBgm(inMatch ? 'crowd' : 'menu'); }, [inMatch]);
+  // 배경 음악: 메뉴 · 홈은 응원가 느낌, 경기는 킥오프부터 끝날 때까지 전투적인 음악 (선발 정하는 동안 · 경기 끝난 뒤는 조용)
+  useEffect(() => { setBgm(!inMatch ? 'menu' : matchPhase === 'live' || matchPhase === 'pens' ? 'battle' : null); }, [inMatch, matchPhase]);
 
   if (import.meta.env.DEV && location.search.includes('crests')) return <CrestGallery />;
   const view = screen === 'newgame' ? <NewGameScreen /> : screen === 'hub' && hasWorld ? (inMatch ? <MatchScreen /> : <HubScreen />) : <TitleScreen />;

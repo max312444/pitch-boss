@@ -1,13 +1,14 @@
 // 감독 카드 (구단 메뉴): 계약 · 이사회 신뢰도 · 감독 명성 · 받은 제안 (수락 · 거절) · 다른 구단 제안 받기 · 감독 경력
 // + 새 구단 고르기 창 (경질 · 계약 만료 때, 고를 때까지 진행 멈춤)
 import { useState } from 'react';
-import { BOND_OK, bondLabel, confidenceLabel, ensureManager, FOLLOW_MAX, followCheck, managerBond, sackRisk } from '../../engine/manager';
+import { BOND_OK, bondLabel, confidenceLabel, ensureManager, FOLLOW_MAX, followCheck, managerBond, offerLevel, sackRisk } from '../../engine/manager';
 import { clubKo as clubName, playerKo } from '../../data/db';
 import { PosTag } from './bits';
 import { approvalChance, askCooldown, budgetFactor, relationLabel, relationOf, type BoardAsk } from '../../engine/board';
 import { clubRevenue } from '../../engine/finance';
 import { fanMoodLabel, fanMoodOf } from '../../engine/boardEvents';
 import { overall } from '../../engine/ratings';
+import { levelOf } from '../../engine/pyramid';
 import { clubKo, compKo } from '../../data/db';
 import { useGame } from '../../store/game';
 import { useApp } from '../../store/app';
@@ -21,8 +22,7 @@ const season = (d: string) => `${d.slice(2, 4)}.${d.slice(5, 7)}`;
 export function ManagerCard() {
   const w = useWorld();
   const m = w.manager ?? ensureManager(w);
-  const { managerAccept, managerDecline, managerSetOpen } = useGame();
-  const [pick, setPick] = useState<number | null>(null);   // 수락 창을 연 제안
+  const { managerSetOpen } = useGame();
   const left = (Date.parse(m.contract) - Date.parse(w.date)) / (365.25 * 864e5);
   const tone = m.confidence >= 60 ? 'bg-neon' : m.confidence >= 40 ? 'bg-amber' : 'bg-red';
   return (
@@ -34,7 +34,7 @@ export function ManagerCard() {
       <div className="space-y-4 px-5 py-4 text-[13px]">
         <div className="grid grid-cols-2 gap-4">
           <div><div className="text-[12px] text-lo">계약</div><div className="tnum mt-1 font-semibold">{koDate(m.contract).replace(/\s*\(.\)$/, '')}까지</div><div className={`text-[11px] ${left < 1 ? 'text-amber' : 'text-lo'}`}>남은 기간 {Math.max(0, left).toFixed(1)}년</div></div>
-          <div><div className="text-[12px] text-lo">감독 명성</div><div className="tnum mt-1 font-semibold">{m.reputation}</div><div className="text-[11px] text-lo">제안 오는 구단 수준</div></div>
+          <div><div className="text-[12px] text-lo">감독 명성</div><div className="tnum mt-1 font-semibold">{m.reputation}</div><OfferLevel /></div>
         </div>
         <div>
           <div className="mb-1 flex justify-between text-[12px]"><span className="text-lo">이사회 신뢰도</span><span className="font-semibold">{confidenceLabel(m.confidence)} <span className="tnum text-lo">{Math.round(m.confidence)}</span></span></div>
@@ -50,9 +50,49 @@ export function ManagerCard() {
         )}
         <FanMood />
         <BoardRelation />
+        <ManagerOffers />
+        <div>
+          <div className="mb-1.5 text-[12px] text-lo">감독 경력</div>
+          {[...m.history].reverse().map((h) => (
+            <div key={h.club + h.from} className="flex items-center gap-2 py-1">
+              <Crest clubId={h.club} size={14} />
+              <span className="min-w-0 flex-1 truncate">{clubKo(h.club)}</span>
+              {h.titles?.length ? <span className="text-[11px] text-[#f2c94c]">우승 {h.titles.length}</span> : null}
+              <span className="tnum text-[11px] text-lo">{season(h.from)} – {h.to ? season(h.to) : '현재'}{h.why === 'sacked' ? ' · 경질' : ''}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+/** 감독 명성으로 제안이 올 만한 구단 수준: 명성 범위 · 주로 어느 리그 · 예시 구단 */
+function OfferLevel() {
+  const w = useWorld();
+  const o = offerLevel(w);
+  if (!o.n) return <div className="text-[11px] text-lo">명성 {o.lo}~{o.hi} 구단에서 제안 · 지금 해당 구단 없음</div>;
+  return (
+    <div className="text-[11px] leading-[1.5] text-lo" data-testid="offer-level">
+      <div>제안 오는 구단 · 명성 {o.lo}~{o.hi}</div>
+      <div className="text-mid">{[1, 2].map((lv) => [lv, o.leagues.filter((l) => levelOf(l.league) === lv).reduce((a, l) => a + l.n, 0)] as const).filter(([, n]) => n).map(([lv, n]) => `${lv}부 ${n}곳`).join(' · ')}</div>
+      <div className="truncate">예: {o.examples.map((id) => clubKo(id)).join(' · ')}</div>
+    </div>
+  );
+}
+
+/** 다른 구단 · 이사회 제안 (홈 · 구단 탭 감독 카드 둘 다): 수락 · 거절 · 데려갈 선수 고르기 */
+export function ManagerOffers({ home = false }: { home?: boolean }) {
+  const w = useWorld();
+  const m = w.manager ?? ensureManager(w);
+  const { managerAccept, managerDecline } = useGame();
+  const [pick, setPick] = useState<number | null>(null);   // 수락 창을 연 제안
+  if (!m.offers.length) return null;
+  return (
+    <>
         {m.offers.length > 0 && (
           <div className="space-y-2">
-            <div className="text-[12px] text-lo">받은 제안</div>
+            {!home && <div className="text-[12px] text-lo">받은 제안</div>}
             {m.offers.map((o, i) => (
               <div key={o.club + o.date} className="flex items-center gap-3 rounded-lg bg-ink-900 px-3 py-2.5">
                 <Crest clubId={o.club} size={20} />
@@ -68,19 +108,7 @@ export function ManagerCard() {
           </div>
         )}
         {pick != null && m.offers[pick] && <AcceptOffer idx={pick} onClose={() => setPick(null)} accept={managerAccept} />}
-        <div>
-          <div className="mb-1.5 text-[12px] text-lo">감독 경력</div>
-          {[...m.history].reverse().map((h) => (
-            <div key={h.club + h.from} className="flex items-center gap-2 py-1">
-              <Crest clubId={h.club} size={14} />
-              <span className="min-w-0 flex-1 truncate">{clubKo(h.club)}</span>
-              {h.titles?.length ? <span className="text-[11px] text-[#f2c94c]">우승 {h.titles.length}</span> : null}
-              <span className="tnum text-[11px] text-lo">{season(h.from)} – {h.to ? season(h.to) : '현재'}{h.why === 'sacked' ? ' · 경질' : ''}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </Card>
+    </>
   );
 }
 
@@ -106,9 +134,11 @@ function BoardRelation() {
   const f = budgetFactor(w);
   const c = w.clubs[w.userClubId];
   const rev = clubRevenue(w, c.id);
+  const amt = (share: number, min: number) => Math.max(min, Math.round((rev * share) / 1e5) * 1e5);
+  const small = amt(0.05, 5e5), big = Math.max(amt(0.12, 1e6), small * 2);
   const asks: { label: string; a: BoardAsk }[] = [
-    { label: `이적 예산 +${money(Math.round((rev * 0.05) / 1e6) * 1e6)}`, a: { kind: 'transfer', amount: Math.round((rev * 0.05) / 1e6) * 1e6 } },
-    { label: `이적 예산 +${money(Math.round((rev * 0.12) / 1e6) * 1e6)}`, a: { kind: 'transfer', amount: Math.round((rev * 0.12) / 1e6) * 1e6 } },
+    { label: `이적 예산 +${money(small)}`, a: { kind: 'transfer', amount: small } },
+    { label: `이적 예산 +${money(big)}`, a: { kind: 'transfer', amount: big } },
     { label: `주급 예산 +${money(Math.round((c.finance.wageBudget * 0.08) / 1e3) * 1e3)}/주`, a: { kind: 'wage', amount: Math.round((c.finance.wageBudget * 0.08) / 1e3) * 1e3 } },
   ];
   const tone = rel >= 60 ? 'bg-sky' : rel >= 40 ? 'bg-amber' : 'bg-red';
@@ -119,11 +149,11 @@ function BoardRelation() {
       <div className="mt-1 text-[11px] text-lo">새 시즌 예산 {f >= 1 ? '+' : ''}{Math.round((f - 1) * 100)}% · 요청이 거절되면 나빠지고, 성적 · 우승으로 좋아집니다</div>
       <div className="mt-2.5 text-[12px] text-lo">이사회에 요청</div>
       <div className="mt-1.5 space-y-1.5">
-        {asks.map(({ label, a }) => {
+        {asks.map(({ label, a }, i) => {
           const cd = askCooldown(w, a.kind);
           const p = Math.round(approvalChance(w, a) * 100);
           return (
-            <div key={label} className="flex items-center gap-2">
+            <div key={i} className="flex items-center gap-2">
               <span className="min-w-0 flex-1 truncate">{label}</span>
               <span className={`tnum text-[11px] ${p >= 60 ? 'text-neon' : p >= 35 ? 'text-amber' : 'text-red'}`}>찬성 {p}%</span>
               <button disabled={!!cd} title={cd ?? ''} onClick={() => { const r = boardAsk(a); setMsg({ t: r.text, ok: r.ok }); }}

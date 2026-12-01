@@ -112,6 +112,19 @@ function candidates(w: World, lo: number, hi: number, exclude: string[]): string
     .map((c) => c.id);
 }
 
+/** 제안이 올 수 있는 구단 범위 (다른 구단 제안과 같은 기준: 명성 −12 ~ +6) · 많은 리그 순 · 그중 명성 높은 구단 예시 */
+export const OFFER_LO = 12, OFFER_HI = 6;
+export function offerLevel(w: World): { lo: number; hi: number; n: number; leagues: { league: string; n: number }[]; examples: string[] } {
+  const m = ensureManager(w);
+  const lo = m.reputation - OFFER_LO, hi = m.reputation + OFFER_HI;
+  const ids = candidates(w, lo, hi, [w.userClubId]);
+  const by = new Map<string, number>();
+  for (const id of ids) by.set(w.clubs[id].league, (by.get(w.clubs[id].league) ?? 0) + 1);
+  const leagues = [...by].map(([league, n]) => ({ league, n })).sort((a, b) => b.n - a.n);
+  const examples = [...ids].sort((a, b) => w.clubs[b].reputation - w.clubs[a].reputation).slice(0, 3);
+  return { lo, hi, n: ids.length, leagues, examples };
+}
+
 /** 갈 수 있는 구단 (경질 · 계약 만료 때): 명성보다 조금 낮은 구단 위주로 3곳 */
 export function jobOffers(w: World, rng: Rng, n = 3): string[] {
   const m = ensureManager(w);
@@ -350,7 +363,7 @@ export function managerDay(w: World, rng: Rng): GameEvent[] {
     const p = 0.03 + (lastYear ? 0.1 : 0) + (m.open ? 0.15 : 0) + (good ? 0.05 : 0) + (m.reputation > club.reputation + 3 ? 0.05 : 0);
     if (rng.chance(p)) {
       // 감독을 바꾸고 싶은 구단만 (명성이 감독 명성 근처)
-      const pool = candidates(w, m.reputation - 12, m.reputation + 6, [club.id, ...m.offers.map((o) => o.club)]).filter((c) => wantsChange(w, c, mon));
+      const pool = candidates(w, m.reputation - OFFER_LO, m.reputation + OFFER_HI, [club.id, ...m.offers.map((o) => o.club)]).filter((c) => wantsChange(w, c, mon));
       if (pool.length) {
         const pick = rng.pick(pool);
         m.offers.push({ club: pick, date: d, until: addDays(d, 21), kind: 'offer', years: 3 });

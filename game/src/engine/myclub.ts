@@ -1,7 +1,7 @@
 // 나의 구단 만들기 모드
 //  인수 방식 (takeover, 새 게임에서 고름)
 //  - plain 그대로 인수: 꼴찌 구단을 이름 · 엠블럼만 바꿔 인수. 선수단 · 재정 · 명성 · 시설 모두 그대로 → 밑에서부터
-//  - invest 투자 인수: 부자 구단주가 인수. 선수단은 그대로, 재정은 리그 상위 1/3 수준 (이적 자금은 한 번 크게, 주급은 리그 중간 정도)
+//  - invest 투자 인수: 부자 구단주가 인수. 선수단은 그대로, 재정은 리그 상위 1/3 수준 (이적 자금 · 주급 예산 모두)
 //    대신 구단주 조건: 3시즌 안에 리그 6위 이내 (팀이 18개 미만이면 상위 1/3). 못 지키면 시즌 끝에 감독 해임 (다른 구단으로)
 //  - (예전 세이브) takeover 없음: 아래 방식 — 선수는 FA 로 풀리고 유스로 시작
 //  - 고른 리그의 꼴찌 자리(명성이 가장 낮은 구단, 같으면 전력이 약한 쪽)를 내 구단이 대신한다.
@@ -77,7 +77,7 @@ export function swapInput(input: SeasonInput, st: Pick<MyClubState, 'id' | 'repl
 /** 그대로 인수: 대신한 구단 값 그대로 */
 export const plainStart = (c: ClubSeasonFile) => ({ reputation: c.reputation, finance: { ...c.finance }, facilities: c.facilities ?? { training: 3, youth: 3 }, stadiumCapacity: c.stadiumCapacity, formation: c.formation || '4-3-3' });
 
-/** 투자 인수: 리그 상위 1/3 구단 중간값 (잔고 · 이적 예산), 주급 예산은 리그 중간값 ×1.1 (주급은 매주 나가므로 조금만), 매출 ×1.25 (새 구단주 상업 수입), 명성 +3 */
+/** 투자 인수: 리그 상위 1/3 구단 중간값 (잔고 · 이적 예산 · 주급 예산 ×1.15 — 부자 구단주가 주급도 받쳐 줌), 매출 ×1.25 (새 구단주 상업 수입), 명성 +3 */
 export function investStart(clubs: ClubSeasonFile[], replaced: ClubSeasonFile) {
   const byRep = [...clubs].sort((a, b) => b.reputation - a.reputation);
   const top = byRep.slice(0, Math.max(1, Math.ceil(clubs.length / 3)));
@@ -90,7 +90,7 @@ export function investStart(clubs: ClubSeasonFile[], replaced: ClubSeasonFile) {
     finance: {
       balance: r5(Math.max(replaced.finance.balance, median(top.map((c) => c.finance.balance)))),
       transferBudget: r5(Math.max(replaced.finance.transferBudget, median(top.map((c) => c.finance.transferBudget)))),
-      wageBudget: Math.round(Math.max(replaced.finance.wageBudget, median(clubs.map((c) => c.finance.wageBudget)) * 1.1) / 1000) * 1000,
+      wageBudget: Math.round(Math.max(replaced.finance.wageBudget, median(top.map((c) => c.finance.wageBudget)) * 1.15) / 1000) * 1000,
       revenue: r5(rev * 1.25),
     },
     facilities: { training: Math.min(5, base.facilities.training + 1), youth: base.facilities.youth },

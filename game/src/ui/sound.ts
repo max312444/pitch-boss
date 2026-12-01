@@ -1,5 +1,5 @@
 // 소리: 음원 파일 없이 브라우저 안에서 직접 만든다 (Web Audio) — 저작권 걱정 없음 · 용량 0
-// 효과음 (휘슬 · 골 함성 · 사진 셔터 · 팡파르) 과 배경 음악 (메뉴 반복곡 · 경기 중 관중 소리)
+// 효과음 (경기 휘슬 · 사진 셔터 · 박수 · 팡파르) 과 배경 음악 (메뉴: 응원가 느낌 · 경기: 전투적인 느낌)
 // 브라우저 규칙: 처음 누르기 전에는 소리를 낼 수 없어서, 첫 터치 · 클릭 때 켠다
 
 export interface SoundPrefs { sfx: boolean; music: boolean; volume: number }
@@ -7,7 +7,7 @@ let prefs: SoundPrefs = { sfx: true, music: true, volume: 0.6 };
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null, sfxBus: GainNode | null = null, musicBus: GainNode | null = null;
 let noiseBuf: AudioBuffer | null = null;
-type Bgm = 'menu' | 'crowd' | null;
+type Bgm = 'menu' | 'battle' | null;
 let want: Bgm = null;          // 지금 틀고 싶은 배경
 let playing: { kind: Bgm; stop(): void } | null = null;
 
@@ -85,25 +85,10 @@ function whistleOnce(at: number, dur: number) {
 export function whistle(kind: 'kickoff' | 'half' | 'full' = 'kickoff') {
   if (!ready() || !prefs.sfx) return;
   const t = ctx!.currentTime + 0.02;
+  duck(kind === 'full' ? 2 : 1.2);
   if (kind === 'kickoff') whistleOnce(t, 0.55);
   else if (kind === 'half') { whistleOnce(t, 0.22); whistleOnce(t + 0.34, 0.5); }
   else { whistleOnce(t, 0.2); whistleOnce(t + 0.32, 0.2); whistleOnce(t + 0.64, 0.8); }
-}
-
-/** 관중 함성 (골): mine = 우리 골이면 크게 터지고, 상대 골이면 짧은 탄식 */
-export function crowdRoar(mine = true) {
-  if (!ready() || !prefs.sfx) return;
-  const t = ctx!.currentTime + 0.02;
-  if (mine) {
-    for (const [f, q, lv] of [[500, 0.7, 0.55], [1200, 0.9, 0.35], [2600, 1.2, 0.15]] as const) {
-      const b = filt('bandpass', f, q); const g = env(t, 0.18, lv, 1.4, 1.6);
-      noise(b, t, 3.4); b.connect(g).connect(sfxBus!);
-    }
-  } else {
-    const b = filt('lowpass', 520, 0.8); const g = env(t, 0.1, 0.32, 0.25, 0.9);
-    b.frequency.setValueAtTime(700, t); b.frequency.exponentialRampToValueAtTime(260, t + 1.2);
-    noise(b, t, 1.4); b.connect(g).connect(sfxBus!);
-  }
 }
 
 /** 카메라 셔터 "찰칵": 짧은 금속 딸깍 두 번 + 필름 감는 소리 */
@@ -141,13 +126,7 @@ export function fanfare(level: 1 | 2 | 3 = 1) {
   for (const [dt, m, d] of notes) brass(t + dt, hz(m), d);
   const end = t + (level === 1 ? 0.28 : 0.92);
   for (const m of level === 3 ? [60, 64, 67, 72] : [64, 67]) brass(end, hz(m), level === 3 ? 1.1 : 0.6, 0.06);
-  if (level === 3) { crowdRoar(true); cymbal(end); }
 }
-function cymbal(at: number) {
-  const b = filt('highpass', 6000, 0.5); const g = env(at, 0.005, 0.18, 0.05, 1.6);
-  noise(b, at, 1.8); b.connect(g).connect(sfxBus!);
-}
-
 /** 박수 (입단 발표) */
 export function applause(sec = 2) {
   if (!ready() || !prefs.sfx) return;
@@ -161,23 +140,6 @@ export function applause(sec = 2) {
 }
 
 // ───────── 배경 ─────────
-/** 경기 중 관중 웅성거림 (계속, 가끔 커졌다 작아짐) */
-function startCrowd() {
-  const c = ctx!, t = c.currentTime;
-  const out = c.createGain(); out.gain.setValueAtTime(0.0001, t); out.gain.exponentialRampToValueAtTime(0.5, t + 1.5);
-  out.connect(musicBus!);
-  const srcs: AudioScheduledSourceNode[] = [];
-  for (const [f, q, lv] of [[380, 0.6, 0.6], [900, 0.8, 0.35], [2000, 1, 0.1]] as const) {
-    const b = filt('bandpass', f, q), g = c.createGain(); g.gain.value = lv;
-    const s = c.createBufferSource(); s.buffer = noiseBuf; s.loop = true; s.connect(b).connect(g).connect(out); s.start(t, Math.random());
-    // 파도처럼: 느린 떨림
-    const lfo = c.createOscillator(); lfo.frequency.value = 0.07 + Math.random() * 0.08;
-    const lg = c.createGain(); lg.gain.value = lv * 0.4; lfo.connect(lg).connect(g.gain); lfo.start(t);
-    srcs.push(s, lfo);
-  }
-  return () => { const e = c.currentTime; out.gain.setTargetAtTime(0.0001, e, 0.4); for (const s of srcs) s.stop(e + 2); };
-}
-
 /** 메뉴 배경 음악: 경기장 응원가 느낌의 짧은 반복 (D장조 I–V–vi–IV, 96bpm) — 미리 조금씩 예약해 두는 방식 */
 function startMenu() {
   const c = ctx!;
@@ -222,13 +184,77 @@ function startMenu() {
   return () => { clearInterval(id); out.gain.setTargetAtTime(0.0001, c.currentTime, 0.5); setTimeout(() => out.disconnect(), 3000); };
 }
 
+/** 경기 배경 음악: 전투적인 느낌 (D단조 i–VI–VII–V, 132bpm) — 쉬지 않는 베이스 · 16분 현악 반복 · 북 · 금관 찌르기.
+ *  잡음 없이 음만으로 (북도 음높이가 떨어지는 사인파). 8마디마다 단계가 올라가 점점 격해진다 */
+function startBattle() {
+  const c = ctx!;
+  const out = c.createGain(); out.gain.setValueAtTime(0.0001, c.currentTime); out.gain.exponentialRampToValueAtTime(0.85, c.currentTime + 1.2);
+  out.connect(musicBus!);
+  const beat = 60 / 132, bar = beat * 4, s16 = beat / 4;
+  // 화음 (MIDI): Dm · Bb · C · A
+  const roots = [38, 34, 36, 33];
+  const chords = [[62, 65, 69], [58, 62, 65], [60, 64, 67], [57, 61, 64]];
+  // 16분 현악 반복: 화음 음을 오르내림 (0 · 1 · 2 = 화음 음, 3 = 한 옥타브 위 근음)
+  const arp = [0, 1, 2, 1, 0, 1, 2, 3, 0, 1, 2, 1, 2, 3, 2, 1];
+  // 영웅적인 금관 선율 (2마디 단위) [박, 음, 길이(박)]
+  const mel: [number, number, number][][] = [
+    [[0, 74, 1.5], [1.5, 77, 0.5], [2, 76, 1], [3, 74, 1]], [[0, 70, 2], [2, 72, 1], [3, 74, 1]],
+    [[0, 72, 1.5], [1.5, 76, 0.5], [2, 79, 1], [3, 77, 1]], [[0, 76, 3], [3, 73, 1]],
+  ];
+  const kick = (at: number, lv = 0.5) => { const o = c.createOscillator(); o.frequency.setValueAtTime(110, at); o.frequency.exponentialRampToValueAtTime(40, at + 0.18); const g = env(at, 0.002, lv, 0.03, 0.22); o.connect(g).connect(out); o.start(at); o.stop(at + 0.35); };
+  // 큰북 (태고 느낌): 낮은 사인 + 배음
+  const tom = (at: number, f: number, lv = 0.3) => { for (const [m, l] of [[1, 1], [1.5, 0.35]] as const) { const o = c.createOscillator(); o.frequency.setValueAtTime(f * m * 1.4, at); o.frequency.exponentialRampToValueAtTime(f * m, at + 0.08); const g = env(at, 0.003, lv * l, 0.02, 0.32); o.connect(g).connect(out); o.start(at); o.stop(at + 0.45); } };
+  // 스네어 대신: 짧고 단단한 음 (삼각파, 잡음 없이)
+  const snap = (at: number, lv = 0.12) => { const o = c.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(330, at); o.frequency.exponentialRampToValueAtTime(180, at + 0.06); const g = env(at, 0.001, lv, 0.01, 0.09); o.connect(g).connect(out); o.start(at); o.stop(at + 0.15); };
+  let barN = 0, next = c.currentTime + 0.05;
+  const tick = () => {
+    while (next < c.currentTime + 1.0) {
+      const k = barN % 4, t = next, stage = Math.min(3, Math.floor(barN / 8));   // 0 → 3 점점 격하게
+      // 베이스: 8분 쉬지 않고 (근음 · 옥타브 오르내림)
+      const bf = filt('lowpass', 520 + stage * 120, 2); bf.connect(out);
+      for (let i = 0; i < 8; i++) {
+        const at = t + i * beat / 2, o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz(roots[k] + (i % 4 === 3 ? 12 : 0));
+        const g = env(at, 0.004, 0.13, beat / 2 * 0.55, 0.06); o.connect(g).connect(bf); o.start(at); o.stop(at + beat / 2 + 0.1);
+      }
+      // 16분 현악 반복 (스타카토)
+      const sf = filt('lowpass', 1700 + stage * 300, 1); sf.connect(out);
+      for (let i = 0; i < 16; i++) {
+        const at = t + i * s16, idx = arp[i], m = idx === 3 ? chords[k][0] + 12 : chords[k][idx];
+        for (const det of [-7, 7]) { const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz(m); o.detune.value = det; const g = env(at, 0.003, i % 4 === 0 ? 0.035 : 0.022, s16 * 0.35, 0.05); o.connect(g).connect(sf); o.start(at); o.stop(at + s16 + 0.1); }
+      }
+      // 북: 쿵 (1 · 2& · 3) · 단단한 딱 (2 · 4) · 마지막 마디는 큰북 몰아치기
+      kick(t); kick(t + beat * 1.5, 0.35); kick(t + beat * 2);
+      snap(t + beat); snap(t + beat * 3);
+      if (stage >= 1) for (let i = 0; i < 4; i++) tom(t + i * beat, 70, 0.14);
+      if (k === 3) [0, 0.5, 0.75, 1].forEach((x, i) => tom(t + beat * 2 + x * beat * 2, [98, 87, 78, 65][i], 0.28));
+      // 금관 찌르기: 마디 첫 박 · 2박 반 (짧고 세게)
+      if (stage >= 1) for (const at of [t, t + beat * 2.5]) for (const m of chords[k]) brass(at, hz(m), 0.14, 0.035, out);
+      // 선율: 두 번째 단계부터, 8마디 중 뒤 4마디
+      if (stage >= 2 && Math.floor(barN / 4) % 2 === 1) for (const [b0, m, d] of mel[k]) brass(t + b0 * beat, hz(m), d * beat * 0.9, 0.055, out);
+      next += bar; barN++;
+    }
+  };
+  tick();
+  const id = setInterval(tick, 250);
+  return () => { clearInterval(id); out.gain.setTargetAtTime(0.0001, c.currentTime, 0.35); setTimeout(() => out.disconnect(), 3000); };
+}
+
+/** 휘슬이 잘 들리게 잠깐 음악을 줄인다 */
+function duck(sec: number) {
+  if (!ctx || !musicBus || !prefs.music) return;
+  const t = ctx.currentTime;
+  musicBus.gain.cancelScheduledValues(t);
+  musicBus.gain.setTargetAtTime(MUSIC_LEVEL * 0.3, t, 0.05);
+  musicBus.gain.setTargetAtTime(MUSIC_LEVEL, t + sec, 0.3);
+}
+
 function syncBgm() {
   if (!ready()) return;
   const kind = prefs.music ? want : null;
   if (playing?.kind === kind) return;
   playing?.stop(); playing = null;
   if (kind === 'menu') playing = { kind, stop: startMenu() };
-  else if (kind === 'crowd') playing = { kind, stop: startCrowd() };
+  else if (kind === 'battle') playing = { kind, stop: startBattle() };
 }
-/** 틀 배경: 'menu' (메뉴 · 홈) · 'crowd' (경기 중) · null (끔) */
+/** 틀 배경: 'menu' (메뉴 · 홈) · 'battle' (경기 중, 킥오프부터) · null (끔) */
 export function setBgm(kind: Bgm) { want = kind; syncBgm(); }

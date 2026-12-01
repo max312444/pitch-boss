@@ -111,10 +111,10 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
           </Section>
 
           <Section title="소리">
-            <Row label="효과음" hint="킥오프 휘슬 · 골 함성 · 이적 사진 찰칵 · 우승 · 시상 팡파르">
+            <Row label="효과음" hint="경기 휘슬 (킥오프 · 하프타임 · 종료) · 이적 사진 찰칵 · 우승 · 시상 팡파르">
               <Seg value={s.sfx ? 'on' : 'off'} options={[['on', '켬'], ['off', '끔']]} onChange={(v) => change({ sfx: v === 'on' })} />
             </Row>
-            <Row label="배경 음악" hint="메뉴에서는 응원가 느낌 음악 · 경기 중에는 관중 소리">
+            <Row label="배경 음악" hint="메뉴 · 홈은 응원가 느낌, 경기는 킥오프부터 전투적인 음악">
               <Seg value={s.music ? 'on' : 'off'} options={[['on', '켬'], ['off', '끔']]} onChange={(v) => change({ music: v === 'on' })} />
             </Row>
             <Row label="음량">
