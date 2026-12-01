@@ -32,6 +32,7 @@ import { trainingOf, type Training } from '../engine/training';
 import { gameSettingsOf, syncWorld, useSettings } from './settings';
 import { useApp } from './app';
 import { acceptOffer, chooseJob, declineOffer, ensureManager } from '../engine/manager';
+import { PATIENCE_START, patienceHit } from '../engine/patience';
 import { askBoard, type BoardAsk } from '../engine/board';
 import { resolveBoardEvent } from '../engine/boardEvents';
 import { answerPress, pressReaction } from '../engine/press';
@@ -40,7 +41,7 @@ import { pressPlay } from '../engine/appeal';
 import { negotiateFee, type FeeResult } from '../engine/negotiation';
 import { scandalRespond, type ScandalAction } from '../engine/scandal';
 import { evaluateLoan, exerciseBuy, loanMove, loanReturn, playerWillLoan, type LoanTerms } from '../engine/loan';
-import { breakTalks, cleanOffers, completeTransfer, counterOffer, offerValid, MAX_TRIES, playerWillJoin, releasePlayer, talkBanned, talkOf, wageDemand, wageRoom, windowOpen } from '../engine/transfer';
+import { breakTalks, cleanOffers, completeTransfer, counterOffer, offerValid, playerWillJoin, releasePlayer, talkBanned, talkOf, wageDemand, wageRoom, windowOpen } from '../engine/transfer';
 import type { RetireNews, TransferOffer } from '../engine/types';
 import { applyRenewal, evaluateRenewal } from '../engine/contract';
 import { buyoutMandatory, setBuyout, setRelClause } from '../engine/clauses';
@@ -1002,9 +1003,9 @@ export const useGame = create<GameStore>((set, get) => {
       if (clause === 0 && buyoutMandatory(w, w.userClubId)) return { ok: false, reason: '이 리그는 모든 선수 계약에 바이아웃이 있어야 합니다' };
       const r = playerWillJoin(w, p, w.userClubId, wage, role, clause, undefined, rel, years);
       if (!r.ok) {
-        // 주급이 낮으면 기회 1번 소모, 구단 자체가 싫다면 바로 결렬
-        if (r.low) t.wage++;
-        const left = r.low ? MAX_TRIES - t.wage : 0;
+        // 주급이 낮으면 선수 인내심이 깎이고 (바닥나면 결렬), 구단 자체가 싫다면 바로 결렬
+        if (r.low) { t.wage++; t.pmood = Math.max(0, (t.pmood ?? PATIENCE_START) - patienceHit(r.gap ?? 0.1, p.hidden.temperament)); }
+        const left = r.low ? t.pmood ?? 0 : 0;
         if (left <= 0) breakTalks(w, playerId, r.low ? '주급이 맞지 않아 선수가 거절' : '선수가 오기 싫어함 (' + r.reason + ')');
         autosave(w);
         bump();
@@ -1034,8 +1035,8 @@ export const useGame = create<GameStore>((set, get) => {
       const t = talkOf(w, playerId);
       const r = playerWillJoin(w, p, w.userClubId, wage, role, clause, true);
       if (!r.ok) {
-        if (r.low) t.wage++;
-        const left = r.low ? MAX_TRIES - t.wage : 0;
+        if (r.low) { t.wage++; t.pmood = Math.max(0, (t.pmood ?? PATIENCE_START) - patienceHit(r.gap ?? 0.1, p.hidden.temperament)); }
+        const left = r.low ? t.pmood ?? 0 : 0;
         if (left <= 0) breakTalks(w, playerId, r.low ? '주급이 맞지 않아 선수가 거절' : '선수가 사전 계약을 거절', 'precontract');
         autosave(w); bump();
         return { ok: false, reason: r.reason, left, broken: left <= 0 };
@@ -1087,8 +1088,8 @@ export const useGame = create<GameStore>((set, get) => {
       if (clause === 0 && buyoutMandatory(w, w.userClubId)) return { ok: false, reason: '이 리그는 모든 선수 계약에 바이아웃이 있어야 합니다' };
       const r = evaluateRenewal(w, p, wage, years, clause, rel);
       if (!r.ok) {
-        if (r.low) t.wage++;
-        const left = r.low ? MAX_TRIES - t.wage : 0;
+        if (r.low) { t.wage++; t.pmood = Math.max(0, (t.pmood ?? PATIENCE_START) - patienceHit(r.gap ?? 0.1, p.hidden.temperament)); }
+        const left = r.low ? t.pmood ?? 0 : 0;
         if (left <= 0) { (w.talkBan ??= {})[key] = addDaysIso(w.date, 30); if (w.talks) delete w.talks[key]; }
         autosave(w); bump();
         return { ok: false, reason: r.reason, left, broken: left <= 0 };

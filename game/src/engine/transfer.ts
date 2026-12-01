@@ -4,6 +4,7 @@ import { APPEAL_WAGE, appealOf, PRESS_ANGRY } from './appeal';
 import { ROLE_JOIN, type Role } from './roles';
 import { transferFactor } from './gameSettings';
 import type { GameEvent, PlayerState, TransferOffer, World } from './types';
+import { PATIENCE_LAST, PATIENCE_START, patienceHit } from './patience';
 import type { Rng } from './rng';
 import { overall } from './ratings';
 import { ageOn } from './condition';
@@ -251,9 +252,9 @@ export function joinFactors(w: World, p: PlayerState, buyer: string, wage: numbe
 }
 
 /** 선수가 이 구단으로 오겠는지 */
-export function playerWillJoin(w: World, p: PlayerState, buyer: string, wage: number, role?: Role, clause?: number, bosman?: boolean, rel?: number, years?: number): { ok: boolean; reason: string; low?: boolean; score?: number } {
+export function playerWillJoin(w: World, p: PlayerState, buyer: string, wage: number, role?: Role, clause?: number, bosman?: boolean, rel?: number, years?: number): { ok: boolean; reason: string; low?: boolean; score?: number; /** 원하는 주급보다 얼마나 모자란지 (비율, 인내심) */ gap?: number } {
   const j = joinFactors(w, p, buyer, wage, role, clause, bosman, rel, years);
-  if (wage < j.demand * 0.9) return { ok: false, low: true, score: j.score, reason: `원하는 주급보다 낮습니다. 주급 ${Math.round(j.demand / 1000)}K 유로 정도를 원합니다` };
+  if (wage < j.demand * 0.9) return { ok: false, low: true, gap: (j.demand - wage) / j.demand, score: j.score, reason: `원하는 주급보다 낮습니다. 주급 ${Math.round(j.demand / 1000)}K 유로 정도를 원합니다` };
   if (j.score > JOIN_LINE) return { ok: true, score: j.score, reason: '이적에 동의했습니다' };
   // 거절 이유: 가장 크게 깎인 요인
   const worst = j.factors.filter((x) => x.v < 0).slice(0, 2).map((x) => x.label);
@@ -262,7 +263,7 @@ export function playerWillJoin(w: World, p: PlayerState, buyer: string, wage: nu
 }
 
 // ── 협상 횟수 · 결렬 ──────────────────────────────
-/** 이적료 · 주급 각각 이 횟수 안에 합의 못 하면 협상 결렬 */
+/** (예전 규칙) 이적료 · 주급 각각 이 횟수 안에 합의 못 하면 결렬 — 지금은 인내심 (patience.ts · negotiation.ts) 이 바닥나야 결렬. 남겨 둔 이름 */
 export const MAX_TRIES = 3;
 /** 결렬되면 이 날짜까지 다시 협상 불가: 이적시장 중이면 그 이적시장 끝까지, 닫혀 있으면(자유계약) 30일 */
 export const banUntil = (w: World) => windowEnd(w.season, w.date) ?? addDays(w.date, 30);
@@ -406,7 +407,7 @@ function userOffers(w: World, rng: Rng, active: World['clubs'][string][]) {
   }
 }
 
-/** 받은 제안에 내가 부른 값: 받아들이거나, 금액을 올리거나, 거절. 3번 안에 합의 못 하면 그 구단은 이번 이적시장 동안 손을 뗀다 */
+/** 받은 제안에 내가 부른 값: 받아들이거나, 금액을 올리거나, 거절. 사는 구단 인내심이 바닥나면 이번 이적시장 동안 손을 뗀다 (인내심이 얼마 안 남으면 최대 금액까지 마지막 양보) */
 export function counterOffer(w: World, o: TransferOffer, ask: number, sellOn = 0, bonus?: Bonus): { result: 'accept' | 'raise' | 'reject' | 'withdraw'; fee: number; reason: string } {
   const M = (v: number) => `${Math.round(v / 1e5) / 10}M 유로`;
   const p = w.players[o.player];
@@ -418,18 +419,20 @@ export function counterOffer(w: World, o: TransferOffer, ask: number, sellOn = 0
   const extra = (sellOn ? Math.round(ask * (sellOn / 100) * sellOnFactor(w, p)) : 0) + (b ? Math.round(bonusWorth(w, p, b, o.from) - bonusWorth(w, p, o.bonus, o.from)) : 0);
   const max = (o.max ?? Math.round(o.fee * 1.15 / 50000) * 50000) - extra;
   o.tries = (o.tries ?? 0) + 1;
+  const mood0 = o.mood ?? PATIENCE_START;
   const cond = `${sellOn ? ` + 셀온 ${sellOn}%` : ''}${b ? ` + 보너스 ${M(b.amount)} (${bonusLabel(b)})` : ''}`;
   // 지금 제안보다 낮게 부르면 지금 제안 금액 그대로
   if (ask <= max) { o.fee = Math.max(ask, Math.min(o.fee, max)); if (sellOn) o.sellOn = sellOn; if (b) o.bonus = { ...b }; return { result: 'accept', fee: o.fee, reason: `${M(o.fee)}${cond}에 동의했습니다` }; }
-  const left = MAX_TRIES - o.tries;
-  if (left <= 0) {
+  // 부른 값이 낼 수 있는 최대보다 높을수록 인내심이 많이 깎인다
+  o.mood = Math.max(0, mood0 - patienceHit((ask - max) / Math.max(1, max)));
+  if (o.mood <= 0) {
     w.offers = (w.offers ?? []).filter((x) => x.id !== o.id);
     (w.talkBan ??= {})[`${o.player}:${o.from}`] = banUntil(w);
     return { result: 'withdraw', fee: o.fee, reason: '원하는 가격이 너무 높다며 영입을 포기했습니다. 이번 이적시장 동안 다시 제안하지 않습니다' };
   }
   if (ask <= max * 1.3) {
-    // 부른 값과 한도 사이에서 조금씩 올린다 (마지막 기회면 한도까지)
-    const step = left === 1 ? max : Math.round((o.fee + (max - o.fee) * 0.6) / 50000) * 50000;
+    // 부른 값과 한도 사이에서 조금씩 올린다 (인내심이 얼마 안 남으면 한도까지)
+    const step = o.mood <= PATIENCE_LAST ? max : Math.round((o.fee + (max - o.fee) * 0.6) / 50000) * 50000;
     o.fee = Math.max(Math.min(o.fee, max), Math.min(max, step));
     return { result: 'raise', fee: o.fee, reason: cond ? `${cond.slice(3)} 조건이면 ${M(o.fee)}까지 내겠습니다` : `원하는 가격보다 높습니다. ${M(o.fee)}까지 올리겠습니다` };
   }

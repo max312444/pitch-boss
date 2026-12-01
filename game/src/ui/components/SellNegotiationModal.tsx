@@ -3,7 +3,8 @@ import { BONUS_OPTS, bonusCap, bonusLabel, SELL_ON_PCTS, type Bonus, type BonusK
 import { useEffect, useRef, useState } from 'react';
 import { overall } from '../../engine/ratings';
 import { ageOn } from '../../engine/condition';
-import { MAX_TRIES, marketValue } from '../../engine/transfer';
+import { marketValue } from '../../engine/transfer';
+import { PatienceMeter } from './PatienceMeter';
 import { clubKo, playerKo } from '../../data/db';
 import { useGame } from '../../store/game';
 import { useWorld } from '../hooks';
@@ -44,7 +45,7 @@ export function SellNegotiationModal({ offerId, onClose, onPick }: { offerId: st
     return () => window.removeEventListener('keydown', k);
   }, [onClose]);
   const push = (...m: Msg[]) => setMsgs((x) => [...x, ...m]);
-  const left = ended ? 0 : MAX_TRIES - (o.tries ?? 0);
+  const mood = ended ? 0 : o.mood ?? 100;   // 사는 구단 인내심 (바닥나면 손을 뗌)
 
   const sendCounter = () => {
     const b = bonus();
@@ -76,7 +77,7 @@ export function SellNegotiationModal({ offerId, onClose, onPick }: { offerId: st
         <div className="flex items-center gap-4 border-b border-line px-6 py-3 text-[12px] text-lo">
           <span>현재 제안 <span className="tnum text-[14px] font-semibold text-neon">{moneyExact(o.fee)}</span>{o.bonus && <span className="text-mid"> + 보너스 {money(o.bonus.amount)} ({bonusLabel(o.bonus)})</span>}</span>
           <span>시장 가치 <span className="tnum text-mid">{money(value)}</span></span>
-          <span className="ml-auto flex items-center gap-1.5">남은 기회{Array.from({ length: MAX_TRIES }, (_, i) => <span key={i} className={`h-2 w-2 rounded-full ${i < left ? 'bg-neon' : 'bg-ink-700'}`} />)}</span>
+          <PatienceMeter label="구단 인내심" value={mood} />
         </div>
         <SaleImpactBox playerId={p.id} onPick={onPick} />
         <div ref={log} className="min-h-[120px] flex-1 space-y-2 overflow-auto px-6 py-4">

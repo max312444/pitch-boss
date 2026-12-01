@@ -10,7 +10,8 @@ import { hiddenKnown, seenOverall } from '../../engine/scout';
 import { useEffect, useRef, useState } from 'react';
 import type { PlayerState } from '../../engine/types';
 import { ageOn } from '../../engine/condition';
-import { JOIN_LINE, joinFactors, MAX_TRIES, marketValue, talkBanned, wageDemand } from '../../engine/transfer';
+import { JOIN_LINE, joinFactors, marketValue, talkBanned, wageDemand } from '../../engine/transfer';
+import { PatienceMeter } from './PatienceMeter';
 import { feeState, sellerHint } from '../../engine/negotiation';
 import { wageRoomInfo } from '../../engine/rules';
 import { clubKo, playerKo } from '../../data/db';
@@ -131,10 +132,8 @@ export function NegotiationModal({ p, onClose }: { p: PlayerState; onClose: () =
   }, [onClose]);
 
   const fst = feeState(w, p, terms());
-  // 개인 계약 (선수) 만 기회 횟수가 있다. 이적료는 구단 인내심이 남아 있는 동안 계속
-  const tries = MAX_TRIES;
-  const used = w.talks?.[p.id]?.wage ?? 0;
-  const left = broken ? 0 : tries - used;
+  // 개인 계약: 선수 인내심이 남아 있는 동안 계속 (이적료는 구단 인내심)
+  const pmood = broken ? 0 : w.talks?.[p.id]?.pmood ?? 100;
   const push = (...m: Msg[]) => setMsgs((x) => [...x, ...m]);
   const fail = () => { setBroken(true); push({ who: 'sys', tone: 'bad', text: '협상 결렬 — 이번 이적시장 동안 이 선수와는 다시 협상할 수 없습니다.' }); };
 
@@ -206,9 +205,7 @@ export function NegotiationModal({ p, onClose }: { p: PlayerState; onClose: () =
           <Step n={fa ? 1 : 2} label="개인 계약 (선수)" on={stage === 'contract'} done={false} />
           {stage === 'fee'
             ? <span className="ml-auto text-right text-lo">{fst.used ? <span className="tnum">제안 {fst.used}번 · </span> : null}<span className="max-sm:hidden">인내심이 남아 있는 동안 계속 협상</span><span className="sm:hidden">인내심만큼 계속</span></span>
-            : <span className="ml-auto flex items-center gap-1.5 text-lo"><span className="max-sm:hidden">남은 기회</span>
-              {Array.from({ length: tries }, (_, i) => <span key={i} className={`h-2 w-2 rounded-full ${i < left ? 'bg-neon' : 'bg-ink-700'}`} />)}
-            </span>}
+            : <PatienceMeter label="선수 인내심" value={pmood} />}
         </div>
 
         {/* 상황판 */}

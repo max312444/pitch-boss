@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { PlayerState } from '../../engine/types';
 import { expiring, renewDemand, renewEnd, willStay } from '../../engine/contract';
-import { MAX_TRIES, talkBanned, wageRoom, yearsLeft } from '../../engine/transfer';
+import { talkBanned, wageRoom, yearsLeft } from '../../engine/transfer';
+import { PatienceMeter } from './PatienceMeter';
 import { overall } from '../../engine/ratings';
 import { ageOn } from '../../engine/condition';
 import { playerKo } from '../../data/db';
@@ -61,8 +62,7 @@ export function RenewModal({ p, onClose }: { p: PlayerState; onClose: () => void
     window.addEventListener('keydown', k);
     return () => window.removeEventListener('keydown', k);
   }, [onClose]);
-  const used = w.talks?.[`renew:${p.id}`]?.wage ?? 0;
-  const left = ended ? 0 : MAX_TRIES - used;
+  const pmood = ended ? 0 : w.talks?.[`renew:${p.id}`]?.pmood ?? 100;   // 선수 인내심 (바닥나면 결렬)
   const room = wageRoom(w, w.userClubId) - (wage * 1000 - p.wage);
   const push = (...m: Msg[]) => setMsgs((x) => [...x, ...m]);
   const send = () => {
@@ -88,7 +88,7 @@ export function RenewModal({ p, onClose }: { p: PlayerState; onClose: () => void
         <div className="flex items-center gap-4 border-b border-line px-6 py-3 text-[12px] text-lo">
           <span>현재 주급 <span className="tnum text-mid">{money(p.wage)}</span></span>
           <span>원하는 주급 약 <span className="tnum text-mid">{money(demand)}</span></span>
-          <span className="ml-auto flex items-center gap-1.5">남은 기회{Array.from({ length: MAX_TRIES }, (_, i) => <span key={i} className={`h-2 w-2 rounded-full ${i < left ? 'bg-neon' : 'bg-ink-700'}`} />)}</span>
+          <PatienceMeter label="선수 인내심" value={pmood} />
         </div>
         <div ref={log} className="min-h-[160px] flex-1 space-y-2 overflow-auto px-6 py-4">
           {msgs.map((m, i) => <Bubble key={i} m={m} club={null} />)}

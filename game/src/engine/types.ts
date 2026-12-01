@@ -314,7 +314,8 @@ export interface RetireNews { player: string; club: string | null; season: strin
 
 /** 영입 협상 진행 상황 (창을 닫았다 열어도 유지) */
 export interface Talk { fee: number; wage: number; agreed?: number; until: string; /** 합의한 조건 (셀온 · 보너스) */ terms?: import('./addons').DealTerms;
-  /** 파는 구단의 지금 역제안 (현금 + 조건 값어치 기준, negotiation.ts) */ counter?: number; /** 파는 구단 인내심 0~100 (바닥나면 결렬) */ mood?: number; /** 더는 안 내려감 */ final?: boolean }
+  /** 파는 구단의 지금 역제안 (현금 + 조건 값어치 기준, negotiation.ts) */ counter?: number; /** 파는 구단 인내심 0~100 (바닥나면 결렬) */ mood?: number; /** 더는 안 내려감 */ final?: boolean;
+  /** 선수 인내심 0~100 (개인 계약 · 재계약, 바닥나면 결렬, patience.ts) */ pmood?: number }
 
 /** 사용자 선수에게 들어온 영입 제안 */
 export interface TransferOffer {
@@ -328,6 +329,8 @@ export interface TransferOffer {
   expires: string;
   /** 사는 구단이 낼 수 있는 최대 금액 (화면에 안 보임) */
   max?: number;
+  /** 사는 구단 인내심 0~100 (내가 부른 값이 너무 높으면 깎이고, 바닥나면 손을 뗌, patience.ts) */
+  mood?: number;
   /** 내가 역제안한 횟수 */
   tries?: number;
   /** 이적 명단에 없던 선수에게 온 제안 */

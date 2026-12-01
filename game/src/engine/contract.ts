@@ -44,16 +44,16 @@ export function willStay(w: World, p: PlayerState): { ok: boolean; reason: strin
 }
 
 /** 재계약 판단 (기회 소모 · 결렬은 store에서) */
-export function evaluateRenewal(w: World, p: PlayerState, wage: number, years: number, clause?: number, rel?: number): { ok: boolean; reason: string; low?: boolean } {
+export function evaluateRenewal(w: World, p: PlayerState, wage: number, years: number, clause?: number, rel?: number): { ok: boolean; reason: string; low?: boolean; /** 원하는 조건과의 차이 비율 (인내심) */ gap?: number } {
   const stay = willStay(w, p);
   if (!stay.ok) return stay;
   const age = ageOn(p.birth, w.date);
-  if (age >= 33 && years > 2) return { ok: false, low: true, reason: '나이가 있어 1~2년 계약을 원합니다' };
+  if (age >= 33 && years > 2) return { ok: false, low: true, gap: 0.05, reason: '나이가 있어 1~2년 계약을 원합니다' };
   const demand = renewDemand(w, p) * (clause == null ? 1 : buyoutWageFactor(w, p, clause)) * (rel == null ? 1 : relWageFactor(w, p, rel));
   // 길게 묶을수록 조금 더 원한다 (4년 이상 +5%)
   const need = demand * (years >= 4 ? 1.05 : 1) * 0.95;
-  if (sagaWant(p) && wage < sagaWant(p)) return { ok: false, low: true, reason: `주급 인상을 요구하고 있습니다. 주급 ${+(sagaWant(p) / 1000).toFixed(1)}K 유로 이상이어야 합니다` };
-  if (wage < need) return { ok: false, low: true, reason: `원하는 주급보다 낮습니다. 주급 ${Math.round((demand * (years >= 4 ? 1.05 : 1)) / 1000)}K 유로 정도를 원합니다` };
+  if (sagaWant(p) && wage < sagaWant(p)) return { ok: false, low: true, gap: (sagaWant(p) - wage) / sagaWant(p), reason: `주급 인상을 요구하고 있습니다. 주급 ${+(sagaWant(p) / 1000).toFixed(1)}K 유로 이상이어야 합니다` };
+  if (wage < need) return { ok: false, low: true, gap: (need - wage) / need, reason: `원하는 주급보다 낮습니다. 주급 ${Math.round((demand * (years >= 4 ? 1.05 : 1)) / 1000)}K 유로 정도를 원합니다` };
   return { ok: true, reason: '재계약에 합의했습니다' };
 }
 
