@@ -99,6 +99,15 @@ async function photos({ club, season, league, limit, log }) {
   log(`  대상 선수 ${ids.length}명`);
   // 이어서 하기: 앞의 N명은 건너뜀 (PHOTO_FROM=900 → 901번째 선수부터). 선수 순서는 데이터가 같으면 늘 같다
   const total = ids.length, from = Math.max(0, +(process.env.PHOTO_FROM ?? 0) || 0);
+  // 진행도 파일 (시즌별 몇 명까지 했는지): 멈춰도 photos-runner 가 이어서 시작. 시험 실행 (선수 지정 · 구단 · limit) 은 적지 않음
+  const progKey = !club && !limit && !process.env.PHOTO_ONLY ? season ?? 'all' : null;
+  const progFile = path.join(DATA, '_pipeline', 'photos-progress.json');
+  const progress = (n, finished) => {
+    if (!progKey) return;
+    const all = fs.existsSync(progFile) ? readJson(progFile) : {};
+    all[progKey] = { done: n, total, finished, at: new Date().toISOString() };
+    fs.writeFileSync(progFile, JSON.stringify(all, null, 1));
+  };
   if (from) { ids = ids.slice(from); log(`  ${from}명 다음부터 이어서 (남은 ${ids.length}명)`); }
 
   const manifestFile = path.join(OUT, 'manifest.json');
@@ -337,9 +346,10 @@ async function photos({ club, season, league, limit, log }) {
       seasonsFilled++;
     }
     if (entry.default || Object.keys(entry.seasons).length) { manifest.players[id] = entry; withPhoto++; }
-    if (done % 50 === 0) { save(); log(`  ${done}/${total} · 사진 있는 선수 ${withPhoto} · 시즌 사진 ${seasonsFilled} · 받은 파일 ${files} · 거절 ${dl.refused}`); }
+    if (done % 50 === 0) { save(); progress(done, false); log(`  ${done}/${total} · 사진 있는 선수 ${withPhoto} · 시즌 사진 ${seasonsFilled} · 받은 파일 ${files} · 거절 ${dl.refused}`); }
   }
   save();
+  progress(total, true);
   if (az) await (await az).close();
   log(`  끝: ${ids.length}명 중 사진 있는 선수 ${withPhoto} · 시즌 사진 ${seasonsFilled} · 새로 받은 파일 ${files}`);
 }
