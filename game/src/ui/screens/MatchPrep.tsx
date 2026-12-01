@@ -16,6 +16,7 @@ import { overall, bySlotFit, slotRating } from '../../engine/ratings';
 import { recommend, teamStrength } from '../../engine/ai';
 import { Crest } from '../components/Crest';
 import { Icon } from '../components/Icon';
+import { SoundToggle } from '../components/SoundToggle';
 import { Card, CompBadge, ConditionIcon, FitnessBar, PosTag, ResultDot } from '../components/bits';
 import { MENTALITY, PRESSING, Pitch } from '../views/TacticsView';
 import { placeXY } from '../../engine/placement';
@@ -240,6 +241,7 @@ export function MatchPrep() {
         <div className="hidden text-[13px] text-mid md:block">{changed ? '직접 수정한 선발로 나갑니다' : 'AI 추천 선발로 나갑니다'}</div>
         <div className="ml-auto flex min-w-0 items-center gap-2 lg:gap-4">
           <span className="hidden text-[12px] text-lo lg:inline"><kbd className="rounded border border-line-strong px-1.5 py-0.5 text-[11px] text-mid">Space</kbd> 로 확정</span>
+          <SoundToggle />
           <button onClick={closeMatch} className="h-12 shrink-0 rounded-lg px-3 text-[13px] whitespace-nowrap text-lo ring-1 ring-line transition-colors hover:text-hi lg:px-4"><span className="sm:hidden">결과만</span><span className="hidden sm:inline">결과만 보기</span></button>
           <button onClick={confirmLineup}
             className="flex h-12 min-w-0 items-center justify-center gap-2 rounded-lg bg-neon px-4 text-[15px] font-semibold whitespace-nowrap text-ink-950 transition-colors hover:bg-[#5bff3d] active:scale-[0.98] lg:min-w-[220px] lg:gap-3 lg:px-8">

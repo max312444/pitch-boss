@@ -19,9 +19,10 @@ import { FinalIntro, isFinal, ShootoutOverlay, TrophyOverlay } from '../componen
 import { money, roundLabel } from '../format';
 import { gateAmount } from '../../engine/finance';
 import { whistle } from '../sound';
+import { SoundToggle } from '../components/SoundToggle';
 
 /** 경기 속도: id 는 설정에 저장되는 값 (예전 값 0 · 1 · 2 그대로, 느리게는 3) · 화면에는 느린 순으로 */
-const SPEEDS = [{ id: 3, label: '느리게', ms: 2200 }, { id: 0, label: '보통', ms: 1100 }, { id: 1, label: '빠르게', ms: 450 }, { id: 2, label: '매우 빠르게', ms: 150 }];
+const SPEEDS = [{ id: 3, label: '느리게', short: '느림', ms: 2200 }, { id: 0, label: '보통', short: '보통', ms: 1100 }, { id: 1, label: '빠르게', short: '빠름', ms: 450 }, { id: 2, label: '매우 빠르게', short: '최고', ms: 150 }];
 const speedMs = (id: number) => (SPEEDS.find((x) => x.id === id) ?? SPEEDS[1]).ms;
 
 export function MatchScreen() {
@@ -264,11 +265,12 @@ export function MatchScreen() {
                 <button onClick={() => (half === 'now' ? resume() : setPlaying((p) => !p))} className={`h-12 w-20 shrink-0 rounded-lg text-[14px] font-semibold lg:w-28 ${half === 'now' ? 'bg-neon text-ink-950' : 'bg-ink-700 hover:bg-ink-750'}`}>{half === 'now' ? '후반 시작' : playing ? '일시정지' : '재개'}</button>
                 <div className="flex h-12 flex-1 gap-1 rounded-lg bg-ink-900 p-1">
                   {SPEEDS.map((sp) => (
-                    <button key={sp.label} onClick={() => setSpeed(sp.id)} className={`flex-1 rounded-md text-[12px] whitespace-nowrap lg:text-[13px] ${speed === sp.id ? 'bg-ink-700 font-semibold text-hi' : 'text-mid hover:text-hi'}`}>{sp.label}</button>
+                    <button key={sp.label} onClick={() => setSpeed(sp.id)} className={`flex-1 rounded-md text-[12px] whitespace-nowrap lg:text-[13px] ${speed === sp.id ? 'bg-ink-700 font-semibold text-hi' : 'text-mid hover:text-hi'}`}><span className="sm:hidden">{sp.short}</span><span className="max-sm:hidden">{sp.label}</span></button>
                   ))}
                 </div>
               </>
             )}
+            <SoundToggle />
             {m.phase !== 'full' ? (
               <button onClick={closeMatch} className="h-12 shrink-0 rounded-lg px-3 text-[13px] whitespace-nowrap text-lo ring-1 ring-line hover:text-hi lg:px-4"><span className="sm:hidden">결과만</span><span className="hidden sm:inline">결과만 보기</span></button>
             ) : (
