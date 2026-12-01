@@ -118,7 +118,21 @@ async function loadSeasonInput(season: string, mustInclude?: string): Promise<Se
     const gone = (await loadLeagueSeason(prev, id)).clubs.filter((c) => !here.has(c.club));
     if (gone.length) pools.push({ league: poolOf(id), clubs: gone });
   }
-  return { season, leagues: loaded, prevStandings, worldCups: worldCupsMeta, managers: await loadManagers(), ...(pools.length ? { pools } : {}) };
+  // 자유계약 선수: 지난 시즌 1 · 2부 선수단에 있었는데 이번 시즌 어느 구단에도 없는 선수 (계약 만료 · 방출 · 해외로 떠남).
+  // 33세 이하만 (나이가 많으면 은퇴한 것으로). 게임을 시작한 시즌에도 이적시장에 실제 그 시즌의 자유계약 선수가 있게
+  const inSquads = new Set(loaded.flatMap((l) => l.clubs.flatMap((c) => c.squad.map((sp) => sp.id))));
+  const startYear = +season.slice(0, 4);
+  const freeAgents: SquadPlayer[] = [];
+  const seen = new Set<string>();
+  for (const id of ids) {
+    if (!availableSeasons(id).includes(prev)) continue;
+    for (const c of (await loadLeagueSeason(prev, id)).clubs) for (const sp of c.squad) {
+      if (inSquads.has(sp.id) || seen.has(sp.id) || !sp.birth || startYear - +sp.birth.slice(0, 4) > 33) continue;
+      seen.add(sp.id);
+      freeAgents.push(sp);
+    }
+  }
+  return { season, leagues: loaded, prevStandings, worldCups: worldCupsMeta, managers: await loadManagers(), ...(pools.length ? { pools } : {}), ...(freeAgents.length ? { freeAgents } : {}) };
 }
 
 // 자동 저장: 진행 중 연속 호출을 묶어서 한 번만

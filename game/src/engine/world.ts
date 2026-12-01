@@ -59,6 +59,8 @@ export interface SeasonInput {
   managers?: import('./managers').ManagerData;
   /** 아래 리그 대기열 (경기 안 함): 직전 시즌 실제로 2부에서 3부로 내려간 구단. 데이터가 끝난 뒤 2부를 채운다 */
   pools?: { league: string; clubs: ClubSeasonFile[] }[];
+  /** 시작 시즌 자유계약 선수: 지난 시즌 1 · 2부에 있었는데 이번 시즌 어느 구단 선수단에도 없는 선수 (계약 만료 · 방출 · 해외 이적) */
+  freeAgents?: SquadPlayer[];
 }
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
@@ -160,6 +162,14 @@ export function createWorld(input: SeasonInput, userClubId: string, seed: number
         facilities: c.facilities, stadium: c.stadiumCapacity ?? undefined,
       };
     }
+  }
+
+  // 자유계약 선수 (구단 없이): 이번 시즌 선수단 · 대기열에 이미 있으면 건너뜀
+  for (const sp of input.freeAgents ?? []) {
+    if (players[sp.id]) continue;
+    const p = newPlayer(sp, null, seed, input.season);
+    p.contract = null; p.number = null;
+    players[sp.id] = p;
   }
 
   const w: World = {

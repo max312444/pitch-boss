@@ -297,7 +297,10 @@ export function TransfersView({ initialGroup }: { initialGroup?: Group }) {
                 </tr>
               </thead>
               <tbody>
-                {rows.length === 0 && <tr><td colSpan={10} className="px-4 py-10 text-center text-lo">{tab === 'appeal' ? '우리 구단에 오고 싶다고 연락해 온 선수가 없습니다. 이적시장 기간과 그 직전 한 달에 소속 구단과 사이가 나쁜 선수가 연락해 옵니다' : '조건에 맞는 선수가 없습니다'}</td></tr>}
+                {rows.length === 0 && <tr><td colSpan={10} className="px-4 py-10 text-center text-lo">{tab === 'appeal' ? '우리 구단에 오고 싶다고 연락해 온 선수가 없습니다. 이적시장 기간과 그 직전 한 달에 소속 구단과 사이가 나쁜 선수가 연락해 옵니다'
+                  : league === 'BOSMAN' ? '보스만 사전 계약은 계약 마지막 6개월 (1월 1일부터) · 다른 나라 구단 선수만 할 수 있습니다. 여름 이적시장에는 대상이 없습니다'
+                  : league === 'BARGAIN' ? '지금 급매물이 없습니다. 재정 규정을 크게 넘긴 구단이 이적시장 첫날 내놓고 (AI 구단도 사 감), 강등 조항이 있는 선수는 소속 구단이 강등되면 나옵니다'
+                  : league === 'FA' ? '지금 자유계약 선수가 없습니다 (다른 구단이 모두 데려갔거나, 이적시장 마감일에 정리됐습니다)' : '조건에 맞는 선수가 없습니다'}</td></tr>}
                 {rows.map(({ p, age, value }) => (
                   <tr key={p.id} onClick={() => setSel(p.id)} className={`h-12 cursor-pointer lg:h-11 shadow-[inset_0_-1px_0_var(--color-line)] transition-colors ${sel === p.id ? 'bg-neon-ghost' : p.clubId ? 'hover:bg-ink-800' : 'bg-sky/[0.06] hover:bg-sky/10'}`}>
                     <td className={`px-3 py-1.5 lg:min-w-[210px] lg:px-4 lg:py-0 ${!p.clubId ? 'shadow-[inset_3px_0_0_var(--color-sky)]' : p.clubId === w.userClubId && xi.starters.has(p.id) ? 'shadow-[inset_4px_0_0_var(--color-neon)]' : p.clubId === w.userClubId && xi.bench.has(p.id) ? 'shadow-[inset_4px_0_0_var(--color-sky)]' : ''}`}><span className="font-medium">{playerKo(p.id, p.name)}</span>

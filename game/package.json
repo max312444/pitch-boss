@@ -1,7 +1,7 @@
 {
   "name": "pitch-boss",
   "private": true,
-  "version": "2.24",
+  "version": "2.24.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
