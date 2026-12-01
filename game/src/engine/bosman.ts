@@ -107,3 +107,15 @@ export function aiBosmanDay(w: World, rng: Rng): GameEvent[] {
   }
   return [];
 }
+
+/** 사전 계약으로 시즌 끝(7월)에 바뀔 주급: 들어올 선수 (우리와 사전 계약) · 나갈 선수 (다른 구단과 사전 계약한 내 선수) */
+export function precontractWages(w: World, clubId: string) {
+  let inWage = 0, inN = 0, outWage = 0, outN = 0;
+  for (const p of Object.values(w.players)) {
+    const pc = p.precontract;
+    if (!pc || p.retired) continue;
+    if (pc.club === clubId && p.clubId !== clubId) { inWage += pc.wage; inN++; }
+    else if (p.clubId === clubId && pc.club !== clubId) { outWage += p.loan ? p.wage * p.loan.share : p.wage; outN++; }
+  }
+  return { inWage: Math.round(inWage), inN, outWage: Math.round(outWage), outN };
+}

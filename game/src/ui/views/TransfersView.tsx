@@ -20,7 +20,7 @@ import { useWorld } from '../hooks';
 import { Crest } from '../components/Crest';
 import { PosTag } from '../components/bits';
 import { koDate, money } from '../format';
-import { bosmanEligible, deadlineLeft, inFinalMonths } from '../../engine/bosman';
+import { bosmanEligible, deadlineLeft, inFinalMonths, precontractWages } from '../../engine/bosman';
 import { bargainOf, relClauseOf } from '../../engine/firesale';
 import { currentLineup, matchRules } from '../../engine/squad';
 import { useApp } from '../../store/app';
@@ -71,6 +71,8 @@ export function TransfersView({ initialGroup }: { initialGroup?: Group }) {
   const club = w.clubs[w.userClubId];
   const win = windowOpen(w.season, w.date);
   const ri = wageRoomInfo(w, w.userClubId);
+  const pcw = precontractWages(w, w.userClubId);   // 보스만 합류 · 이탈 예정 주급
+  const afterJoin = ri.room - pcw.inWage + pcw.outWage;
   const signedMoney = (v: number) => (v < 0 ? `−${money(-v)}` : money(v));
   const offers = (w.offers ?? []).filter((o) => offerValid(w, o));
   const shortlist = w.shortlist ?? [];
@@ -145,6 +147,12 @@ export function TransfersView({ initialGroup }: { initialGroup?: Group }) {
           <div className="bg-ink-850 px-4 py-3 lg:px-5 lg:py-4">
             <div className="text-[12px] text-lo">주급 여유</div>
             <div className={`tnum mt-1 text-[18px] font-semibold lg:text-[20px] ${ri.room < 0 ? 'text-amber' : ''}`}>{signedMoney(ri.room)}</div>
+            {(pcw.inN > 0 || pcw.outN > 0) && (
+              <div data-testid="wage-after-join" className="text-[12px] text-lo" title={`7월 사전 계약 반영: 들어올 ${pcw.inN}명 주급 ${money(pcw.inWage)} · 나갈 ${pcw.outN}명 주급 ${money(pcw.outWage)}`}>
+                합류 후 <b className={`tnum ${afterJoin < 0 ? 'text-amber' : 'text-mid'}`}>{signedMoney(afterJoin)}</b>
+                <span className="hidden sm:inline"> · 보스만 {pcw.inN > 0 ? `+${pcw.inN}명` : ''}{pcw.inN > 0 && pcw.outN > 0 ? ' ' : ''}{pcw.outN > 0 ? `−${pcw.outN}명` : ''}</span>
+              </div>
+            )}
           </div>
           <div className="bg-ink-850 px-4 py-3 lg:px-5 lg:py-4"><div className="text-[12px] text-lo">선수단</div><div className="tnum mt-1 text-[18px] font-semibold lg:text-[20px]">{club.squad.length}명</div></div>
         </div>
