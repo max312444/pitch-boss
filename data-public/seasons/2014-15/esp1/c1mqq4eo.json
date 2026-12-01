@@ -801,6 +801,34 @@
       "number": 31,
       "pos": "RB",
       "wage": 2500
+    },
+    {
+      "attrs": {
+        "aer": 55,
+        "com": 68,
+        "dri": 65,
+        "ldr": 68,
+        "pac": 64,
+        "pas": 72,
+        "pos": 63,
+        "sho": 62,
+        "sta": 67,
+        "str": 61,
+        "tac": 66,
+        "vis": 66
+      },
+      "birth": "1985-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 175,
+      "id": "p1jkuuoi",
+      "name": "Pablo Parez",
+      "nation": "ARG",
+      "nation2": "BOL",
+      "number": 11,
+      "pos": "CM",
+      "wage": 21500,
+      "weight": 71
     }
   ],
   "stadiumCapacity": 30778

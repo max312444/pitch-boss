@@ -637,6 +637,33 @@
       "number": 35,
       "pos": "GK",
       "wage": 17000
+    },
+    {
+      "attrs": {
+        "aer": 58,
+        "com": 70,
+        "dri": 66,
+        "ldr": 71,
+        "pac": 64,
+        "pas": 72,
+        "pos": 69,
+        "sho": 67,
+        "sta": 72,
+        "str": 62,
+        "tac": 63,
+        "vis": 74
+      },
+      "birth": "1989-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p102nxau",
+      "name": "Hernan Parez",
+      "nation": "PAR",
+      "number": 11,
+      "pos": "CM",
+      "wage": 29500,
+      "weight": 77
     }
   ],
   "stadiumCapacity": 24891

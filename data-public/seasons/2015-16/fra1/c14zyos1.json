@@ -708,6 +708,59 @@
       "pos": "GK",
       "wage": 29500,
       "weight": 83
+    },
+    {
+      "attrs": {
+        "aer": 56,
+        "com": 62,
+        "dri": 59,
+        "ldr": 59,
+        "pac": 57,
+        "pas": 53,
+        "pos": 57,
+        "sho": 66,
+        "sta": 58,
+        "str": 59,
+        "tac": 33,
+        "vis": 50
+      },
+      "birth": "1995-02-01",
+      "contract": null,
+      "foot": null,
+      "height": null,
+      "id": "p0f4ywta",
+      "name": "Youssef Benaly",
+      "nation": "FRA",
+      "nation2": "MAR",
+      "number": 12,
+      "pos": "ST",
+      "wage": 7000
+    },
+    {
+      "attrs": {
+        "aer": 71,
+        "com": 74,
+        "han": 71,
+        "ldr": 72,
+        "one": 73,
+        "pac": 57,
+        "pas": 62,
+        "pos": 70,
+        "ref": 71,
+        "sta": 57,
+        "str": 66,
+        "vis": 56
+      },
+      "birth": "1991-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 187,
+      "id": "p0arjgzy",
+      "name": "Marc Vydal",
+      "nation": "FRA",
+      "number": 16,
+      "pos": "GK",
+      "wage": 24000
     }
   ],
   "stadiumCapacity": 33150

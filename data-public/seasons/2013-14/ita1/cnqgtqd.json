@@ -844,6 +844,33 @@
       "pos": "RB",
       "wage": 7500,
       "weight": 74
+    },
+    {
+      "attrs": {
+        "aer": 50,
+        "com": 63,
+        "dri": 64,
+        "ldr": 59,
+        "pac": 58,
+        "pas": 67,
+        "pos": 63,
+        "sho": 55,
+        "sta": 66,
+        "str": 55,
+        "tac": 57,
+        "vis": 63
+      },
+      "birth": "1990-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p1xweq7l",
+      "name": "Moussa Kune",
+      "nation": "CIV",
+      "number": 90,
+      "pos": "CM",
+      "wage": 10500,
+      "weight": 73
     }
   ],
   "stadiumCapacity": 24950

@@ -605,6 +605,36 @@
       "pos": "CB",
       "wage": 23000,
       "weight": 70
+    },
+    {
+      "alt": [
+        "CM"
+      ],
+      "attrs": {
+        "aer": 71,
+        "com": 63,
+        "dri": 51,
+        "ldr": 66,
+        "pac": 63,
+        "pas": 57,
+        "pos": 70,
+        "sho": 40,
+        "sta": 63,
+        "str": 72,
+        "tac": 69,
+        "vis": 57
+      },
+      "birth": "1986-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p1tr7ov3",
+      "name": "Javi Lopaz",
+      "nation": "ESP",
+      "number": 16,
+      "pos": "CB",
+      "wage": 20500,
+      "weight": 74
     }
   ],
   "stadiumCapacity": 43667

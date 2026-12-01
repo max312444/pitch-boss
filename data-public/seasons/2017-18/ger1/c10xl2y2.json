@@ -714,6 +714,64 @@
       "pos": "GK",
       "wage": 24500,
       "weight": 90
+    },
+    {
+      "attrs": {
+        "aer": 56,
+        "com": 65,
+        "dri": 65,
+        "ldr": 62,
+        "pac": 57,
+        "pas": 64,
+        "pos": 62,
+        "sho": 57,
+        "sta": 65,
+        "str": 60,
+        "tac": 58,
+        "vis": 63
+      },
+      "birth": "1998-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 172,
+      "id": "p18k6z7m",
+      "name": "Dennis Gaiger",
+      "nation": "GER",
+      "number": 32,
+      "pos": "CM",
+      "wage": 17500,
+      "weight": 65
+    },
+    {
+      "alt": [
+        "RB"
+      ],
+      "attrs": {
+        "aer": 63,
+        "com": 58,
+        "dri": 44,
+        "ldr": 64,
+        "pac": 55,
+        "pas": 50,
+        "pos": 61,
+        "sho": 35,
+        "sta": 53,
+        "str": 60,
+        "tac": 65,
+        "vis": 44
+      },
+      "birth": "1998-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 170,
+      "id": "p09yfyzw",
+      "loan": "ch3dbsi",
+      "name": "Felix Pesslack",
+      "nation": "GER",
+      "number": null,
+      "pos": "CB",
+      "wage": 8000,
+      "weight": 74
     }
   ],
   "stadiumCapacity": 30150

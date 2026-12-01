@@ -585,6 +585,179 @@
       "number": 28,
       "pos": "RB",
       "wage": 4500
+    },
+    {
+      "alt": [
+        "LB"
+      ],
+      "attrs": {
+        "aer": 60,
+        "com": 70,
+        "dri": 69,
+        "ldr": 66,
+        "pac": 72,
+        "pas": 66,
+        "pos": 67,
+        "sho": 51,
+        "sta": 71,
+        "str": 64,
+        "tac": 68,
+        "vis": 64
+      },
+      "birth": "1984-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 177,
+      "id": "p04d7h6x",
+      "name": "Fernando Vaga",
+      "nation": "ESP",
+      "number": 3,
+      "pos": "RB",
+      "wage": 14500,
+      "weight": 71
+    },
+    {
+      "alt": [
+        "DM"
+      ],
+      "attrs": {
+        "aer": 63,
+        "com": 74,
+        "dri": 77,
+        "ldr": 72,
+        "pac": 68,
+        "pas": 78,
+        "pos": 76,
+        "sho": 68,
+        "sta": 75,
+        "str": 68,
+        "tac": 69,
+        "vis": 77
+      },
+      "birth": "1981-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p1l6wl8f",
+      "name": "Arzo",
+      "nation": "ESP",
+      "number": 8,
+      "pos": "CM",
+      "wage": 30000,
+      "weight": 78
+    },
+    {
+      "alt": [
+        "AM"
+      ],
+      "attrs": {
+        "aer": 72,
+        "com": 71,
+        "dri": 72,
+        "ldr": 71,
+        "pac": 74,
+        "pas": 67,
+        "pos": 72,
+        "sho": 77,
+        "sta": 68,
+        "str": 71,
+        "tac": 43,
+        "vis": 65
+      },
+      "birth": "1979-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 181,
+      "id": "p17h51ur",
+      "name": "Fernando Fernendez",
+      "nation": "ESP",
+      "number": 9,
+      "pos": "ST",
+      "wage": 20500
+    },
+    {
+      "attrs": {
+        "aer": 74,
+        "com": 73,
+        "han": 72,
+        "ldr": 69,
+        "one": 70,
+        "pac": 54,
+        "pas": 64,
+        "pos": 77,
+        "ref": 75,
+        "sta": 63,
+        "str": 69,
+        "vis": 61
+      },
+      "birth": "1976-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 185,
+      "id": "p0b0hmu5",
+      "name": "Rycardo",
+      "nation": "POR",
+      "number": 13,
+      "pos": "GK",
+      "wage": 20000
+    },
+    {
+      "alt": [
+        "LB",
+        "LM"
+      ],
+      "attrs": {
+        "aer": 64,
+        "com": 72,
+        "dri": 73,
+        "ldr": 68,
+        "pac": 76,
+        "pas": 70,
+        "pos": 73,
+        "sho": 56,
+        "sta": 79,
+        "str": 69,
+        "tac": 74,
+        "vis": 72
+      },
+      "birth": "1981-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 186,
+      "id": "p1ra5y41",
+      "name": "Marko Bebic",
+      "nation": "CRO",
+      "number": 17,
+      "pos": "RB",
+      "wage": 25500,
+      "weight": 74
+    },
+    {
+      "attrs": {
+        "aer": 69,
+        "com": 76,
+        "dri": 71,
+        "ldr": 67,
+        "pac": 70,
+        "pas": 64,
+        "pos": 71,
+        "sho": 76,
+        "sta": 72,
+        "str": 73,
+        "tac": 44,
+        "vis": 62
+      },
+      "birth": "1978-12-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p196otzc",
+      "name": "Jose Mary",
+      "nation": "ESP",
+      "number": null,
+      "pos": "ST",
+      "wage": 19000,
+      "weight": 78
     }
   ],
   "stadiumCapacity": 60721

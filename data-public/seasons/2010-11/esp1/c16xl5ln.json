@@ -655,6 +655,63 @@
       "pos": "CB",
       "wage": 10000,
       "weight": 75
+    },
+    {
+      "alt": [
+        "DM"
+      ],
+      "attrs": {
+        "aer": 62,
+        "com": 75,
+        "dri": 74,
+        "ldr": 75,
+        "pac": 72,
+        "pas": 76,
+        "pos": 70,
+        "sho": 69,
+        "sta": 79,
+        "str": 71,
+        "tac": 67,
+        "vis": 78
+      },
+      "birth": "1983-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p12n3tgs",
+      "name": "Gaby",
+      "nation": "ESP",
+      "number": 14,
+      "pos": "CM",
+      "wage": 35000,
+      "weight": 74
+    },
+    {
+      "attrs": {
+        "aer": 61,
+        "com": 64,
+        "dri": 65,
+        "ldr": 59,
+        "pac": 65,
+        "pas": 53,
+        "pos": 62,
+        "sho": 66,
+        "sta": 60,
+        "str": 64,
+        "tac": 36,
+        "vis": 56
+      },
+      "birth": "1990-09-01",
+      "contract": null,
+      "foot": null,
+      "height": 185,
+      "id": "p111lvxw",
+      "loan": "boyaca-chico",
+      "name": "Marco Parez",
+      "nation": "COL",
+      "number": 18,
+      "pos": "ST",
+      "wage": 9000
     }
   ],
   "stadiumCapacity": 43110

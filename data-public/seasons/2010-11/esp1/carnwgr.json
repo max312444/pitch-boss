@@ -645,6 +645,59 @@
       "pos": "RB",
       "wage": 8000,
       "weight": 78
+    },
+    {
+      "attrs": {
+        "aer": 72,
+        "com": 65,
+        "dri": 55,
+        "ldr": 72,
+        "pac": 63,
+        "pas": 62,
+        "pos": 74,
+        "sho": 41,
+        "sta": 66,
+        "str": 73,
+        "tac": 70,
+        "vis": 55
+      },
+      "birth": "1979-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p0qrgvie",
+      "name": "Cata Dyaz",
+      "nation": "ARG",
+      "number": 2,
+      "pos": "CB",
+      "verify": true,
+      "wage": 16000
+    },
+    {
+      "attrs": {
+        "aer": 62,
+        "com": 73,
+        "dri": 72,
+        "ldr": 76,
+        "pac": 67,
+        "pas": 78,
+        "pos": 71,
+        "sho": 67,
+        "sta": 77,
+        "str": 69,
+        "tac": 71,
+        "vis": 77
+      },
+      "birth": "1981-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 188,
+      "id": "p14czej1",
+      "name": "Borja Fernandaz",
+      "nation": "ESP",
+      "number": 6,
+      "pos": "CM",
+      "wage": 33500
     }
   ],
   "stadiumCapacity": 16500

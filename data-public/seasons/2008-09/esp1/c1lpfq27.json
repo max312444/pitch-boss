@@ -723,6 +723,33 @@
       "pos": "CM",
       "wage": 35500,
       "weight": 81
+    },
+    {
+      "attrs": {
+        "aer": 72,
+        "com": 72,
+        "dri": 74,
+        "ldr": 68,
+        "pac": 75,
+        "pas": 64,
+        "pos": 70,
+        "sho": 73,
+        "sta": 69,
+        "str": 75,
+        "tac": 40,
+        "vis": 68
+      },
+      "birth": "1982-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p0ys13il",
+      "name": "Javier Purtillo",
+      "nation": "ESP",
+      "number": 9,
+      "pos": "ST",
+      "wage": 21500,
+      "weight": 70
     }
   ],
   "stadiumCapacity": 23576

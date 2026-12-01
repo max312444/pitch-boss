@@ -779,6 +779,33 @@
       "number": null,
       "pos": "CM",
       "wage": 23000
+    },
+    {
+      "attrs": {
+        "aer": 58,
+        "com": 69,
+        "dri": 70,
+        "ldr": 69,
+        "pac": 64,
+        "pas": 71,
+        "pos": 67,
+        "sho": 67,
+        "sta": 71,
+        "str": 67,
+        "tac": 67,
+        "vis": 68
+      },
+      "birth": "1992-10-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p0w7ln6t",
+      "name": "Alex Fernandaz",
+      "nation": "ESP",
+      "number": 8,
+      "pos": "CM",
+      "wage": 61500,
+      "weight": 74
     }
   ],
   "stadiumCapacity": 26000

@@ -587,6 +587,32 @@
       "number": null,
       "pos": "ST",
       "wage": 4000
+    },
+    {
+      "attrs": {
+        "aer": 53,
+        "com": 63,
+        "dri": 62,
+        "ldr": 63,
+        "pac": 62,
+        "pas": 68,
+        "pos": 60,
+        "sho": 57,
+        "sta": 69,
+        "str": 58,
+        "tac": 62,
+        "vis": 67
+      },
+      "birth": "1983-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p05nus88",
+      "name": "Dimas Dalgado",
+      "nation": "ESP",
+      "number": null,
+      "pos": "CM",
+      "wage": 17000
     }
   ],
   "stadiumCapacity": 9025

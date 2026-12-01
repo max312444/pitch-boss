@@ -1042,6 +1042,32 @@
       "number": null,
       "pos": "LB",
       "wage": 2500
+    },
+    {
+      "attrs": {
+        "aer": 60,
+        "com": 72,
+        "dri": 73,
+        "ldr": 69,
+        "pac": 65,
+        "pas": 73,
+        "pos": 70,
+        "sho": 67,
+        "sta": 73,
+        "str": 67,
+        "tac": 69,
+        "vis": 75
+      },
+      "birth": "1986-10-01",
+      "contract": null,
+      "foot": null,
+      "height": 174,
+      "id": "p1jyysgm",
+      "name": "Abdoulaye Diarre",
+      "nation": "CIV",
+      "number": 34,
+      "pos": "CM",
+      "wage": 25000
     }
   ],
   "stadiumCapacity": 75817

@@ -635,6 +635,32 @@
       "number": null,
       "pos": "CM",
       "wage": 8500
+    },
+    {
+      "attrs": {
+        "aer": 55,
+        "com": 56,
+        "han": 57,
+        "ldr": 57,
+        "one": 57,
+        "pac": 40,
+        "pas": 48,
+        "pos": 56,
+        "ref": 58,
+        "sta": 43,
+        "str": 49,
+        "vis": 45
+      },
+      "birth": "1988-03-01",
+      "contract": null,
+      "foot": null,
+      "height": null,
+      "id": "p1ev1rjz",
+      "name": "Abdoulaye Cuulibaly",
+      "nation": "SEN",
+      "number": 40,
+      "pos": "GK",
+      "wage": 3500
     }
   ],
   "stadiumCapacity": 41965

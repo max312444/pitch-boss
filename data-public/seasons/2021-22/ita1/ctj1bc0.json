@@ -683,6 +683,65 @@
       "pos": "ST",
       "wage": 92000,
       "weight": 92
+    },
+    {
+      "attrs": {
+        "aer": 77,
+        "com": 72,
+        "dri": 56,
+        "ldr": 73,
+        "pac": 62,
+        "pas": 60,
+        "pos": 75,
+        "sho": 46,
+        "sta": 65,
+        "str": 75,
+        "tac": 76,
+        "vis": 54
+      },
+      "birth": "1997-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 187,
+      "id": "p047vt2a",
+      "name": "Luiz Felype",
+      "nation": "BRA",
+      "nation2": "ITA",
+      "number": 3,
+      "pos": "CB",
+      "wage": 45000,
+      "weight": 80
+    },
+    {
+      "alt": [
+        "CM",
+        "DM"
+      ],
+      "attrs": {
+        "aer": 72,
+        "com": 70,
+        "dri": 54,
+        "ldr": 73,
+        "pac": 68,
+        "pas": 63,
+        "pos": 73,
+        "sho": 45,
+        "sta": 67,
+        "str": 76,
+        "tac": 72,
+        "vis": 56
+      },
+      "birth": "1993-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 184,
+      "id": "p02e5mhd",
+      "name": "Petric",
+      "nation": "ESP",
+      "number": 4,
+      "pos": "CB",
+      "wage": 44000,
+      "weight": 72
     }
   ],
   "stadiumCapacity": 70634

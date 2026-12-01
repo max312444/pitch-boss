@@ -636,6 +636,91 @@
       "pos": "RW",
       "wage": 31500,
       "weight": 67
+    },
+    {
+      "attrs": {
+        "aer": 54,
+        "com": 60,
+        "dri": 62,
+        "ldr": 56,
+        "pac": 55,
+        "pas": 62,
+        "pos": 57,
+        "sho": 57,
+        "sta": 64,
+        "str": 58,
+        "tac": 56,
+        "vis": 60
+      },
+      "birth": "1976-11-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p1t36mdn",
+      "name": "Sergio Gonzelez",
+      "nation": "ESP",
+      "number": 8,
+      "pos": "CM",
+      "wage": 9000
+    },
+    {
+      "alt": [
+        "RW"
+      ],
+      "attrs": {
+        "aer": 55,
+        "com": 52,
+        "dri": 50,
+        "ldr": 50,
+        "pac": 57,
+        "pas": 48,
+        "pos": 54,
+        "sho": 59,
+        "sta": 50,
+        "str": 56,
+        "tac": 24,
+        "vis": 49
+      },
+      "birth": "1993-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 169,
+      "id": "p0im5mvl",
+      "loan": "c3rxz75",
+      "name": "Wellington Sylva",
+      "nation": "BRA",
+      "nation2": "ESP",
+      "number": 11,
+      "pos": "ST",
+      "wage": 3500,
+      "weight": 65
+    },
+    {
+      "attrs": {
+        "aer": 47,
+        "com": 53,
+        "dri": 55,
+        "ldr": 58,
+        "pac": 62,
+        "pas": 56,
+        "pos": 60,
+        "sho": 38,
+        "sta": 61,
+        "str": 55,
+        "tac": 57,
+        "vis": 53
+      },
+      "birth": "1976-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p0y7gpcc",
+      "name": "Juanfren",
+      "nation": "ESP",
+      "number": 12,
+      "pos": "RB",
+      "wage": 6000,
+      "weight": 78
     }
   ],
   "stadiumCapacity": 26354

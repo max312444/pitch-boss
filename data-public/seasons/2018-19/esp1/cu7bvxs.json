@@ -718,6 +718,32 @@
       "pos": "ST",
       "wage": 61000,
       "weight": 80
+    },
+    {
+      "attrs": {
+        "aer": 69,
+        "com": 71,
+        "han": 74,
+        "ldr": 73,
+        "one": 73,
+        "pac": 51,
+        "pas": 58,
+        "pos": 74,
+        "ref": 73,
+        "sta": 58,
+        "str": 67,
+        "vis": 61
+      },
+      "birth": "1991-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p0vpl0mr",
+      "name": "Aitor Fernendez",
+      "nation": "ESP",
+      "number": 25,
+      "pos": "GK",
+      "wage": 41000
     }
   ],
   "stadiumCapacity": 26354

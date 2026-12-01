@@ -674,6 +674,34 @@
       "number": 28,
       "pos": "RB",
       "wage": 13000
+    },
+    {
+      "attrs": {
+        "aer": 56,
+        "com": 64,
+        "dri": 61,
+        "ldr": 59,
+        "pac": 59,
+        "pas": 68,
+        "pos": 59,
+        "sho": 56,
+        "sta": 63,
+        "str": 59,
+        "tac": 56,
+        "vis": 61
+      },
+      "birth": "1993-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 184,
+      "id": "p0b44vg7",
+      "name": "Karim Coulibely",
+      "nation": "FRA",
+      "nation2": "SEN",
+      "number": 11,
+      "pos": "CM",
+      "wage": 16500,
+      "weight": 80
     }
   ],
   "stadiumCapacity": 20087

@@ -830,6 +830,32 @@
       "pos": "RW",
       "wage": 14500,
       "weight": 78
+    },
+    {
+      "attrs": {
+        "aer": 52,
+        "com": 59,
+        "dri": 56,
+        "ldr": 55,
+        "pac": 55,
+        "pas": 60,
+        "pos": 60,
+        "sho": 55,
+        "sta": 63,
+        "str": 52,
+        "tac": 55,
+        "vis": 61
+      },
+      "birth": "1991-08-01",
+      "contract": null,
+      "foot": null,
+      "height": null,
+      "id": "p11tck0o",
+      "name": "Adama Toore",
+      "nation": "MLI",
+      "number": 24,
+      "pos": "CM",
+      "wage": 6500
     }
   ],
   "stadiumCapacity": 19010

@@ -790,6 +790,59 @@
       "pos": "LB",
       "wage": 9500,
       "weight": 80
+    },
+    {
+      "attrs": {
+        "aer": 64,
+        "com": 66,
+        "dri": 72,
+        "ldr": 69,
+        "pac": 75,
+        "pas": 69,
+        "pos": 71,
+        "sho": 50,
+        "sta": 72,
+        "str": 69,
+        "tac": 74,
+        "vis": 62
+      },
+      "birth": "1984-10-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p1cmwzxk",
+      "name": "Giovanni Marchesa",
+      "nation": "ITA",
+      "number": 12,
+      "pos": "RB",
+      "wage": 20000,
+      "weight": 75
+    },
+    {
+      "attrs": {
+        "aer": 50,
+        "com": 62,
+        "dri": 58,
+        "ldr": 56,
+        "pac": 55,
+        "pas": 61,
+        "pos": 56,
+        "sho": 51,
+        "sta": 58,
+        "str": 55,
+        "tac": 57,
+        "vis": 62
+      },
+      "birth": "1989-05-01",
+      "contract": null,
+      "foot": null,
+      "height": null,
+      "id": "p147yzw9",
+      "name": "Andrea D'Amicu",
+      "nation": "ITA",
+      "number": 20,
+      "pos": "CM",
+      "wage": 6000
     }
   ],
   "stadiumCapacity": 23420

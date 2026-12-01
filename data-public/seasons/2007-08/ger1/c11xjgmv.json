@@ -832,6 +832,33 @@
       "pos": "CM",
       "wage": 7000,
       "weight": 74
+    },
+    {
+      "attrs": {
+        "aer": 68,
+        "com": 68,
+        "han": 71,
+        "ldr": 65,
+        "one": 68,
+        "pac": 51,
+        "pas": 60,
+        "pos": 68,
+        "ref": 69,
+        "sta": 57,
+        "str": 64,
+        "vis": 55
+      },
+      "birth": "1986-12-01",
+      "contract": null,
+      "foot": null,
+      "height": null,
+      "id": "p1n91o18",
+      "name": "Daniel Riamer",
+      "nation": "GER",
+      "nation2": "USA",
+      "number": 28,
+      "pos": "GK",
+      "wage": 13500
     }
   ],
   "stadiumCapacity": 27300

@@ -717,6 +717,60 @@
       "number": null,
       "pos": "ST",
       "wage": 1500
+    },
+    {
+      "attrs": {
+        "aer": 63,
+        "com": 75,
+        "dri": 75,
+        "ldr": 71,
+        "pac": 68,
+        "pas": 77,
+        "pos": 75,
+        "sho": 68,
+        "sta": 74,
+        "str": 67,
+        "tac": 72,
+        "vis": 76
+      },
+      "birth": "1984-12-01",
+      "contract": null,
+      "foot": null,
+      "height": 184,
+      "id": "p0m39xcx",
+      "name": "Andrea Lezzari",
+      "nation": "ITA",
+      "number": 10,
+      "pos": "CM",
+      "wage": 29000,
+      "weight": 75
+    },
+    {
+      "attrs": {
+        "aer": 50,
+        "com": 64,
+        "dri": 62,
+        "ldr": 61,
+        "pac": 59,
+        "pas": 64,
+        "pos": 56,
+        "sho": 52,
+        "sta": 66,
+        "str": 59,
+        "tac": 57,
+        "vis": 61
+      },
+      "birth": "1989-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p0rr4x9o",
+      "name": "Rafael Acoste",
+      "nation": "VEN",
+      "number": null,
+      "pos": "CM",
+      "wage": 7500,
+      "weight": 73
     }
   ],
   "stadiumCapacity": 16416

@@ -788,6 +788,63 @@
       "number": 29,
       "pos": "CM",
       "wage": 3500
+    },
+    {
+      "alt": [
+        "CB"
+      ],
+      "attrs": {
+        "aer": 60,
+        "com": 60,
+        "dri": 60,
+        "ldr": 59,
+        "pac": 65,
+        "pas": 56,
+        "pos": 62,
+        "sho": 62,
+        "sta": 59,
+        "str": 65,
+        "tac": 33,
+        "vis": 53
+      },
+      "birth": "1985-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 186,
+      "id": "p04hruxd",
+      "name": "Oumar N'Diaie",
+      "nation": "FRA",
+      "nation2": "MTN",
+      "number": 26,
+      "pos": "ST",
+      "wage": 6000,
+      "weight": 79
+    },
+    {
+      "attrs": {
+        "aer": 61,
+        "com": 65,
+        "han": 67,
+        "ldr": 66,
+        "one": 65,
+        "pac": 46,
+        "pas": 57,
+        "pos": 66,
+        "ref": 65,
+        "sta": 54,
+        "str": 63,
+        "vis": 53
+      },
+      "birth": "1986-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 184,
+      "id": "p0h3hxia",
+      "name": "Damien Perquys",
+      "nation": "FRA",
+      "number": 30,
+      "pos": "GK",
+      "wage": 8500
     }
   ],
   "stadiumCapacity": 21068

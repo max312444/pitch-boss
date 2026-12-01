@@ -663,6 +663,33 @@
       "pos": "CM",
       "wage": 26000,
       "weight": 72
+    },
+    {
+      "attrs": {
+        "aer": 85,
+        "com": 94,
+        "dri": 94,
+        "ldr": 89,
+        "pac": 89,
+        "pas": 96,
+        "pos": 92,
+        "sho": 87,
+        "sta": 94,
+        "str": 88,
+        "tac": 92,
+        "vis": 95
+      },
+      "birth": "1980-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 170,
+      "id": "p1bpuwn0",
+      "name": "Xevi",
+      "nation": "ESP",
+      "number": 6,
+      "pos": "CM",
+      "wage": 228500,
+      "weight": 68
     }
   ],
   "stadiumCapacity": 105000

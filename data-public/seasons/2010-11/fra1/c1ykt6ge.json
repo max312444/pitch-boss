@@ -825,6 +825,33 @@
       "number": null,
       "pos": "AM",
       "wage": 4500
+    },
+    {
+      "attrs": {
+        "aer": 64,
+        "com": 62,
+        "dri": 46,
+        "ldr": 63,
+        "pac": 58,
+        "pas": 56,
+        "pos": 67,
+        "sho": 35,
+        "sta": 57,
+        "str": 67,
+        "tac": 63,
+        "vis": 50
+      },
+      "birth": "1981-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 175,
+      "id": "p1257vql",
+      "name": "Franco Sose",
+      "nation": "ARG",
+      "number": 2,
+      "pos": "CB",
+      "wage": 6000,
+      "weight": 72
     }
   ],
   "stadiumCapacity": 19010

@@ -605,6 +605,61 @@
       "pos": "ST",
       "wage": 160500,
       "weight": 69
+    },
+    {
+      "attrs": {
+        "aer": 91,
+        "com": 96,
+        "dri": 91,
+        "ldr": 92,
+        "pac": 95,
+        "pas": 87,
+        "pos": 94,
+        "sho": 93,
+        "sta": 90,
+        "str": 96,
+        "tac": 63,
+        "vis": 87
+      },
+      "birth": "1987-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p1m7y5w3",
+      "name": "Luis Suaraz",
+      "nation": "URU",
+      "number": 9,
+      "pos": "ST",
+      "wage": 459000,
+      "weight": 86
+    },
+    {
+      "attrs": {
+        "aer": 68,
+        "com": 79,
+        "dri": 77,
+        "ldr": 77,
+        "pac": 76,
+        "pas": 86,
+        "pos": 80,
+        "sho": 76,
+        "sta": 82,
+        "str": 76,
+        "tac": 75,
+        "vis": 83
+      },
+      "birth": "1993-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 174,
+      "id": "p0gdxd9z",
+      "name": "Refinha",
+      "nation": "BRA",
+      "nation2": "ESP",
+      "number": 12,
+      "pos": "CM",
+      "wage": 187500,
+      "weight": 71
     }
   ],
   "stadiumCapacity": 105000

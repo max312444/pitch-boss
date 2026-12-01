@@ -674,6 +674,34 @@
       "pos": "GK",
       "wage": 3000,
       "weight": 88
+    },
+    {
+      "attrs": {
+        "aer": 70,
+        "com": 68,
+        "dri": 71,
+        "ldr": 63,
+        "pac": 68,
+        "pas": 64,
+        "pos": 66,
+        "sho": 73,
+        "sta": 65,
+        "str": 73,
+        "tac": 37,
+        "vis": 63
+      },
+      "birth": "1986-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 188,
+      "id": "p19h2uwg",
+      "name": "Mamadou Samessa",
+      "nation": "MLI",
+      "nation2": "FRA",
+      "number": 27,
+      "pos": "ST",
+      "wage": 17000,
+      "weight": 82
     }
   ],
   "stadiumCapacity": 25000

@@ -750,6 +750,64 @@
       "pos": "LB",
       "wage": 25000,
       "weight": 78
+    },
+    {
+      "alt": [
+        "ST"
+      ],
+      "attrs": {
+        "aer": 54,
+        "com": 63,
+        "dri": 66,
+        "ldr": 62,
+        "pac": 62,
+        "pas": 65,
+        "pos": 60,
+        "sho": 61,
+        "sta": 68,
+        "str": 58,
+        "tac": 64,
+        "vis": 69
+      },
+      "birth": "1990-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 177,
+      "id": "p1xfa0yb",
+      "name": "Dejan Lazaravic",
+      "nation": "SVN",
+      "number": 7,
+      "pos": "CM",
+      "wage": 16000,
+      "weight": 68
+    },
+    {
+      "attrs": {
+        "aer": 65,
+        "com": 70,
+        "dri": 69,
+        "ldr": 61,
+        "pac": 65,
+        "pas": 59,
+        "pos": 64,
+        "sho": 68,
+        "sta": 63,
+        "str": 65,
+        "tac": 36,
+        "vis": 63
+      },
+      "birth": "1986-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 188,
+      "id": "p19h2uwg",
+      "name": "Mamadou Samessa",
+      "nation": "MLI",
+      "nation2": "FRA",
+      "number": 11,
+      "pos": "ST",
+      "wage": 15500,
+      "weight": 82
     }
   ],
   "stadiumCapacity": 31045

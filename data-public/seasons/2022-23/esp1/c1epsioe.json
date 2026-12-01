@@ -751,6 +751,32 @@
       "pos": "ST",
       "wage": 17000,
       "weight": 82
+    },
+    {
+      "attrs": {
+        "aer": 52,
+        "com": 64,
+        "dri": 60,
+        "ldr": 60,
+        "pac": 63,
+        "pas": 66,
+        "pos": 62,
+        "sho": 56,
+        "sta": 65,
+        "str": 59,
+        "tac": 64,
+        "vis": 65
+      },
+      "birth": "1988-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 178,
+      "id": "p0w89z3q",
+      "name": "Dani Rodryguez",
+      "nation": "ESP",
+      "number": 14,
+      "pos": "CM",
+      "wage": 25500
     }
   ],
   "stadiumCapacity": 25736

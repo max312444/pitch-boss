@@ -665,6 +665,60 @@
       "pos": "CM",
       "wage": 37000,
       "weight": 77
+    },
+    {
+      "attrs": {
+        "aer": 75,
+        "com": 66,
+        "dri": 59,
+        "ldr": 75,
+        "pac": 67,
+        "pas": 63,
+        "pos": 76,
+        "sho": 45,
+        "sta": 69,
+        "str": 70,
+        "tac": 73,
+        "vis": 60
+      },
+      "birth": "1979-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p0qrgvie",
+      "name": "Cata Dyaz",
+      "nation": "ARG",
+      "number": 3,
+      "pos": "CB",
+      "verify": true,
+      "wage": 19500
+    },
+    {
+      "attrs": {
+        "aer": 55,
+        "com": 64,
+        "dri": 64,
+        "ldr": 62,
+        "pac": 58,
+        "pas": 70,
+        "pos": 65,
+        "sho": 57,
+        "sta": 68,
+        "str": 60,
+        "tac": 62,
+        "vis": 67
+      },
+      "birth": "1988-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p18sfrpe",
+      "name": "Adrian Gonzalaz",
+      "nation": "ESP",
+      "number": 23,
+      "pos": "CM",
+      "wage": 12500,
+      "weight": 76
     }
   ],
   "stadiumCapacity": 16500

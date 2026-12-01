@@ -697,6 +697,36 @@
       "number": 37,
       "pos": "CM",
       "wage": 2000
+    },
+    {
+      "alt": [
+        "AM"
+      ],
+      "attrs": {
+        "aer": 58,
+        "com": 64,
+        "dri": 65,
+        "ldr": 62,
+        "pac": 62,
+        "pas": 66,
+        "pos": 61,
+        "sho": 63,
+        "sta": 70,
+        "str": 62,
+        "tac": 65,
+        "vis": 70
+      },
+      "birth": "1987-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 170,
+      "id": "p1e1k6vm",
+      "name": "Carlos Eduardu",
+      "nation": "BRA",
+      "number": 33,
+      "pos": "CM",
+      "wage": 15500,
+      "weight": 67
     }
   ],
   "stadiumCapacity": 30150

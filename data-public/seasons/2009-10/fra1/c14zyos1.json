@@ -639,6 +639,34 @@
       "number": 30,
       "pos": "GK",
       "wage": 15000
+    },
+    {
+      "attrs": {
+        "aer": 68,
+        "com": 60,
+        "dri": 49,
+        "ldr": 67,
+        "pac": 58,
+        "pas": 56,
+        "pos": 66,
+        "sho": 41,
+        "sta": 60,
+        "str": 64,
+        "tac": 69,
+        "vis": 50
+      },
+      "birth": "1985-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 181,
+      "id": "p12v3wba",
+      "name": "Mohamed Fufana",
+      "nation": "FRA",
+      "nation2": "MLI",
+      "number": 2,
+      "pos": "CB",
+      "wage": 7500,
+      "weight": 72
     }
   ],
   "stadiumCapacity": 33150

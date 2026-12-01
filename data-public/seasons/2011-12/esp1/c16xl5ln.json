@@ -644,6 +644,62 @@
       "number": 29,
       "pos": "CM",
       "wage": 9000
+    },
+    {
+      "alt": [
+        "LB"
+      ],
+      "attrs": {
+        "aer": 58,
+        "com": 67,
+        "dri": 60,
+        "ldr": 66,
+        "pac": 63,
+        "pas": 67,
+        "pos": 64,
+        "sho": 58,
+        "sta": 66,
+        "str": 61,
+        "tac": 58,
+        "vis": 68
+      },
+      "birth": "1990-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 178,
+      "id": "p19cic4q",
+      "name": "Juan Cerlos",
+      "nation": "ESP",
+      "number": 11,
+      "pos": "CM",
+      "wage": 17500,
+      "weight": 62
+    },
+    {
+      "attrs": {
+        "aer": 53,
+        "com": 57,
+        "dri": 56,
+        "ldr": 49,
+        "pac": 54,
+        "pas": 48,
+        "pos": 53,
+        "sho": 57,
+        "sta": 50,
+        "str": 57,
+        "tac": 29,
+        "vis": 51
+      },
+      "birth": "1994-11-01",
+      "contract": null,
+      "foot": null,
+      "height": 164,
+      "id": "p0as9b6r",
+      "name": "Joel Velencia",
+      "nation": "ECU",
+      "number": 27,
+      "pos": "ST",
+      "wage": 4500
     }
   ],
   "stadiumCapacity": 43110

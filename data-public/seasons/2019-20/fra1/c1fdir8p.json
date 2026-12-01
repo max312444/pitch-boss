@@ -710,6 +710,34 @@
       "pos": "RW",
       "wage": 14000,
       "weight": 72
+    },
+    {
+      "attrs": {
+        "aer": 65,
+        "com": 64,
+        "dri": 49,
+        "ldr": 62,
+        "pac": 59,
+        "pas": 54,
+        "pos": 67,
+        "sho": 34,
+        "sta": 60,
+        "str": 63,
+        "tac": 67,
+        "vis": 48
+      },
+      "birth": "1994-11-01",
+      "contract": null,
+      "foot": null,
+      "height": 181,
+      "id": "p03k3491",
+      "name": "Abdoulaye Cysse",
+      "nation": "FRA",
+      "nation2": "GUI",
+      "number": 3,
+      "pos": "CB",
+      "verify": true,
+      "wage": 14000
     }
   ],
   "stadiumCapacity": 18000

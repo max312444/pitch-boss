@@ -691,6 +691,34 @@
       "number": null,
       "pos": "CB",
       "wage": 18000
+    },
+    {
+      "attrs": {
+        "aer": 61,
+        "com": 60,
+        "han": 59,
+        "ldr": 60,
+        "one": 63,
+        "pac": 46,
+        "pas": 53,
+        "pos": 61,
+        "ref": 63,
+        "sta": 47,
+        "str": 58,
+        "vis": 49
+      },
+      "birth": "1989-12-01",
+      "contract": null,
+      "foot": null,
+      "height": 190,
+      "id": "p0uhdyhl",
+      "name": "Ibrahim Kune",
+      "nation": "CIV",
+      "nation2": "GUI",
+      "number": 16,
+      "pos": "GK",
+      "wage": 8000,
+      "weight": 83
     }
   ],
   "stadiumCapacity": 6600

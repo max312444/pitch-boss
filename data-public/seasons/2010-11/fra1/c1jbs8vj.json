@@ -674,6 +674,33 @@
       "pos": "CM",
       "wage": 12000,
       "weight": 70
+    },
+    {
+      "attrs": {
+        "aer": 70,
+        "com": 77,
+        "dri": 71,
+        "ldr": 75,
+        "pac": 78,
+        "pas": 76,
+        "pos": 73,
+        "sho": 56,
+        "sta": 77,
+        "str": 70,
+        "tac": 81,
+        "vis": 67
+      },
+      "birth": "1980-10-01",
+      "contract": null,
+      "foot": null,
+      "height": 186,
+      "id": "p1hg06m5",
+      "name": "Adama Coulibali",
+      "nation": "MLI",
+      "nation2": "FRA",
+      "number": 6,
+      "pos": "RB",
+      "wage": 26500
     }
   ],
   "stadiumCapacity": 18541

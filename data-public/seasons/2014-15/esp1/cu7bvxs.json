@@ -732,6 +732,33 @@
       "pos": "LB",
       "wage": 12000,
       "weight": 69
+    },
+    {
+      "attrs": {
+        "aer": 65,
+        "com": 68,
+        "dri": 63,
+        "ldr": 68,
+        "pac": 71,
+        "pas": 63,
+        "pos": 69,
+        "sho": 72,
+        "sta": 63,
+        "str": 67,
+        "tac": 38,
+        "vis": 61
+      },
+      "birth": "1989-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 177,
+      "id": "p1yr863l",
+      "name": "Rafael Martyns",
+      "nation": "BRA",
+      "number": 9,
+      "pos": "ST",
+      "wage": 21000,
+      "weight": 77
     }
   ],
   "stadiumCapacity": 26354

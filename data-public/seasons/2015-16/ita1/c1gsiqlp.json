@@ -687,6 +687,33 @@
       "pos": "RB",
       "wage": 40500,
       "weight": 76
+    },
+    {
+      "attrs": {
+        "aer": 60,
+        "com": 64,
+        "dri": 64,
+        "ldr": 63,
+        "pac": 69,
+        "pas": 65,
+        "pos": 69,
+        "sho": 46,
+        "sta": 69,
+        "str": 60,
+        "tac": 69,
+        "vis": 62
+      },
+      "birth": "1984-10-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p1cmwzxk",
+      "name": "Giovanni Marchesa",
+      "nation": "ITA",
+      "number": 15,
+      "pos": "RB",
+      "wage": 16000,
+      "weight": 75
     }
   ],
   "stadiumCapacity": 33205

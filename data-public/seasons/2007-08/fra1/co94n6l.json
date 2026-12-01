@@ -757,6 +757,63 @@
       "pos": "ST",
       "wage": 4500,
       "weight": 79
+    },
+    {
+      "alt": [
+        "LB",
+        "RB"
+      ],
+      "attrs": {
+        "aer": 57,
+        "com": 66,
+        "dri": 66,
+        "ldr": 66,
+        "pac": 66,
+        "pas": 70,
+        "pos": 69,
+        "sho": 62,
+        "sta": 72,
+        "str": 67,
+        "tac": 68,
+        "vis": 72
+      },
+      "birth": "1983-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 172,
+      "id": "p1g6ds2a",
+      "name": "Marco Remos",
+      "nation": "POR",
+      "number": 2,
+      "pos": "CM",
+      "wage": 15500
+    },
+    {
+      "attrs": {
+        "aer": 65,
+        "com": 73,
+        "dri": 75,
+        "ldr": 68,
+        "pac": 76,
+        "pas": 75,
+        "pos": 75,
+        "sho": 58,
+        "sta": 78,
+        "str": 71,
+        "tac": 74,
+        "vis": 71
+      },
+      "birth": "1980-10-01",
+      "contract": null,
+      "foot": null,
+      "height": 186,
+      "id": "p1hg06m5",
+      "name": "Adama Coulibali",
+      "nation": "MLI",
+      "nation2": "FRA",
+      "number": 4,
+      "pos": "RB",
+      "wage": 22000
     }
   ],
   "stadiumCapacity": 38223

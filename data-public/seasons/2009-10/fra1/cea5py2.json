@@ -613,6 +613,35 @@
       "pos": "AM",
       "wage": 8000,
       "weight": 75
+    },
+    {
+      "alt": [
+        "RB"
+      ],
+      "attrs": {
+        "aer": 70,
+        "com": 61,
+        "dri": 52,
+        "ldr": 66,
+        "pac": 55,
+        "pas": 53,
+        "pos": 64,
+        "sho": 38,
+        "sta": 57,
+        "str": 63,
+        "tac": 70,
+        "vis": 50
+      },
+      "birth": "1983-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p0um74oa",
+      "name": "Ivan Stavanovic",
+      "nation": "SRB",
+      "number": 3,
+      "pos": "CB",
+      "wage": 7500
     }
   ],
   "stadiumCapacity": 20025

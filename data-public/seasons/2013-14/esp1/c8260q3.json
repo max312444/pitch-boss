@@ -708,6 +708,33 @@
       "pos": "CB",
       "wage": 20000,
       "weight": 78
+    },
+    {
+      "attrs": {
+        "aer": 64,
+        "com": 70,
+        "dri": 72,
+        "ldr": 68,
+        "pac": 67,
+        "pas": 74,
+        "pos": 74,
+        "sho": 70,
+        "sta": 72,
+        "str": 67,
+        "tac": 68,
+        "vis": 71
+      },
+      "birth": "1983-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 178,
+      "id": "p1p1bdhy",
+      "name": "Joan Vardu",
+      "nation": "ESP",
+      "number": 10,
+      "pos": "CM",
+      "wage": 36500,
+      "weight": 72
     }
   ],
   "stadiumCapacity": 60721

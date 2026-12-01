@@ -793,6 +793,34 @@
       "pos": "CM",
       "wage": 27500,
       "weight": 71
+    },
+    {
+      "attrs": {
+        "aer": 51,
+        "com": 63,
+        "dri": 61,
+        "ldr": 62,
+        "pac": 61,
+        "pas": 68,
+        "pos": 60,
+        "sho": 61,
+        "sta": 69,
+        "str": 59,
+        "tac": 59,
+        "vis": 64
+      },
+      "birth": "1992-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 178,
+      "id": "p0t0yx6c",
+      "name": "Aleksandar Stevanuvic",
+      "nation": "SRB",
+      "nation2": "GER",
+      "number": 34,
+      "pos": "CM",
+      "wage": 13500,
+      "weight": 63
     }
   ],
   "stadiumCapacity": 42500

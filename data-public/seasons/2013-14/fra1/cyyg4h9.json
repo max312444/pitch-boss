@@ -625,6 +625,34 @@
       "pos": "CM",
       "wage": 16000,
       "weight": 66
+    },
+    {
+      "attrs": {
+        "aer": 72,
+        "com": 66,
+        "dri": 58,
+        "ldr": 71,
+        "pac": 62,
+        "pas": 62,
+        "pos": 72,
+        "sho": 44,
+        "sta": 70,
+        "str": 72,
+        "tac": 77,
+        "vis": 57
+      },
+      "birth": "1990-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p0kh7peq",
+      "name": "Lucas Mandes",
+      "nation": "BRA",
+      "nation2": "QAT",
+      "number": 4,
+      "pos": "CB",
+      "wage": 27000,
+      "weight": 81
     }
   ],
   "stadiumCapacity": 67394

@@ -698,6 +698,37 @@
       "pos": "GK",
       "wage": 150000,
       "weight": 80
+    },
+    {
+      "alt": [
+        "AM"
+      ],
+      "attrs": {
+        "aer": 79,
+        "com": 89,
+        "dri": 83,
+        "ldr": 83,
+        "pac": 84,
+        "pas": 90,
+        "pos": 86,
+        "sho": 80,
+        "sta": 87,
+        "str": 79,
+        "tac": 84,
+        "vis": 88
+      },
+      "birth": "1981-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 181,
+      "id": "p100diyd",
+      "name": "Nena",
+      "nation": "BRA",
+      "nation2": "ESP",
+      "number": 10,
+      "pos": "CM",
+      "wage": 163500,
+      "weight": 70
     }
   ],
   "stadiumCapacity": 47930

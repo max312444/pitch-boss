@@ -715,6 +715,33 @@
       "number": null,
       "pos": "RB",
       "wage": 32500
+    },
+    {
+      "attrs": {
+        "aer": 58,
+        "com": 61,
+        "dri": 63,
+        "ldr": 63,
+        "pac": 66,
+        "pas": 53,
+        "pos": 63,
+        "sho": 69,
+        "sta": 57,
+        "str": 66,
+        "tac": 33,
+        "vis": 54
+      },
+      "birth": "1993-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p1vwtwom",
+      "name": "Adama Niana",
+      "nation": "MLI",
+      "number": 27,
+      "pos": "ST",
+      "wage": 10500,
+      "weight": 70
     }
   ],
   "stadiumCapacity": 35318

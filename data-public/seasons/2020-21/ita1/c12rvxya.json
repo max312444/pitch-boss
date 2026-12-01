@@ -754,6 +754,36 @@
       "pos": "GK",
       "wage": 44000,
       "weight": 75
+    },
+    {
+      "alt": [
+        "DM"
+      ],
+      "attrs": {
+        "aer": 51,
+        "com": 63,
+        "dri": 60,
+        "ldr": 60,
+        "pac": 57,
+        "pas": 69,
+        "pos": 63,
+        "sho": 56,
+        "sta": 66,
+        "str": 62,
+        "tac": 57,
+        "vis": 64
+      },
+      "birth": "1999-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p0qzi0ph",
+      "name": "Mamadou Cuulibaly",
+      "nation": "SEN",
+      "number": 99,
+      "pos": "CM",
+      "wage": 15000,
+      "weight": 75
     }
   ],
   "stadiumCapacity": 25312

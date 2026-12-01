@@ -700,6 +700,32 @@
       "pos": "CM",
       "wage": 46500,
       "weight": 68
+    },
+    {
+      "attrs": {
+        "aer": 64,
+        "com": 65,
+        "dri": 64,
+        "ldr": 59,
+        "pac": 68,
+        "pas": 56,
+        "pos": 64,
+        "sho": 69,
+        "sta": 60,
+        "str": 66,
+        "tac": 34,
+        "vis": 58
+      },
+      "birth": "1980-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 169,
+      "id": "p0kxmddw",
+      "name": "Nyno",
+      "nation": "ESP",
+      "number": 17,
+      "pos": "ST",
+      "wage": 12500
     }
   ],
   "stadiumCapacity": 23576

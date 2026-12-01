@@ -728,6 +728,89 @@
       "pos": "DM",
       "wage": 11000,
       "weight": 70
+    },
+    {
+      "attrs": {
+        "aer": 78,
+        "com": 73,
+        "dri": 61,
+        "ldr": 74,
+        "pac": 68,
+        "pas": 65,
+        "pos": 78,
+        "sho": 43,
+        "sta": 67,
+        "str": 75,
+        "tac": 74,
+        "vis": 60
+      },
+      "birth": "1980-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 178,
+      "id": "p0c69bko",
+      "name": "Youssef Mohamed",
+      "nation": "LBN",
+      "number": 3,
+      "pos": "CB",
+      "wage": 28000
+    },
+    {
+      "attrs": {
+        "aer": 62,
+        "com": 67,
+        "dri": 65,
+        "ldr": 63,
+        "pac": 68,
+        "pas": 60,
+        "pos": 65,
+        "sho": 68,
+        "sta": 59,
+        "str": 66,
+        "tac": 33,
+        "vis": 54
+      },
+      "birth": "1989-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 185,
+      "id": "p1r22892",
+      "name": "Alexandru Ionite",
+      "nation": "ROU",
+      "number": 14,
+      "pos": "ST",
+      "wage": 12500,
+      "weight": 80
+    },
+    {
+      "alt": [
+        "ST"
+      ],
+      "attrs": {
+        "aer": 74,
+        "com": 73,
+        "dri": 57,
+        "ldr": 76,
+        "pac": 67,
+        "pas": 68,
+        "pos": 77,
+        "sho": 48,
+        "sta": 68,
+        "str": 74,
+        "tac": 77,
+        "vis": 56
+      },
+      "birth": "1980-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 190,
+      "id": "p0ehjjip",
+      "name": "Kevin McKanna",
+      "nation": "CAN",
+      "number": 23,
+      "pos": "CB",
+      "wage": 27500,
+      "weight": 85
     }
   ],
   "stadiumCapacity": 46195

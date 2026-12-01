@@ -713,6 +713,37 @@
       "pos": "GK",
       "wage": 31000,
       "weight": 78
+    },
+    {
+      "alt": [
+        "RW"
+      ],
+      "attrs": {
+        "aer": 61,
+        "com": 70,
+        "dri": 64,
+        "ldr": 70,
+        "pac": 65,
+        "pas": 70,
+        "pos": 64,
+        "sho": 66,
+        "sta": 71,
+        "str": 63,
+        "tac": 67,
+        "vis": 69
+      },
+      "birth": "1974-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 176,
+      "id": "p1skdyhl",
+      "name": "Sevio",
+      "nation": "BRA",
+      "nation2": "FRA",
+      "number": 11,
+      "pos": "CM",
+      "wage": 17000,
+      "weight": 70
     }
   ],
   "stadiumCapacity": 26354

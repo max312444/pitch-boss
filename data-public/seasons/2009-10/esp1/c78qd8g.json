@@ -648,6 +648,62 @@
       "pos": "LB",
       "wage": 12500,
       "weight": 74
+    },
+    {
+      "alt": [
+        "LB"
+      ],
+      "attrs": {
+        "aer": 72,
+        "com": 64,
+        "dri": 56,
+        "ldr": 72,
+        "pac": 62,
+        "pas": 60,
+        "pos": 73,
+        "sho": 39,
+        "sta": 66,
+        "str": 73,
+        "tac": 73,
+        "vis": 52
+      },
+      "birth": "1981-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 176,
+      "id": "p04alds1",
+      "name": "David Garcya",
+      "nation": "ESP",
+      "number": 3,
+      "pos": "CB",
+      "wage": 15500
+    },
+    {
+      "attrs": {
+        "aer": 61,
+        "com": 74,
+        "dri": 74,
+        "ldr": 69,
+        "pac": 67,
+        "pas": 75,
+        "pos": 68,
+        "sho": 65,
+        "sta": 74,
+        "str": 70,
+        "tac": 72,
+        "vis": 73
+      },
+      "birth": "1983-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 178,
+      "id": "p1p1bdhy",
+      "name": "Joan Vardu",
+      "nation": "ESP",
+      "number": 11,
+      "pos": "CM",
+      "wage": 29500,
+      "weight": 72
     }
   ],
   "stadiumCapacity": 43667

@@ -23,7 +23,7 @@
 //   node tools/data_pipeline publish [--apply]   공개용 패러디 데이터(data-public/) 만들기
 //   node tools/data_pipeline rename-club <바꿀 구단 ID> <고정 구단 ID> [--apply]
 //   node tools/data_pipeline names    --league eng1 [--lang ko] [--apply]
-//   node tools/data_pipeline build    --league esp1 [--season 2025-26] [--apply] [--overwrite]
+//   node tools/data_pipeline build    --league esp1 [--season 2025-26] [--apply] [--overwrite | --add-missing]   --add-missing: 기존 파일은 두고 위키백과 명단에서 빠진 선수만 넣기
 // 순서: 구단 식별 → 수집 → 선수 식별 → 검증 → 내보내기. 내보내기는 --apply 없이는 미리보기만.
 const fs = require('fs');
 const path = require('path');
@@ -176,7 +176,7 @@ function report(league, { t0, summary } = {}) {
     for (const l of leagues) {
       log(`
 ■ ${l} 구축 (${opt('apply') ? '적용' : '미리보기'})`);
-      await buildLeague({ league: l, apply: !!opt('apply'), overwrite: !!opt('overwrite'), seasonFilter: typeof opt('season') === 'string' ? opt('season') : undefined, log });
+      await buildLeague({ league: l, apply: !!opt('apply'), overwrite: !!opt('overwrite'), addMissing: !!opt('add-missing'), seasonFilter: typeof opt('season') === 'string' ? opt('season') : undefined, log });
     }
     return report(null, { t0 });
   }

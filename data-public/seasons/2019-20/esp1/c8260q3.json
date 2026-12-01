@@ -617,6 +617,36 @@
       "pos": "AM",
       "wage": 20500,
       "weight": 76
+    },
+    {
+      "alt": [
+        "RW"
+      ],
+      "attrs": {
+        "aer": 54,
+        "com": 63,
+        "dri": 63,
+        "ldr": 64,
+        "pac": 61,
+        "pas": 66,
+        "pos": 63,
+        "sho": 55,
+        "sta": 66,
+        "str": 59,
+        "tac": 57,
+        "vis": 61
+      },
+      "birth": "1981-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 179,
+      "id": "p0kvb312",
+      "name": "Joequin",
+      "nation": "ESP",
+      "number": 17,
+      "pos": "CM",
+      "wage": 21000,
+      "weight": 80
     }
   ],
   "stadiumCapacity": 60721

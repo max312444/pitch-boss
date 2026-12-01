@@ -921,6 +921,59 @@
       "number": 42,
       "pos": "ST",
       "wage": 18000
+    },
+    {
+      "attrs": {
+        "aer": 71,
+        "com": 79,
+        "dri": 77,
+        "ldr": 74,
+        "pac": 73,
+        "pas": 68,
+        "pos": 77,
+        "sho": 76,
+        "sta": 75,
+        "str": 73,
+        "tac": 47,
+        "vis": 66
+      },
+      "birth": "1996-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 173,
+      "id": "p0ikcxb7",
+      "name": "Sinan Kort",
+      "nation": "GER",
+      "nation2": "TUR",
+      "number": 24,
+      "pos": "ST",
+      "wage": 80500
+    },
+    {
+      "attrs": {
+        "aer": 72,
+        "com": 72,
+        "han": 72,
+        "ldr": 70,
+        "one": 72,
+        "pac": 58,
+        "pas": 62,
+        "pos": 73,
+        "ref": 73,
+        "sta": 60,
+        "str": 72,
+        "vis": 64
+      },
+      "birth": "1995-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 194,
+      "id": "p1mcuejn",
+      "name": "Ivan Lucyc",
+      "nation": "AUT",
+      "number": 33,
+      "pos": "GK",
+      "wage": 57500
     }
   ],
   "stadiumCapacity": 75024

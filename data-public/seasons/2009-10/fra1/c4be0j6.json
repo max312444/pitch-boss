@@ -829,6 +829,33 @@
       "pos": "ST",
       "wage": 5500,
       "weight": 71
+    },
+    {
+      "attrs": {
+        "aer": 68,
+        "com": 69,
+        "dri": 56,
+        "ldr": 67,
+        "pac": 62,
+        "pas": 57,
+        "pos": 71,
+        "sho": 42,
+        "sta": 63,
+        "str": 68,
+        "tac": 70,
+        "vis": 55
+      },
+      "birth": "1976-12-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p0lgdzh3",
+      "name": "Patrick Moller",
+      "nation": "SUI",
+      "nation2": "AUT",
+      "number": 19,
+      "pos": "CB",
+      "wage": 10000
     }
   ],
   "stadiumCapacity": 18523

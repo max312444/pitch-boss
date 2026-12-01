@@ -700,6 +700,36 @@
       "number": 33,
       "pos": "ST",
       "wage": 6000
+    },
+    {
+      "alt": [
+        "DM"
+      ],
+      "attrs": {
+        "aer": 68,
+        "com": 76,
+        "dri": 78,
+        "ldr": 73,
+        "pac": 73,
+        "pas": 81,
+        "pos": 79,
+        "sho": 71,
+        "sta": 82,
+        "str": 73,
+        "tac": 76,
+        "vis": 77
+      },
+      "birth": "1980-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 177,
+      "id": "p1u4jnwr",
+      "name": "Diego Peraz",
+      "nation": "URU",
+      "number": 5,
+      "pos": "CM",
+      "wage": 29000,
+      "weight": 81
     }
   ],
   "stadiumCapacity": 18523

@@ -779,6 +779,32 @@
       "pos": "CM",
       "wage": 34500,
       "weight": 94
+    },
+    {
+      "attrs": {
+        "aer": 69,
+        "com": 75,
+        "dri": 72,
+        "ldr": 75,
+        "pac": 69,
+        "pas": 77,
+        "pos": 76,
+        "sho": 69,
+        "sta": 78,
+        "str": 74,
+        "tac": 71,
+        "vis": 77
+      },
+      "birth": "1978-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 179,
+      "id": "p0tsjr6l",
+      "name": "Soumaila Coulibali",
+      "nation": "MLI",
+      "number": 7,
+      "pos": "CM",
+      "wage": 33500
     }
   ],
   "stadiumCapacity": 59749

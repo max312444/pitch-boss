@@ -819,6 +819,33 @@
       "pos": "CB",
       "wage": 19000,
       "weight": 83
+    },
+    {
+      "attrs": {
+        "aer": 78,
+        "com": 82,
+        "han": 78,
+        "ldr": 78,
+        "one": 78,
+        "pac": 62,
+        "pas": 69,
+        "pos": 78,
+        "ref": 79,
+        "sta": 65,
+        "str": 73,
+        "vis": 66
+      },
+      "birth": "1985-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 191,
+      "id": "p1q65ugk",
+      "name": "Nicolas Nevarro",
+      "nation": "ARG",
+      "number": 30,
+      "pos": "GK",
+      "wage": 51500,
+      "weight": 87
     }
   ],
   "stadiumCapacity": 54726

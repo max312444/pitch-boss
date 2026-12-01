@@ -698,6 +698,33 @@
       "pos": "CM",
       "wage": 54500,
       "weight": 75
+    },
+    {
+      "attrs": {
+        "aer": 62,
+        "com": 65,
+        "dri": 68,
+        "ldr": 62,
+        "pac": 65,
+        "pas": 61,
+        "pos": 64,
+        "sho": 72,
+        "sta": 61,
+        "str": 70,
+        "tac": 40,
+        "vis": 61
+      },
+      "birth": "1991-12-01",
+      "contract": null,
+      "foot": null,
+      "height": 181,
+      "id": "p09ltocs",
+      "name": "Mamadou Kona",
+      "nation": "CIV",
+      "number": 7,
+      "pos": "ST",
+      "wage": 23000,
+      "weight": 73
     }
   ],
   "stadiumCapacity": 11454

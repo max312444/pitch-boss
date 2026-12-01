@@ -671,6 +671,62 @@
       "pos": "CM",
       "wage": 7000,
       "weight": 75
+    },
+    {
+      "alt": [
+        "LB"
+      ],
+      "attrs": {
+        "aer": 71,
+        "com": 69,
+        "dri": 53,
+        "ldr": 69,
+        "pac": 64,
+        "pas": 59,
+        "pos": 73,
+        "sho": 43,
+        "sta": 67,
+        "str": 72,
+        "tac": 74,
+        "vis": 54
+      },
+      "birth": "1981-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 176,
+      "id": "p04alds1",
+      "name": "David Garcya",
+      "nation": "ESP",
+      "number": 3,
+      "pos": "CB",
+      "wage": 14000
+    },
+    {
+      "attrs": {
+        "aer": 58,
+        "com": 68,
+        "dri": 69,
+        "ldr": 69,
+        "pac": 60,
+        "pas": 70,
+        "pos": 67,
+        "sho": 64,
+        "sta": 73,
+        "str": 60,
+        "tac": 62,
+        "vis": 70
+      },
+      "birth": "1983-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 185,
+      "id": "p1apo7jb",
+      "name": "Roman Mertinez",
+      "nation": "ARG",
+      "number": 6,
+      "pos": "CM",
+      "wage": 17000,
+      "weight": 74
     }
   ],
   "stadiumCapacity": 43667

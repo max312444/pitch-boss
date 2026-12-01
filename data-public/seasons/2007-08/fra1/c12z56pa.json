@@ -789,6 +789,63 @@
       "pos": "GK",
       "wage": 6500,
       "weight": 81
+    },
+    {
+      "attrs": {
+        "aer": 52,
+        "com": 63,
+        "dri": 58,
+        "ldr": 59,
+        "pac": 52,
+        "pas": 65,
+        "pos": 58,
+        "sho": 54,
+        "sta": 61,
+        "str": 52,
+        "tac": 59,
+        "vis": 59
+      },
+      "birth": "1986-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 177,
+      "id": "p0f5on2f",
+      "name": "Guillaume Qoellier",
+      "nation": "FRA",
+      "number": 18,
+      "pos": "CM",
+      "wage": 6000
+    },
+    {
+      "alt": [
+        "CB"
+      ],
+      "attrs": {
+        "aer": 61,
+        "com": 58,
+        "dri": 61,
+        "ldr": 61,
+        "pac": 61,
+        "pas": 55,
+        "pos": 59,
+        "sho": 66,
+        "sta": 53,
+        "str": 62,
+        "tac": 28,
+        "vis": 53
+      },
+      "birth": "1985-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 186,
+      "id": "p04hruxd",
+      "name": "Oumar N'Diaie",
+      "nation": "FRA",
+      "nation2": "MTN",
+      "number": 26,
+      "pos": "ST",
+      "wage": 5000,
+      "weight": 79
     }
   ],
   "stadiumCapacity": 21068

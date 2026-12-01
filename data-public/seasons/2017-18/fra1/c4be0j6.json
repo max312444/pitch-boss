@@ -756,6 +756,32 @@
       "number": 40,
       "pos": "GK",
       "wage": 6000
+    },
+    {
+      "attrs": {
+        "aer": 56,
+        "com": 69,
+        "dri": 66,
+        "ldr": 65,
+        "pac": 61,
+        "pas": 68,
+        "pos": 65,
+        "sho": 57,
+        "sta": 68,
+        "str": 61,
+        "tac": 59,
+        "vis": 67
+      },
+      "birth": "1995-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p0rbua1x",
+      "name": "Adama Treore",
+      "nation": "MLI",
+      "number": 28,
+      "pos": "CM",
+      "wage": 20000
     }
   ],
   "stadiumCapacity": 18523

@@ -827,6 +827,33 @@
       "pos": "CM",
       "wage": 10500,
       "weight": 73
+    },
+    {
+      "attrs": {
+        "aer": 69,
+        "com": 61,
+        "dri": 52,
+        "ldr": 62,
+        "pac": 61,
+        "pas": 54,
+        "pos": 66,
+        "sho": 41,
+        "sta": 62,
+        "str": 64,
+        "tac": 65,
+        "vis": 53
+      },
+      "birth": "1985-09-01",
+      "contract": null,
+      "foot": null,
+      "height": 189,
+      "id": "p0dla8es",
+      "name": "Ibrahima Dyallo",
+      "nation": "GUI",
+      "number": 18,
+      "pos": "CB",
+      "wage": 10500,
+      "weight": 78
     }
   ],
   "stadiumCapacity": 18000

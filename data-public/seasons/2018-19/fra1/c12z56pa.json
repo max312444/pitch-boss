@@ -767,6 +767,33 @@
       "pos": "CM",
       "wage": 22500,
       "weight": 68
+    },
+    {
+      "attrs": {
+        "aer": 55,
+        "com": 69,
+        "dri": 67,
+        "ldr": 62,
+        "pac": 61,
+        "pas": 70,
+        "pos": 61,
+        "sho": 57,
+        "sta": 69,
+        "str": 61,
+        "tac": 64,
+        "vis": 65
+      },
+      "birth": "1992-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p09xoraw",
+      "name": "Ismael Diomanda",
+      "nation": "CIV",
+      "number": 4,
+      "pos": "CM",
+      "wage": 22500,
+      "weight": 75
     }
   ],
   "stadiumCapacity": 21068

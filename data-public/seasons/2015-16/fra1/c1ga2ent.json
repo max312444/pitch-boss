@@ -653,6 +653,65 @@
       "number": 35,
       "pos": "RW",
       "wage": 49000
+    },
+    {
+      "attrs": {
+        "aer": 86,
+        "com": 82,
+        "dri": 70,
+        "ldr": 85,
+        "pac": 77,
+        "pas": 79,
+        "pos": 86,
+        "sho": 54,
+        "sta": 81,
+        "str": 83,
+        "tac": 90,
+        "vis": 73
+      },
+      "birth": "1994-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p14d2pn8",
+      "name": "Marqoinhos",
+      "nation": "BRA",
+      "nation2": "POR",
+      "number": 5,
+      "pos": "CB",
+      "wage": 201000,
+      "weight": 75
+    },
+    {
+      "alt": [
+        "LB"
+      ],
+      "attrs": {
+        "aer": 82,
+        "com": 88,
+        "dri": 89,
+        "ldr": 87,
+        "pac": 91,
+        "pas": 84,
+        "pos": 90,
+        "sho": 73,
+        "sta": 91,
+        "str": 81,
+        "tac": 89,
+        "vis": 80
+      },
+      "birth": "1981-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 176,
+      "id": "p1pd5yt5",
+      "name": "Maxwall",
+      "nation": "BRA",
+      "nation2": "NED",
+      "number": 17,
+      "pos": "RB",
+      "wage": 356000,
+      "weight": 74
     }
   ],
   "stadiumCapacity": 47930

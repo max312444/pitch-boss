@@ -702,6 +702,33 @@
       "pos": "CB",
       "wage": 8500,
       "weight": 83
+    },
+    {
+      "attrs": {
+        "aer": 65,
+        "com": 69,
+        "dri": 64,
+        "ldr": 66,
+        "pac": 65,
+        "pas": 62,
+        "pos": 66,
+        "sho": 73,
+        "sta": 63,
+        "str": 69,
+        "tac": 38,
+        "vis": 62
+      },
+      "birth": "1975-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 189,
+      "id": "p1tzoe54",
+      "name": "Roberto Susa",
+      "nation": "ARG",
+      "number": 9,
+      "pos": "ST",
+      "wage": 9000,
+      "weight": 86
     }
   ],
   "stadiumCapacity": 54726

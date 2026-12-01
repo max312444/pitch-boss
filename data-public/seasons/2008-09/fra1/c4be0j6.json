@@ -908,6 +908,36 @@
       "pos": "CB",
       "wage": 4500,
       "weight": 78
+    },
+    {
+      "alt": [
+        "ST"
+      ],
+      "attrs": {
+        "aer": 52,
+        "com": 61,
+        "dri": 58,
+        "ldr": 56,
+        "pac": 55,
+        "pas": 64,
+        "pos": 58,
+        "sho": 56,
+        "sta": 60,
+        "str": 51,
+        "tac": 57,
+        "vis": 59
+      },
+      "birth": "1988-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 174,
+      "id": "p0l6q1ym",
+      "name": "Kevin Dyaz",
+      "nation": "FRA",
+      "number": 31,
+      "pos": "CM",
+      "wage": 5000,
+      "weight": 65
     }
   ],
   "stadiumCapacity": 18523

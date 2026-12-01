@@ -591,6 +591,60 @@
       "pos": "RW",
       "wage": 16000,
       "weight": 69
+    },
+    {
+      "attrs": {
+        "aer": 66,
+        "com": 72,
+        "dri": 77,
+        "ldr": 74,
+        "pac": 80,
+        "pas": 72,
+        "pos": 73,
+        "sho": 55,
+        "sta": 77,
+        "str": 75,
+        "tac": 75,
+        "vis": 71
+      },
+      "birth": "1984-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 172,
+      "id": "p0ps9exw",
+      "name": "Joao Pareira",
+      "nation": "POR",
+      "number": 12,
+      "pos": "RB",
+      "wage": 58000,
+      "weight": 64
+    },
+    {
+      "attrs": {
+        "aer": 64,
+        "com": 66,
+        "dri": 67,
+        "ldr": 70,
+        "pac": 77,
+        "pas": 69,
+        "pos": 72,
+        "sho": 55,
+        "sta": 77,
+        "str": 66,
+        "tac": 70,
+        "vis": 66
+      },
+      "birth": "1981-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p1exeop0",
+      "name": "Ricardo Custa",
+      "nation": "POR",
+      "number": 20,
+      "pos": "RB",
+      "wage": 37000,
+      "weight": 80
     }
   ],
   "stadiumCapacity": 49430

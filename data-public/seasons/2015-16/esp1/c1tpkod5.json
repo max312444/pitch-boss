@@ -645,6 +645,32 @@
       "pos": "AM",
       "wage": 43000,
       "weight": 61
+    },
+    {
+      "attrs": {
+        "aer": 57,
+        "com": 64,
+        "dri": 61,
+        "ldr": 61,
+        "pac": 59,
+        "pas": 70,
+        "pos": 60,
+        "sho": 61,
+        "sta": 68,
+        "str": 60,
+        "tac": 58,
+        "vis": 66
+      },
+      "birth": "1992-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 174,
+      "id": "p0vhvjml",
+      "name": "Juan Moniz",
+      "nation": "ESP",
+      "number": 7,
+      "pos": "CM",
+      "wage": 24000
     }
   ],
   "stadiumCapacity": 29371

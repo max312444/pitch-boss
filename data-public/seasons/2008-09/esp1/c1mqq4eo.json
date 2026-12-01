@@ -716,6 +716,35 @@
       "number": 33,
       "pos": "CM",
       "wage": 7500
+    },
+    {
+      "alt": [
+        "AM"
+      ],
+      "attrs": {
+        "aer": 70,
+        "com": 71,
+        "dri": 70,
+        "ldr": 70,
+        "pac": 74,
+        "pas": 67,
+        "pos": 71,
+        "sho": 77,
+        "sta": 66,
+        "str": 72,
+        "tac": 43,
+        "vis": 66
+      },
+      "birth": "1979-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 181,
+      "id": "p17h51ur",
+      "name": "Fernando Fernendez",
+      "nation": "ESP",
+      "number": 8,
+      "pos": "ST",
+      "wage": 24000
     }
   ],
   "stadiumCapacity": 30778

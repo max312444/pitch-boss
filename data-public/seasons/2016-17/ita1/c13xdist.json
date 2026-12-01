@@ -724,6 +724,63 @@
       "pos": "ST",
       "wage": 6500,
       "weight": 75
+    },
+    {
+      "attrs": {
+        "aer": 68,
+        "com": 69,
+        "dri": 71,
+        "ldr": 66,
+        "pac": 70,
+        "pas": 59,
+        "pos": 69,
+        "sho": 73,
+        "sta": 69,
+        "str": 70,
+        "tac": 39,
+        "vis": 65
+      },
+      "birth": "1992-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 179,
+      "id": "p04t8ik4",
+      "name": "Ladislav Krajci",
+      "nation": "CZE",
+      "number": 11,
+      "pos": "ST",
+      "wage": 24500,
+      "weight": 61
+    },
+    {
+      "alt": [
+        "RB"
+      ],
+      "attrs": {
+        "aer": 64,
+        "com": 53,
+        "dri": 44,
+        "ldr": 60,
+        "pac": 51,
+        "pas": 50,
+        "pos": 63,
+        "sho": 34,
+        "sta": 51,
+        "str": 60,
+        "tac": 59,
+        "vis": 46
+      },
+      "birth": "1983-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p0r8dral",
+      "name": "Luca Ceccaralli",
+      "nation": "ITA",
+      "number": 77,
+      "pos": "CB",
+      "wage": 6000,
+      "weight": 70
     }
   ],
   "stadiumCapacity": 36462

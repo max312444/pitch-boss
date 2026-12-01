@@ -630,6 +630,36 @@
       "pos": "RB",
       "wage": 29000,
       "weight": 76
+    },
+    {
+      "alt": [
+        "DM"
+      ],
+      "attrs": {
+        "aer": 70,
+        "com": 76,
+        "dri": 74,
+        "ldr": 75,
+        "pac": 71,
+        "pas": 79,
+        "pos": 76,
+        "sho": 72,
+        "sta": 78,
+        "str": 75,
+        "tac": 72,
+        "vis": 81
+      },
+      "birth": "1977-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 186,
+      "id": "p1jesh9s",
+      "name": "Pablo Gercia",
+      "nation": "URU",
+      "number": 15,
+      "pos": "CM",
+      "wage": 29000,
+      "weight": 73
     }
   ],
   "stadiumCapacity": 32024

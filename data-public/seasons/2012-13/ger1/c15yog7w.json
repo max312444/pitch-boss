@@ -945,6 +945,33 @@
       "pos": "CB",
       "wage": 45500,
       "weight": 86
+    },
+    {
+      "attrs": {
+        "aer": 68,
+        "com": 67,
+        "dri": 53,
+        "ldr": 65,
+        "pac": 63,
+        "pas": 58,
+        "pos": 71,
+        "sho": 37,
+        "sta": 61,
+        "str": 69,
+        "tac": 69,
+        "vis": 52
+      },
+      "birth": "1989-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 185,
+      "id": "p1j569z1",
+      "name": "Michael Schulza",
+      "nation": "GER",
+      "number": 39,
+      "pos": "CB",
+      "wage": 11000,
+      "weight": 78
     }
   ],
   "stadiumCapacity": 30000

@@ -650,6 +650,63 @@
       "pos": "LB",
       "wage": 11000,
       "weight": 67
+    },
+    {
+      "alt": [
+        "ST"
+      ],
+      "attrs": {
+        "aer": 56,
+        "com": 64,
+        "dri": 61,
+        "ldr": 59,
+        "pac": 57,
+        "pas": 65,
+        "pos": 58,
+        "sho": 55,
+        "sta": 65,
+        "str": 57,
+        "tac": 62,
+        "vis": 65
+      },
+      "birth": "1985-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p11sxpy0",
+      "name": "Paolo Grossy",
+      "nation": "ITA",
+      "number": 27,
+      "pos": "CM",
+      "wage": 11500,
+      "weight": 78
+    },
+    {
+      "attrs": {
+        "aer": 72,
+        "com": 71,
+        "han": 74,
+        "ldr": 71,
+        "one": 73,
+        "pac": 56,
+        "pas": 64,
+        "pos": 76,
+        "ref": 74,
+        "sta": 57,
+        "str": 71,
+        "vis": 58
+      },
+      "birth": "1988-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 194,
+      "id": "p136dxr3",
+      "name": "Nikolay Mihailov",
+      "nation": "BUL",
+      "number": 31,
+      "pos": "GK",
+      "wage": 28000,
+      "weight": 85
     }
   ],
   "stadiumCapacity": 31045

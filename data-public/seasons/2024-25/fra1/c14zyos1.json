@@ -552,6 +552,37 @@
       "pos": "CM",
       "wage": 59500,
       "weight": 76
+    },
+    {
+      "alt": [
+        "LW"
+      ],
+      "attrs": {
+        "aer": 70,
+        "com": 73,
+        "dri": 75,
+        "ldr": 66,
+        "pac": 72,
+        "pas": 68,
+        "pos": 69,
+        "sho": 76,
+        "sta": 71,
+        "str": 74,
+        "tac": 42,
+        "vis": 63
+      },
+      "birth": "1992-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 184,
+      "id": "p0cwy9n1",
+      "name": "Joshua Kyng",
+      "nation": "NOR",
+      "nation2": "GAM",
+      "number": 13,
+      "pos": "ST",
+      "wage": 53500,
+      "weight": 74
     }
   ],
   "stadiumCapacity": 33150

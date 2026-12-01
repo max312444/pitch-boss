@@ -662,6 +662,92 @@
       "pos": "RW",
       "wage": 9000,
       "weight": 78
+    },
+    {
+      "alt": [
+        "LM",
+        "LB"
+      ],
+      "attrs": {
+        "aer": 71,
+        "com": 79,
+        "dri": 78,
+        "ldr": 80,
+        "pac": 74,
+        "pas": 81,
+        "pos": 77,
+        "sho": 76,
+        "sta": 87,
+        "str": 79,
+        "tac": 76,
+        "vis": 86
+      },
+      "birth": "1976-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p10fv7sz",
+      "name": "Gylberto",
+      "nation": "BRA",
+      "number": 6,
+      "pos": "CM",
+      "wage": 37500,
+      "weight": 78
+    },
+    {
+      "alt": [
+        "DM"
+      ],
+      "attrs": {
+        "aer": 56,
+        "com": 64,
+        "dri": 60,
+        "ldr": 58,
+        "pac": 61,
+        "pas": 63,
+        "pos": 62,
+        "sho": 54,
+        "sta": 66,
+        "str": 56,
+        "tac": 59,
+        "vis": 66
+      },
+      "birth": "1973-09-01",
+      "contract": null,
+      "foot": null,
+      "height": null,
+      "id": "p0zf2ir1",
+      "name": "Andreas Schmydt",
+      "nation": "GER",
+      "number": 19,
+      "pos": "CM",
+      "wage": 9000
+    },
+    {
+      "attrs": {
+        "aer": 53,
+        "com": 69,
+        "dri": 65,
+        "ldr": 68,
+        "pac": 63,
+        "pas": 71,
+        "pos": 61,
+        "sho": 58,
+        "sta": 68,
+        "str": 58,
+        "tac": 60,
+        "vis": 70
+      },
+      "birth": "1984-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p0290rwb",
+      "name": "Christian Moller",
+      "nation": "GER",
+      "number": 37,
+      "pos": "CM",
+      "wage": 13000
     }
   ],
   "stadiumCapacity": 74475

@@ -614,6 +614,33 @@
       "pos": "GK",
       "wage": 22000,
       "weight": 86
+    },
+    {
+      "attrs": {
+        "aer": 61,
+        "com": 70,
+        "dri": 69,
+        "ldr": 65,
+        "pac": 61,
+        "pas": 74,
+        "pos": 69,
+        "sho": 63,
+        "sta": 69,
+        "str": 67,
+        "tac": 64,
+        "vis": 67
+      },
+      "birth": "1983-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p12n3tgs",
+      "name": "Gaby",
+      "nation": "ESP",
+      "number": 14,
+      "pos": "CM",
+      "wage": 52000,
+      "weight": 74
     }
   ],
   "stadiumCapacity": 70813

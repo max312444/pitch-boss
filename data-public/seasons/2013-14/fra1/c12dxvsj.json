@@ -685,6 +685,34 @@
       "pos": "RB",
       "wage": 10500,
       "weight": 72
+    },
+    {
+      "attrs": {
+        "aer": 67,
+        "com": 59,
+        "dri": 49,
+        "ldr": 65,
+        "pac": 60,
+        "pas": 55,
+        "pos": 69,
+        "sho": 37,
+        "sta": 59,
+        "str": 64,
+        "tac": 67,
+        "vis": 49
+      },
+      "birth": "1985-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 181,
+      "id": "p12v3wba",
+      "name": "Mohamed Fufana",
+      "nation": "MLI",
+      "nation2": "FRA",
+      "number": 2,
+      "pos": "CB",
+      "wage": 9000,
+      "weight": 72
     }
   ],
   "stadiumCapacity": 21684

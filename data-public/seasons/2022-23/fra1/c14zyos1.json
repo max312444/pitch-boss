@@ -683,6 +683,33 @@
       "pos": "GK",
       "wage": 19000,
       "weight": 82
+    },
+    {
+      "attrs": {
+        "aer": 66,
+        "com": 61,
+        "dri": 52,
+        "ldr": 67,
+        "pac": 56,
+        "pas": 53,
+        "pos": 69,
+        "sho": 36,
+        "sta": 60,
+        "str": 63,
+        "tac": 67,
+        "vis": 51
+      },
+      "birth": "2000-11-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p0df74b6",
+      "name": "Moussa Diarre",
+      "nation": "FRA",
+      "nation2": "MLI",
+      "number": 23,
+      "pos": "CB",
+      "wage": 16500
     }
   ],
   "stadiumCapacity": 33150

@@ -811,6 +811,32 @@
       "number": null,
       "pos": "CB",
       "wage": 3500
+    },
+    {
+      "attrs": {
+        "aer": 51,
+        "com": 64,
+        "dri": 60,
+        "ldr": 59,
+        "pac": 58,
+        "pas": 63,
+        "pos": 59,
+        "sho": 56,
+        "sta": 63,
+        "str": 57,
+        "tac": 59,
+        "vis": 67
+      },
+      "birth": "1995-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p0rbua1x",
+      "name": "Adama Treore",
+      "nation": "MLI",
+      "number": 23,
+      "pos": "CM",
+      "wage": 10000
     }
   ],
   "stadiumCapacity": 18523

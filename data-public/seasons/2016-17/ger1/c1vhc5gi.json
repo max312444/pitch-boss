@@ -645,6 +645,61 @@
       "pos": "CB",
       "wage": 54500,
       "weight": 83
+    },
+    {
+      "attrs": {
+        "aer": 66,
+        "com": 68,
+        "han": 73,
+        "ldr": 67,
+        "one": 69,
+        "pac": 55,
+        "pas": 62,
+        "pos": 74,
+        "ref": 71,
+        "sta": 58,
+        "str": 64,
+        "vis": 58
+      },
+      "birth": "1990-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 188,
+      "id": "p0mbdph6",
+      "name": "Martin Hansan",
+      "nation": "DEN",
+      "number": 35,
+      "pos": "GK",
+      "wage": 30500
+    },
+    {
+      "alt": [
+        "CM"
+      ],
+      "attrs": {
+        "aer": 66,
+        "com": 69,
+        "dri": 65,
+        "ldr": 72,
+        "pac": 62,
+        "pas": 70,
+        "pos": 68,
+        "sho": 57,
+        "sta": 74,
+        "str": 67,
+        "tac": 74,
+        "vis": 68
+      },
+      "birth": "1988-09-01",
+      "contract": null,
+      "foot": null,
+      "height": 170,
+      "id": "p0869aj2",
+      "name": "Almog Cohan",
+      "nation": "ISR",
+      "number": 36,
+      "pos": "DM",
+      "wage": 39500
     }
   ],
   "stadiumCapacity": 15000

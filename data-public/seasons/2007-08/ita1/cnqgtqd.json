@@ -673,6 +673,33 @@
       "pos": "CM",
       "wage": 5500,
       "weight": 73
+    },
+    {
+      "attrs": {
+        "aer": 71,
+        "com": 75,
+        "han": 73,
+        "ldr": 68,
+        "one": 69,
+        "pac": 54,
+        "pas": 65,
+        "pos": 72,
+        "ref": 77,
+        "sta": 57,
+        "str": 68,
+        "vis": 63
+      },
+      "birth": "1982-06-01",
+      "contract": null,
+      "foot": null,
+      "height": null,
+      "id": "p03fp8b1",
+      "name": "George Fursyth",
+      "nation": "PER",
+      "nation2": "GER",
+      "number": 22,
+      "pos": "GK",
+      "wage": 19500
     }
   ],
   "stadiumCapacity": 24950

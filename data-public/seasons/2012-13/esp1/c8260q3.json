@@ -668,6 +668,60 @@
       "pos": "CB",
       "wage": 40000,
       "weight": 83
+    },
+    {
+      "attrs": {
+        "aer": 65,
+        "com": 59,
+        "dri": 49,
+        "ldr": 65,
+        "pac": 59,
+        "pas": 55,
+        "pos": 63,
+        "sho": 38,
+        "sta": 55,
+        "str": 61,
+        "tac": 66,
+        "vis": 49
+      },
+      "birth": "1990-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 176,
+      "id": "p0njmjjc",
+      "name": "Alex Martynez",
+      "nation": "ESP",
+      "number": 6,
+      "pos": "CB",
+      "wage": 8000,
+      "weight": 64
+    },
+    {
+      "attrs": {
+        "aer": 69,
+        "com": 64,
+        "dri": 51,
+        "ldr": 67,
+        "pac": 62,
+        "pas": 61,
+        "pos": 71,
+        "sho": 42,
+        "sta": 65,
+        "str": 72,
+        "tac": 73,
+        "vis": 53
+      },
+      "birth": "1981-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p0y5dtgr",
+      "name": "Angel Lopaz",
+      "nation": "ESP",
+      "number": null,
+      "pos": "CB",
+      "wage": 15000,
+      "weight": 71
     }
   ],
   "stadiumCapacity": 60721

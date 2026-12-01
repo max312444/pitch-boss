@@ -659,6 +659,34 @@
       "pos": "CB",
       "wage": 25000,
       "weight": 85
+    },
+    {
+      "attrs": {
+        "aer": 57,
+        "com": 60,
+        "dri": 58,
+        "ldr": 54,
+        "pac": 56,
+        "pas": 51,
+        "pos": 53,
+        "sho": 64,
+        "sta": 51,
+        "str": 57,
+        "tac": 28,
+        "vis": 48
+      },
+      "birth": "1989-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p02md5nw",
+      "name": "Dominique Malonge",
+      "nation": "FRA",
+      "nation2": "CGO",
+      "number": 17,
+      "pos": "ST",
+      "wage": 4000,
+      "weight": 80
     }
   ],
   "stadiumCapacity": 23860

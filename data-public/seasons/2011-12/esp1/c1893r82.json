@@ -729,6 +729,61 @@
       "pos": "GK",
       "wage": 9000,
       "weight": 90
+    },
+    {
+      "attrs": {
+        "aer": 64,
+        "com": 72,
+        "dri": 73,
+        "ldr": 71,
+        "pac": 82,
+        "pas": 72,
+        "pos": 78,
+        "sho": 55,
+        "sta": 76,
+        "str": 71,
+        "tac": 80,
+        "vis": 69
+      },
+      "birth": "1981-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p1exeop0",
+      "name": "Ricardo Custa",
+      "nation": "POR",
+      "number": 20,
+      "pos": "RB",
+      "wage": 42500,
+      "weight": 80
+    },
+    {
+      "attrs": {
+        "aer": 73,
+        "com": 81,
+        "dri": 79,
+        "ldr": 83,
+        "pac": 82,
+        "pas": 86,
+        "pos": 80,
+        "sho": 77,
+        "sta": 84,
+        "str": 77,
+        "tac": 77,
+        "vis": 84
+      },
+      "birth": "1985-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 176,
+      "id": "p086fhem",
+      "name": "Tino Custa",
+      "nation": "ARG",
+      "nation2": "FRA",
+      "number": 24,
+      "pos": "CM",
+      "wage": 86500,
+      "weight": 70
     }
   ],
   "stadiumCapacity": 49430

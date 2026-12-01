@@ -596,6 +596,32 @@
       "number": null,
       "pos": "GK",
       "wage": 21000
+    },
+    {
+      "attrs": {
+        "aer": 65,
+        "com": 67,
+        "han": 70,
+        "ldr": 68,
+        "one": 71,
+        "pac": 55,
+        "pas": 61,
+        "pos": 74,
+        "ref": 69,
+        "sta": 59,
+        "str": 68,
+        "vis": 57
+      },
+      "birth": "1991-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 187,
+      "id": "p0arjgzy",
+      "name": "Marc Vydal",
+      "nation": "FRA",
+      "number": 16,
+      "pos": "GK",
+      "wage": 19000
     }
   ],
   "stadiumCapacity": 33150

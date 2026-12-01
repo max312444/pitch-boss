@@ -746,6 +746,33 @@
       "pos": "GK",
       "wage": 5000,
       "weight": 86
+    },
+    {
+      "attrs": {
+        "aer": 70,
+        "com": 73,
+        "dri": 69,
+        "ldr": 69,
+        "pac": 73,
+        "pas": 61,
+        "pos": 67,
+        "sho": 76,
+        "sta": 69,
+        "str": 74,
+        "tac": 43,
+        "vis": 62
+      },
+      "birth": "1988-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 194,
+      "id": "p0sigc4o",
+      "name": "Cheick Dyabate",
+      "nation": "MLI",
+      "number": 14,
+      "pos": "ST",
+      "wage": 25500,
+      "weight": 88
     }
   ],
   "stadiumCapacity": 42566

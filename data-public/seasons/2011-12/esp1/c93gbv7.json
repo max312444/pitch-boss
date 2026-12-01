@@ -735,6 +735,37 @@
       "pos": "RW",
       "wage": 8500,
       "weight": 72
+    },
+    {
+      "alt": [
+        "RB"
+      ],
+      "attrs": {
+        "aer": 64,
+        "com": 61,
+        "dri": 44,
+        "ldr": 63,
+        "pac": 51,
+        "pas": 52,
+        "pos": 61,
+        "sho": 34,
+        "sta": 56,
+        "str": 63,
+        "tac": 61,
+        "vis": 49
+      },
+      "birth": "1993-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p173zigy",
+      "name": "Jonas Remalho",
+      "nation": "ESP",
+      "number": 31,
+      "pos": "CB",
+      "verify": true,
+      "wage": 5000,
+      "weight": 68
     }
   ],
   "stadiumCapacity": 53289

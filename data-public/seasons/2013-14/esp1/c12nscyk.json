@@ -562,6 +562,60 @@
       "pos": "LB",
       "wage": 55500,
       "weight": 79
+    },
+    {
+      "attrs": {
+        "aer": 65,
+        "com": 77,
+        "dri": 72,
+        "ldr": 77,
+        "pac": 71,
+        "pas": 80,
+        "pos": 74,
+        "sho": 71,
+        "sta": 74,
+        "str": 69,
+        "tac": 71,
+        "vis": 76
+      },
+      "birth": "1986-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 184,
+      "id": "p0nnth0s",
+      "name": "Raul Garcya",
+      "nation": "ESP",
+      "number": 8,
+      "pos": "CM",
+      "wage": 55000,
+      "weight": 81
+    },
+    {
+      "attrs": {
+        "aer": 88,
+        "com": 80,
+        "dri": 65,
+        "ldr": 85,
+        "pac": 74,
+        "pas": 76,
+        "pos": 84,
+        "sho": 57,
+        "sta": 79,
+        "str": 81,
+        "tac": 88,
+        "vis": 65
+      },
+      "birth": "1984-09-01",
+      "contract": null,
+      "foot": null,
+      "height": 186,
+      "id": "p1uxj8hs",
+      "name": "Mirenda",
+      "nation": "BRA",
+      "number": 23,
+      "pos": "CB",
+      "wage": 84000,
+      "weight": 77
     }
   ],
   "stadiumCapacity": 70813

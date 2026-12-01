@@ -711,6 +711,33 @@
       "pos": "ST",
       "wage": 11000,
       "weight": 73
+    },
+    {
+      "attrs": {
+        "aer": 66,
+        "com": 69,
+        "han": 73,
+        "ldr": 70,
+        "one": 69,
+        "pac": 55,
+        "pas": 61,
+        "pos": 69,
+        "ref": 73,
+        "sta": 61,
+        "str": 69,
+        "vis": 62
+      },
+      "birth": "1985-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 188,
+      "id": "p18e6lwi",
+      "name": "Jesper Hansan",
+      "nation": "DEN",
+      "number": 1,
+      "pos": "GK",
+      "wage": 26500,
+      "weight": 78
     }
   ],
   "stadiumCapacity": 16000

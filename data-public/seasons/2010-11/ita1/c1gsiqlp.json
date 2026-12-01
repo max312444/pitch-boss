@@ -813,6 +813,33 @@
       "pos": "ST",
       "wage": 4500,
       "weight": 77
+    },
+    {
+      "attrs": {
+        "aer": 81,
+        "com": 87,
+        "dri": 82,
+        "ldr": 87,
+        "pac": 93,
+        "pas": 82,
+        "pos": 84,
+        "sho": 71,
+        "sta": 92,
+        "str": 82,
+        "tac": 89,
+        "vis": 79
+      },
+      "birth": "1985-09-01",
+      "contract": null,
+      "foot": null,
+      "height": 172,
+      "id": "p19sueb0",
+      "name": "Refinha",
+      "nation": "BRA",
+      "number": 18,
+      "pos": "RB",
+      "wage": 32500,
+      "weight": 68
     }
   ],
   "stadiumCapacity": 33205

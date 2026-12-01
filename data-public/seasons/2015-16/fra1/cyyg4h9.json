@@ -753,6 +753,33 @@
       "pos": "LB",
       "wage": 52500,
       "weight": 75
+    },
+    {
+      "attrs": {
+        "aer": 76,
+        "com": 71,
+        "dri": 59,
+        "ldr": 78,
+        "pac": 70,
+        "pas": 64,
+        "pos": 76,
+        "sho": 49,
+        "sta": 70,
+        "str": 79,
+        "tac": 76,
+        "vis": 64
+      },
+      "birth": "1985-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 191,
+      "id": "p1ag0zay",
+      "name": "Rolandu",
+      "nation": "POR",
+      "number": 6,
+      "pos": "CB",
+      "wage": 32000,
+      "weight": 81
     }
   ],
   "stadiumCapacity": 67394

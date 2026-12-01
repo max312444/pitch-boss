@@ -823,6 +823,33 @@
       "pos": "GK",
       "wage": 9500,
       "weight": 78
+    },
+    {
+      "attrs": {
+        "aer": 58,
+        "com": 73,
+        "dri": 67,
+        "ldr": 72,
+        "pac": 65,
+        "pas": 75,
+        "pos": 72,
+        "sho": 66,
+        "sta": 73,
+        "str": 65,
+        "tac": 65,
+        "vis": 71
+      },
+      "birth": "1980-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p0fcrmzh",
+      "name": "Giuseppe Culucci",
+      "nation": "ITA",
+      "number": 28,
+      "pos": "CM",
+      "wage": 19500,
+      "weight": 75
     }
   ],
   "stadiumCapacity": 23420

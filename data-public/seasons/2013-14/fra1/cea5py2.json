@@ -649,6 +649,33 @@
       "pos": "CB",
       "wage": 5000,
       "weight": 80
+    },
+    {
+      "attrs": {
+        "aer": 65,
+        "com": 65,
+        "han": 69,
+        "ldr": 64,
+        "one": 65,
+        "pac": 47,
+        "pas": 59,
+        "pos": 69,
+        "ref": 67,
+        "sta": 54,
+        "str": 59,
+        "vis": 53
+      },
+      "birth": "1991-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 185,
+      "id": "p1ro99jd",
+      "name": "Pierrick Crus",
+      "nation": "FRA",
+      "number": 1,
+      "pos": "GK",
+      "wage": 16000,
+      "weight": 75
     }
   ],
   "stadiumCapacity": 20025

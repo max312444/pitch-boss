@@ -683,6 +683,33 @@
       "pos": "GK",
       "wage": 85000,
       "weight": 80
+    },
+    {
+      "attrs": {
+        "aer": 67,
+        "com": 77,
+        "dri": 71,
+        "ldr": 75,
+        "pac": 77,
+        "pas": 71,
+        "pos": 73,
+        "sho": 57,
+        "sta": 82,
+        "str": 75,
+        "tac": 79,
+        "vis": 71
+      },
+      "birth": "1986-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 177,
+      "id": "p1uu95sp",
+      "name": "Marieno",
+      "nation": "BRA",
+      "number": 3,
+      "pos": "RB",
+      "wage": 54500,
+      "weight": 69
     }
   ],
   "stadiumCapacity": 43751

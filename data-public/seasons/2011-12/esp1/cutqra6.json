@@ -582,6 +582,64 @@
       "pos": "CB",
       "wage": 86500,
       "weight": 89
+    },
+    {
+      "alt": [
+        "RB"
+      ],
+      "attrs": {
+        "aer": 97,
+        "com": 93,
+        "dri": 80,
+        "ldr": 92,
+        "pac": 91,
+        "pas": 86,
+        "pos": 94,
+        "sho": 66,
+        "sta": 91,
+        "str": 94,
+        "tac": 97,
+        "vis": 83
+      },
+      "birth": "1983-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 172,
+      "id": "p1ty0vmh",
+      "name": "Dani Alvas",
+      "nation": "BRA",
+      "nation2": "ESP",
+      "number": 2,
+      "pos": "CB",
+      "wage": 333500,
+      "weight": 70
+    },
+    {
+      "attrs": {
+        "aer": 83,
+        "com": 96,
+        "dri": 94,
+        "ldr": 91,
+        "pac": 93,
+        "pas": 98,
+        "pos": 96,
+        "sho": 91,
+        "sta": 94,
+        "str": 88,
+        "tac": 90,
+        "vis": 93
+      },
+      "birth": "1980-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 170,
+      "id": "p1bpuwn0",
+      "name": "Xevi",
+      "nation": "ESP",
+      "number": 6,
+      "pos": "CM",
+      "wage": 333500,
+      "weight": 68
     }
   ],
   "stadiumCapacity": 105000

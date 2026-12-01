@@ -655,6 +655,64 @@
       "pos": "ST",
       "wage": 22000,
       "weight": 74
+    },
+    {
+      "attrs": {
+        "aer": 69,
+        "com": 60,
+        "dri": 46,
+        "ldr": 65,
+        "pac": 57,
+        "pas": 56,
+        "pos": 68,
+        "sho": 37,
+        "sta": 60,
+        "str": 64,
+        "tac": 63,
+        "vis": 48
+      },
+      "birth": "1989-11-01",
+      "contract": null,
+      "foot": null,
+      "height": 174,
+      "id": "p0jpajod",
+      "name": "Brayan Angulu",
+      "nation": "COL",
+      "nation2": "ESP",
+      "number": 16,
+      "pos": "CB",
+      "wage": 9500,
+      "weight": 71
+    },
+    {
+      "alt": [
+        "ST"
+      ],
+      "attrs": {
+        "aer": 56,
+        "com": 71,
+        "dri": 66,
+        "ldr": 70,
+        "pac": 66,
+        "pas": 69,
+        "pos": 65,
+        "sho": 62,
+        "sta": 73,
+        "str": 62,
+        "tac": 63,
+        "vis": 72
+      },
+      "birth": "1982-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 179,
+      "id": "p1xjs1on",
+      "name": "Juanma Ortyz",
+      "nation": "ESP",
+      "number": 21,
+      "pos": "CM",
+      "wage": 24500,
+      "weight": 70
     }
   ],
   "stadiumCapacity": 19436

@@ -738,6 +738,62 @@
       "pos": "CM",
       "wage": 12000,
       "weight": 78
+    },
+    {
+      "alt": [
+        "DM"
+      ],
+      "attrs": {
+        "aer": 64,
+        "com": 78,
+        "dri": 75,
+        "ldr": 77,
+        "pac": 69,
+        "pas": 78,
+        "pos": 74,
+        "sho": 71,
+        "sta": 80,
+        "str": 72,
+        "tac": 76,
+        "vis": 76
+      },
+      "birth": "1982-02-01",
+      "contract": null,
+      "foot": null,
+      "height": null,
+      "id": "p0tgydu6",
+      "name": "Michael Fynk",
+      "nation": "GER",
+      "number": 6,
+      "pos": "CM",
+      "wage": 37500
+    },
+    {
+      "attrs": {
+        "aer": 70,
+        "com": 73,
+        "han": 74,
+        "ldr": 70,
+        "one": 74,
+        "pac": 55,
+        "pas": 63,
+        "pos": 71,
+        "ref": 74,
+        "sta": 60,
+        "str": 65,
+        "vis": 59
+      },
+      "birth": "1985-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 190,
+      "id": "p0erwfwz",
+      "name": "Jan Zymmermann",
+      "nation": "GER",
+      "number": 28,
+      "pos": "GK",
+      "wage": 20000,
+      "weight": 85
     }
   ],
   "stadiumCapacity": 51500

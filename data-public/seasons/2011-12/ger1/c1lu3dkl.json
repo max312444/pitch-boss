@@ -702,6 +702,63 @@
       "pos": "RW",
       "wage": 55500,
       "weight": 64
+    },
+    {
+      "attrs": {
+        "aer": 67,
+        "com": 66,
+        "dri": 66,
+        "ldr": 67,
+        "pac": 69,
+        "pas": 57,
+        "pos": 68,
+        "sho": 71,
+        "sta": 67,
+        "str": 70,
+        "tac": 40,
+        "vis": 61
+      },
+      "birth": "1989-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 185,
+      "id": "p1r22892",
+      "name": "Alexandru Ionite",
+      "nation": "ROU",
+      "number": 14,
+      "pos": "ST",
+      "wage": 18000,
+      "weight": 80
+    },
+    {
+      "alt": [
+        "ST"
+      ],
+      "attrs": {
+        "aer": 70,
+        "com": 69,
+        "dri": 54,
+        "ldr": 68,
+        "pac": 63,
+        "pas": 61,
+        "pos": 71,
+        "sho": 39,
+        "sta": 63,
+        "str": 74,
+        "tac": 75,
+        "vis": 52
+      },
+      "birth": "1980-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 190,
+      "id": "p0ehjjip",
+      "name": "Kevin McKanna",
+      "nation": "CAN",
+      "number": 23,
+      "pos": "CB",
+      "wage": 16500,
+      "weight": 85
     }
   ],
   "stadiumCapacity": 46195

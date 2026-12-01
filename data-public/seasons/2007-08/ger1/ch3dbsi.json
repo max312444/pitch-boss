@@ -696,6 +696,36 @@
       "number": 40,
       "pos": "CB",
       "wage": 15000
+    },
+    {
+      "alt": [
+        "LB"
+      ],
+      "attrs": {
+        "aer": 72,
+        "com": 79,
+        "dri": 77,
+        "ldr": 81,
+        "pac": 87,
+        "pas": 79,
+        "pos": 82,
+        "sho": 63,
+        "sta": 84,
+        "str": 76,
+        "tac": 79,
+        "vis": 76
+      },
+      "birth": "1978-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 176,
+      "id": "p0vtfe3l",
+      "name": "Deda",
+      "nation": "BRA",
+      "nation2": "GER",
+      "number": 17,
+      "pos": "RB",
+      "wage": 79500
     }
   ],
   "stadiumCapacity": 81359

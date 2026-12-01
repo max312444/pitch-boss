@@ -669,6 +669,58 @@
       "number": 30,
       "pos": "GK",
       "wage": 14500
+    },
+    {
+      "attrs": {
+        "aer": 56,
+        "com": 72,
+        "dri": 66,
+        "ldr": 69,
+        "pac": 61,
+        "pas": 74,
+        "pos": 70,
+        "sho": 60,
+        "sta": 72,
+        "str": 66,
+        "tac": 63,
+        "vis": 73
+      },
+      "birth": "1980-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p1dw4wvn",
+      "name": "Frederic Thomes",
+      "nation": "FRA",
+      "number": 8,
+      "pos": "CM",
+      "wage": 17500
+    },
+    {
+      "attrs": {
+        "aer": 59,
+        "com": 65,
+        "dri": 64,
+        "ldr": 61,
+        "pac": 68,
+        "pas": 66,
+        "pos": 66,
+        "sho": 48,
+        "sta": 66,
+        "str": 61,
+        "tac": 68,
+        "vis": 56
+      },
+      "birth": "1985-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 169,
+      "id": "p031kaww",
+      "name": "Ibrahima Camare",
+      "nation": "GUI",
+      "number": 29,
+      "pos": "RB",
+      "wage": 12000
     }
   ],
   "stadiumCapacity": 25000

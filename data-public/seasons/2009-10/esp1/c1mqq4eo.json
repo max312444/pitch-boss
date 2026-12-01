@@ -634,6 +634,61 @@
       "number": null,
       "pos": "CM",
       "wage": 11000
+    },
+    {
+      "alt": [
+        "AM"
+      ],
+      "attrs": {
+        "aer": 74,
+        "com": 72,
+        "dri": 69,
+        "ldr": 65,
+        "pac": 70,
+        "pas": 63,
+        "pos": 72,
+        "sho": 75,
+        "sta": 69,
+        "str": 72,
+        "tac": 45,
+        "vis": 62
+      },
+      "birth": "1979-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 181,
+      "id": "p17h51ur",
+      "name": "Fernando Fernendez",
+      "nation": "ESP",
+      "number": 8,
+      "pos": "ST",
+      "wage": 24500
+    },
+    {
+      "attrs": {
+        "aer": 43,
+        "com": 58,
+        "dri": 52,
+        "ldr": 55,
+        "pac": 53,
+        "pas": 60,
+        "pos": 52,
+        "sho": 51,
+        "sta": 59,
+        "str": 52,
+        "tac": 51,
+        "vis": 55
+      },
+      "birth": "1992-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 177,
+      "id": "p1cc6sle",
+      "name": "Edu Remos",
+      "nation": "ESP",
+      "number": 16,
+      "pos": "CM",
+      "wage": 5000
     }
   ],
   "stadiumCapacity": 30778

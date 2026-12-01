@@ -732,6 +732,36 @@
       "pos": "CB",
       "wage": 8500,
       "weight": 72
+    },
+    {
+      "alt": [
+        "RB"
+      ],
+      "attrs": {
+        "aer": 71,
+        "com": 65,
+        "dri": 55,
+        "ldr": 68,
+        "pac": 59,
+        "pas": 61,
+        "pos": 74,
+        "sho": 43,
+        "sta": 61,
+        "str": 70,
+        "tac": 73,
+        "vis": 55
+      },
+      "birth": "1986-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 188,
+      "id": "p0i5pue3",
+      "name": "Carlos Martynez",
+      "nation": "ESP",
+      "number": 2,
+      "pos": "CB",
+      "wage": 17500,
+      "weight": 78
     }
   ],
   "stadiumCapacity": 40000

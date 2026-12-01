@@ -593,6 +593,62 @@
       "pos": "AM",
       "wage": 36000,
       "weight": 76
+    },
+    {
+      "alt": [
+        "LB"
+      ],
+      "attrs": {
+        "aer": 58,
+        "com": 67,
+        "dri": 64,
+        "ldr": 65,
+        "pac": 70,
+        "pas": 68,
+        "pos": 68,
+        "sho": 48,
+        "sta": 69,
+        "str": 63,
+        "tac": 70,
+        "vis": 61
+      },
+      "birth": "1991-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 179,
+      "id": "p0npm5ok",
+      "name": "Gabriel Silve",
+      "nation": "BRA",
+      "number": 11,
+      "pos": "RB",
+      "wage": 25000,
+      "weight": 75
+    },
+    {
+      "attrs": {
+        "aer": 58,
+        "com": 64,
+        "dri": 57,
+        "ldr": 56,
+        "pac": 60,
+        "pas": 52,
+        "pos": 61,
+        "sho": 67,
+        "sta": 58,
+        "str": 62,
+        "tac": 30,
+        "vis": 51
+      },
+      "birth": "1997-12-01",
+      "contract": null,
+      "foot": null,
+      "height": 186,
+      "id": "p0wrmmck",
+      "name": "Makhtar Guaye",
+      "nation": "SEN",
+      "number": 31,
+      "pos": "ST",
+      "wage": 10000
     }
   ],
   "stadiumCapacity": 41965

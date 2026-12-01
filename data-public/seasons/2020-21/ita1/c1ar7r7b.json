@@ -841,6 +841,33 @@
       "number": null,
       "pos": "CB",
       "wage": 2000
+    },
+    {
+      "attrs": {
+        "aer": 65,
+        "com": 66,
+        "dri": 66,
+        "ldr": 61,
+        "pac": 63,
+        "pas": 57,
+        "pos": 61,
+        "sho": 67,
+        "sta": 59,
+        "str": 64,
+        "tac": 36,
+        "vis": 54
+      },
+      "birth": "1999-03-01",
+      "contract": null,
+      "foot": null,
+      "height": null,
+      "id": "p1nbjb4y",
+      "name": "Ibourahima Belde",
+      "nation": "SEN",
+      "nation2": "ESP",
+      "number": null,
+      "pos": "ST",
+      "wage": 14000
     }
   ],
   "stadiumCapacity": 33205

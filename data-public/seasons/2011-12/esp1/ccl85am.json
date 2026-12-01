@@ -760,6 +760,33 @@
       "pos": "CM",
       "wage": 38000,
       "weight": 85
+    },
+    {
+      "attrs": {
+        "aer": 64,
+        "com": 71,
+        "han": 71,
+        "ldr": 68,
+        "one": 66,
+        "pac": 51,
+        "pas": 57,
+        "pos": 73,
+        "ref": 70,
+        "sta": 60,
+        "str": 63,
+        "vis": 56
+      },
+      "birth": "1988-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 184,
+      "id": "p0qodjlo",
+      "name": "Mario Farnandez",
+      "nation": "ESP",
+      "number": 1,
+      "pos": "GK",
+      "wage": 22000,
+      "weight": 74
     }
   ],
   "stadiumCapacity": 23

@@ -728,6 +728,37 @@
       "pos": "CM",
       "wage": 8000,
       "weight": 75
+    },
+    {
+      "alt": [
+        "RW"
+      ],
+      "attrs": {
+        "aer": 62,
+        "com": 76,
+        "dri": 70,
+        "ldr": 68,
+        "pac": 68,
+        "pas": 73,
+        "pos": 69,
+        "sho": 69,
+        "sta": 75,
+        "str": 65,
+        "tac": 66,
+        "vis": 74
+      },
+      "birth": "1980-10-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p0pqt0iq",
+      "name": "Sergio Pynto",
+      "nation": "POR",
+      "nation2": "GER",
+      "number": 7,
+      "pos": "CM",
+      "wage": 25500,
+      "weight": 76
     }
   ],
   "stadiumCapacity": 49000

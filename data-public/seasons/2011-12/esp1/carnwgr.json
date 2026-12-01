@@ -694,6 +694,63 @@
       "pos": "DM",
       "wage": 21000,
       "weight": 72
+    },
+    {
+      "attrs": {
+        "aer": 67,
+        "com": 61,
+        "dri": 55,
+        "ldr": 69,
+        "pac": 60,
+        "pas": 60,
+        "pos": 71,
+        "sho": 37,
+        "sta": 59,
+        "str": 70,
+        "tac": 72,
+        "vis": 49
+      },
+      "birth": "1979-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p0qrgvie",
+      "name": "Cata Dyaz",
+      "nation": "ARG",
+      "number": 2,
+      "pos": "CB",
+      "verify": true,
+      "wage": 10500
+    },
+    {
+      "alt": [
+        "RW"
+      ],
+      "attrs": {
+        "aer": 61,
+        "com": 65,
+        "dri": 67,
+        "ldr": 65,
+        "pac": 64,
+        "pas": 73,
+        "pos": 67,
+        "sho": 61,
+        "sta": 68,
+        "str": 63,
+        "tac": 66,
+        "vis": 72
+      },
+      "birth": "1982-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 174,
+      "id": "p0knu3e1",
+      "name": "Diego Castru",
+      "nation": "ESP",
+      "number": 17,
+      "pos": "CM",
+      "wage": 19000,
+      "weight": 60
     }
   ],
   "stadiumCapacity": 16500

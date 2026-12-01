@@ -725,6 +725,64 @@
       "number": 34,
       "pos": "GK",
       "wage": 17000
+    },
+    {
+      "alt": [
+        "RW"
+      ],
+      "attrs": {
+        "aer": 69,
+        "com": 76,
+        "dri": 75,
+        "ldr": 76,
+        "pac": 72,
+        "pas": 78,
+        "pos": 73,
+        "sho": 67,
+        "sta": 80,
+        "str": 73,
+        "tac": 74,
+        "vis": 76
+      },
+      "birth": "1978-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 178,
+      "id": "p0pj42tk",
+      "name": "Gustavo Varele",
+      "nation": "URU",
+      "number": 7,
+      "pos": "CM",
+      "wage": 48500
+    },
+    {
+      "alt": [
+        "CB"
+      ],
+      "attrs": {
+        "aer": 65,
+        "com": 70,
+        "dri": 72,
+        "ldr": 70,
+        "pac": 74,
+        "pas": 70,
+        "pos": 72,
+        "sho": 51,
+        "sta": 76,
+        "str": 66,
+        "tac": 73,
+        "vis": 67
+      },
+      "birth": "1974-09-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p0l0k1gw",
+      "name": "Dario Rodriguaz",
+      "nation": "URU",
+      "number": 16,
+      "pos": "RB",
+      "wage": 27000
     }
   ],
   "stadiumCapacity": 62271

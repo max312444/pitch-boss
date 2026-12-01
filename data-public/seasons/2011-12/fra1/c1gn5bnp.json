@@ -524,6 +524,34 @@
       "pos": "CM",
       "wage": 16000,
       "weight": 72
+    },
+    {
+      "attrs": {
+        "aer": 50,
+        "com": 63,
+        "dri": 62,
+        "ldr": 59,
+        "pac": 57,
+        "pas": 66,
+        "pos": 61,
+        "sho": 55,
+        "sta": 67,
+        "str": 60,
+        "tac": 56,
+        "vis": 66
+      },
+      "birth": "1984-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p0pws65j",
+      "name": "Sekou Baredji",
+      "nation": "FRA",
+      "nation2": "MLI",
+      "number": null,
+      "pos": "CM",
+      "wage": 14500,
+      "weight": 77
     }
   ],
   "stadiumCapacity": 15995

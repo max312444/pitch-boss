@@ -743,6 +743,33 @@
       "number": null,
       "pos": "RW",
       "wage": 5000
+    },
+    {
+      "attrs": {
+        "aer": 66,
+        "com": 68,
+        "han": 69,
+        "ldr": 63,
+        "one": 66,
+        "pac": 50,
+        "pas": 56,
+        "pos": 70,
+        "ref": 71,
+        "sta": 53,
+        "str": 67,
+        "vis": 58
+      },
+      "birth": "1992-06-01",
+      "contract": null,
+      "foot": null,
+      "height": null,
+      "id": "p05mi4no",
+      "name": "Leo Remirez",
+      "nation": "ESP",
+      "number": 31,
+      "pos": "GK",
+      "verify": true,
+      "wage": 22500
     }
   ],
   "stadiumCapacity": 32392

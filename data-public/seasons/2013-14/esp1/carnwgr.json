@@ -578,6 +578,59 @@
       "pos": "CB",
       "wage": 14500,
       "weight": 80
+    },
+    {
+      "attrs": {
+        "aer": 56,
+        "com": 66,
+        "dri": 63,
+        "ldr": 64,
+        "pac": 66,
+        "pas": 70,
+        "pos": 66,
+        "sho": 65,
+        "sta": 71,
+        "str": 65,
+        "tac": 61,
+        "vis": 67
+      },
+      "birth": "1982-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 174,
+      "id": "p0knu3e1",
+      "name": "Diego Castru",
+      "nation": "ESP",
+      "number": 17,
+      "pos": "CM",
+      "wage": 22000,
+      "weight": 60
+    },
+    {
+      "attrs": {
+        "aer": 58,
+        "com": 73,
+        "dri": 65,
+        "ldr": 66,
+        "pac": 62,
+        "pas": 74,
+        "pos": 68,
+        "sho": 65,
+        "sta": 72,
+        "str": 62,
+        "tac": 64,
+        "vis": 74
+      },
+      "birth": "1981-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 188,
+      "id": "p14czej1",
+      "name": "Borja Fernandaz",
+      "nation": "ESP",
+      "number": 23,
+      "pos": "CM",
+      "wage": 27000
     }
   ],
   "stadiumCapacity": 16500

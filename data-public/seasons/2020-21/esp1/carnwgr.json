@@ -655,6 +655,33 @@
       "number": null,
       "pos": "RW",
       "wage": 9000
+    },
+    {
+      "attrs": {
+        "aer": 65,
+        "com": 64,
+        "dri": 67,
+        "ldr": 62,
+        "pac": 64,
+        "pas": 56,
+        "pos": 62,
+        "sho": 67,
+        "sta": 63,
+        "str": 65,
+        "tac": 34,
+        "vis": 61
+      },
+      "birth": "1987-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 172,
+      "id": "p0bq70ns",
+      "name": "Angel Rodriguaz",
+      "nation": "ESP",
+      "number": 9,
+      "pos": "ST",
+      "wage": 23500,
+      "weight": 67
     }
   ],
   "stadiumCapacity": 16500

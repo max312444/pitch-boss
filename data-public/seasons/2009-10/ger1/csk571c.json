@@ -765,6 +765,60 @@
       "pos": "CM",
       "wage": 14500,
       "weight": 78
+    },
+    {
+      "attrs": {
+        "aer": 68,
+        "com": 65,
+        "dri": 55,
+        "ldr": 65,
+        "pac": 63,
+        "pas": 62,
+        "pos": 69,
+        "sho": 40,
+        "sta": 66,
+        "str": 70,
+        "tac": 70,
+        "vis": 51
+      },
+      "birth": "1986-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 185,
+      "id": "p14ab1i6",
+      "name": "Nikola Petkovyc",
+      "nation": "SRB",
+      "number": 3,
+      "pos": "CB",
+      "wage": 12000,
+      "weight": 84
+    },
+    {
+      "attrs": {
+        "aer": 70,
+        "com": 74,
+        "han": 75,
+        "ldr": 72,
+        "one": 74,
+        "pac": 58,
+        "pas": 65,
+        "pos": 76,
+        "ref": 73,
+        "sta": 63,
+        "str": 72,
+        "vis": 63
+      },
+      "birth": "1985-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 190,
+      "id": "p0erwfwz",
+      "name": "Jan Zymmermann",
+      "nation": "GER",
+      "number": 28,
+      "pos": "GK",
+      "wage": 28500,
+      "weight": 85
     }
   ],
   "stadiumCapacity": 51500

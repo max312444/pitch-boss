@@ -663,6 +663,32 @@
       "number": null,
       "pos": "ST",
       "wage": 9000
+    },
+    {
+      "attrs": {
+        "aer": 67,
+        "com": 76,
+        "dri": 77,
+        "ldr": 76,
+        "pac": 72,
+        "pas": 83,
+        "pos": 78,
+        "sho": 72,
+        "sta": 81,
+        "str": 71,
+        "tac": 72,
+        "vis": 77
+      },
+      "birth": "1982-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 173,
+      "id": "p0v2rc6n",
+      "name": "Carlos Martyns",
+      "nation": "POR",
+      "number": 12,
+      "pos": "CM",
+      "wage": 28000
     }
   ],
   "stadiumCapacity": 21670

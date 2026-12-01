@@ -759,6 +759,61 @@
       "pos": "LM",
       "wage": 13000,
       "weight": 76
+    },
+    {
+      "attrs": {
+        "aer": 66,
+        "com": 71,
+        "dri": 75,
+        "ldr": 72,
+        "pac": 77,
+        "pas": 75,
+        "pos": 78,
+        "sho": 59,
+        "sta": 76,
+        "str": 71,
+        "tac": 74,
+        "vis": 71
+      },
+      "birth": "1980-10-01",
+      "contract": null,
+      "foot": null,
+      "height": 186,
+      "id": "p1hg06m5",
+      "name": "Adama Coulibali",
+      "nation": "MLI",
+      "nation2": "FRA",
+      "number": 6,
+      "pos": "RB",
+      "wage": 24000
+    },
+    {
+      "attrs": {
+        "aer": 55,
+        "com": 59,
+        "dri": 56,
+        "ldr": 57,
+        "pac": 63,
+        "pas": 50,
+        "pos": 61,
+        "sho": 61,
+        "sta": 53,
+        "str": 61,
+        "tac": 33,
+        "vis": 51
+      },
+      "birth": "1987-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 175,
+      "id": "p13mes27",
+      "name": "Ousmane Cissokhu",
+      "nation": "FRA",
+      "nation2": "SEN",
+      "number": 15,
+      "pos": "ST",
+      "verify": true,
+      "wage": 4500
     }
   ],
   "stadiumCapacity": 18541

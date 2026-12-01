@@ -615,6 +615,33 @@
       "pos": "CB",
       "wage": 42500,
       "weight": 83
+    },
+    {
+      "attrs": {
+        "aer": 58,
+        "com": 68,
+        "dri": 69,
+        "ldr": 66,
+        "pac": 61,
+        "pas": 68,
+        "pos": 67,
+        "sho": 61,
+        "sta": 73,
+        "str": 65,
+        "tac": 62,
+        "vis": 72
+      },
+      "birth": "1986-09-01",
+      "contract": null,
+      "foot": null,
+      "height": 177,
+      "id": "p1wy8bga",
+      "name": "Varza",
+      "nation": "ESP",
+      "number": 7,
+      "pos": "CM",
+      "wage": 35000,
+      "weight": 68
     }
   ],
   "stadiumCapacity": 26354

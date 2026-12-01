@@ -737,6 +737,33 @@
       "pos": "RB",
       "wage": 18000,
       "weight": 63
+    },
+    {
+      "attrs": {
+        "aer": 63,
+        "com": 66,
+        "dri": 68,
+        "ldr": 71,
+        "pac": 72,
+        "pas": 69,
+        "pos": 73,
+        "sho": 51,
+        "sta": 77,
+        "str": 65,
+        "tac": 74,
+        "vis": 64
+      },
+      "birth": "1982-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 178,
+      "id": "p0wmpd2p",
+      "name": "Fernando Nevarro",
+      "nation": "ESP",
+      "number": 3,
+      "pos": "RB",
+      "wage": 24500,
+      "weight": 70
     }
   ],
   "stadiumCapacity": 43751

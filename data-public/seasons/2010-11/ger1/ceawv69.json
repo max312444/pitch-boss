@@ -737,6 +737,64 @@
       "pos": "RW",
       "wage": 18500,
       "weight": 79
+    },
+    {
+      "alt": [
+        "CM"
+      ],
+      "attrs": {
+        "aer": 56,
+        "com": 63,
+        "dri": 62,
+        "ldr": 62,
+        "pac": 72,
+        "pas": 63,
+        "pos": 66,
+        "sho": 51,
+        "sta": 69,
+        "str": 61,
+        "tac": 66,
+        "vis": 61
+      },
+      "birth": "1989-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p0k4wsnk",
+      "name": "Danny Wylliams",
+      "nation": "GER",
+      "nation2": "USA",
+      "number": 28,
+      "pos": "RB",
+      "verify": true,
+      "wage": 16000,
+      "weight": 75
+    },
+    {
+      "attrs": {
+        "aer": 68,
+        "com": 65,
+        "han": 69,
+        "ldr": 67,
+        "one": 66,
+        "pac": 50,
+        "pas": 59,
+        "pos": 69,
+        "ref": 67,
+        "sta": 54,
+        "str": 67,
+        "vis": 54
+      },
+      "birth": "1989-08-01",
+      "contract": null,
+      "foot": null,
+      "height": null,
+      "id": "p1fsboje",
+      "name": "Michael Mullar",
+      "nation": "GER",
+      "number": null,
+      "pos": "GK",
+      "wage": 16500
     }
   ],
   "stadiumCapacity": 34700

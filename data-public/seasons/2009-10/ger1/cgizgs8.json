@@ -701,6 +701,63 @@
       "pos": "GK",
       "wage": 20500,
       "weight": 90
+    },
+    {
+      "alt": [
+        "DM"
+      ],
+      "attrs": {
+        "aer": 53,
+        "com": 65,
+        "dri": 64,
+        "ldr": 62,
+        "pac": 63,
+        "pas": 66,
+        "pos": 62,
+        "sho": 62,
+        "sta": 66,
+        "str": 58,
+        "tac": 59,
+        "vis": 65
+      },
+      "birth": "1975-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 169,
+      "id": "p1dscdcz",
+      "name": "Myneiro",
+      "nation": "BRA",
+      "number": 8,
+      "pos": "CM",
+      "wage": 16500,
+      "weight": 66
+    },
+    {
+      "attrs": {
+        "aer": 77,
+        "com": 84,
+        "dri": 86,
+        "ldr": 82,
+        "pac": 91,
+        "pas": 88,
+        "pos": 85,
+        "sho": 72,
+        "sta": 94,
+        "str": 87,
+        "tac": 90,
+        "vis": 83
+      },
+      "birth": "1985-09-01",
+      "contract": null,
+      "foot": null,
+      "height": 172,
+      "id": "p19sueb0",
+      "name": "Refinha",
+      "nation": "BRA",
+      "number": 18,
+      "pos": "RB",
+      "wage": 92000,
+      "weight": 68
     }
   ],
   "stadiumCapacity": 62271

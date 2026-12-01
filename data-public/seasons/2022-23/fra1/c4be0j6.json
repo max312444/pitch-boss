@@ -733,6 +733,32 @@
       "number": null,
       "pos": "CB",
       "wage": 4000
+    },
+    {
+      "attrs": {
+        "aer": 71,
+        "com": 81,
+        "dri": 76,
+        "ldr": 80,
+        "pac": 71,
+        "pas": 81,
+        "pos": 73,
+        "sho": 69,
+        "sta": 82,
+        "str": 71,
+        "tac": 71,
+        "vis": 80
+      },
+      "birth": "1999-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 185,
+      "id": "p04ha70b",
+      "name": "Youssouf Fufana",
+      "nation": "FRA",
+      "number": 19,
+      "pos": "CM",
+      "wage": 76000
     }
   ],
   "stadiumCapacity": 18523

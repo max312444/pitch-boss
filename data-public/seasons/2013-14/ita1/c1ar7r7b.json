@@ -714,6 +714,33 @@
       "pos": "CM",
       "wage": 10000,
       "weight": 73
+    },
+    {
+      "attrs": {
+        "aer": 67,
+        "com": 63,
+        "dri": 52,
+        "ldr": 67,
+        "pac": 63,
+        "pas": 56,
+        "pos": 68,
+        "sho": 39,
+        "sta": 65,
+        "str": 68,
+        "tac": 67,
+        "vis": 49
+      },
+      "birth": "1986-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 178,
+      "id": "p1iszckx",
+      "name": "Matias Rudriguez",
+      "nation": "ARG",
+      "number": 6,
+      "pos": "CB",
+      "wage": 11000,
+      "weight": 76
     }
   ],
   "stadiumCapacity": 33205

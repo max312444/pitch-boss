@@ -719,6 +719,36 @@
       "pos": "CM",
       "wage": 77500,
       "weight": 67
+    },
+    {
+      "alt": [
+        "LB"
+      ],
+      "attrs": {
+        "aer": 70,
+        "com": 76,
+        "dri": 71,
+        "ldr": 73,
+        "pac": 81,
+        "pas": 73,
+        "pos": 78,
+        "sho": 59,
+        "sta": 77,
+        "str": 72,
+        "tac": 81,
+        "vis": 68
+      },
+      "birth": "1993-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 176,
+      "id": "p0d12vtn",
+      "name": "Wandell",
+      "nation": "BRA",
+      "number": 18,
+      "pos": "RB",
+      "wage": 65000,
+      "weight": 64
     }
   ],
   "stadiumCapacity": 30210

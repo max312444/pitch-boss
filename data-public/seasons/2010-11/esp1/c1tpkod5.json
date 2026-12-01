@@ -651,6 +651,93 @@
       "number": null,
       "pos": "RW",
       "wage": 3500
+    },
+    {
+      "alt": [
+        "CM"
+      ],
+      "attrs": {
+        "aer": 68,
+        "com": 68,
+        "dri": 55,
+        "ldr": 66,
+        "pac": 58,
+        "pas": 61,
+        "pos": 73,
+        "sho": 42,
+        "sta": 66,
+        "str": 66,
+        "tac": 68,
+        "vis": 55
+      },
+      "birth": "1980-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 185,
+      "id": "p15rq0mk",
+      "name": "Ivan Hernendez",
+      "nation": "ESP",
+      "number": 14,
+      "pos": "CB",
+      "wage": 15000,
+      "weight": 80
+    },
+    {
+      "alt": [
+        "RW",
+        "ST"
+      ],
+      "attrs": {
+        "aer": 61,
+        "com": 74,
+        "dri": 72,
+        "ldr": 69,
+        "pac": 65,
+        "pas": 71,
+        "pos": 66,
+        "sho": 64,
+        "sta": 70,
+        "str": 63,
+        "tac": 65,
+        "vis": 72
+      },
+      "birth": "1982-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 174,
+      "id": "p0knu3e1",
+      "name": "Diego Castru",
+      "nation": "ESP",
+      "number": 17,
+      "pos": "CM",
+      "wage": 28500,
+      "weight": 60
+    },
+    {
+      "attrs": {
+        "aer": 58,
+        "com": 65,
+        "dri": 62,
+        "ldr": 63,
+        "pac": 64,
+        "pas": 67,
+        "pos": 62,
+        "sho": 61,
+        "sta": 70,
+        "str": 63,
+        "tac": 63,
+        "vis": 69
+      },
+      "birth": "1986-09-01",
+      "contract": null,
+      "foot": null,
+      "height": 184,
+      "id": "p0thxb70",
+      "name": "Javi Povas",
+      "nation": "ESP",
+      "number": null,
+      "pos": "CM",
+      "wage": 18500
     }
   ],
   "stadiumCapacity": 29371

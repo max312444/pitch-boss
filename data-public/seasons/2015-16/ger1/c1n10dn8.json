@@ -751,6 +751,33 @@
       "pos": "ST",
       "wage": 50000,
       "weight": 85
+    },
+    {
+      "attrs": {
+        "aer": 52,
+        "com": 67,
+        "dri": 66,
+        "ldr": 63,
+        "pac": 60,
+        "pas": 68,
+        "pos": 66,
+        "sho": 62,
+        "sta": 65,
+        "str": 62,
+        "tac": 62,
+        "vis": 67
+      },
+      "birth": "1984-10-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p0sxd5t1",
+      "name": "Sebestian Ernst",
+      "nation": "GER",
+      "number": null,
+      "pos": "CM",
+      "wage": 21000,
+      "weight": 72
     }
   ],
   "stadiumCapacity": 49000

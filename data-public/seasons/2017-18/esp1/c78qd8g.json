@@ -618,6 +618,63 @@
       "number": null,
       "pos": "ST",
       "wage": 19000
+    },
+    {
+      "attrs": {
+        "aer": 67,
+        "com": 57,
+        "dri": 48,
+        "ldr": 65,
+        "pac": 52,
+        "pas": 55,
+        "pos": 65,
+        "sho": 34,
+        "sta": 58,
+        "str": 66,
+        "tac": 65,
+        "vis": 47
+      },
+      "birth": "1997-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p1f1nmyb",
+      "name": "Aaron Mertin",
+      "nation": "ESP",
+      "number": 3,
+      "pos": "CB",
+      "wage": 11500,
+      "weight": 72
+    },
+    {
+      "alt": [
+        "CM"
+      ],
+      "attrs": {
+        "aer": 68,
+        "com": 65,
+        "dri": 53,
+        "ldr": 69,
+        "pac": 63,
+        "pas": 60,
+        "pos": 68,
+        "sho": 36,
+        "sta": 60,
+        "str": 65,
+        "tac": 66,
+        "vis": 53
+      },
+      "birth": "1986-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p1tr7ov3",
+      "name": "Javi Lopaz",
+      "nation": "ESP",
+      "number": 16,
+      "pos": "CB",
+      "wage": 17500,
+      "weight": 74
     }
   ],
   "stadiumCapacity": 43667

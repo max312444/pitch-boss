@@ -859,6 +859,32 @@
       "pos": "ST",
       "wage": 22500,
       "weight": 78
+    },
+    {
+      "attrs": {
+        "aer": 60,
+        "com": 66,
+        "han": 63,
+        "ldr": 64,
+        "one": 68,
+        "pac": 50,
+        "pas": 53,
+        "pos": 68,
+        "ref": 65,
+        "sta": 55,
+        "str": 60,
+        "vis": 51
+      },
+      "birth": "1990-04-01",
+      "contract": null,
+      "foot": null,
+      "height": null,
+      "id": "p1ln2hrv",
+      "name": "Filippo Lombardy",
+      "nation": "ITA",
+      "number": 44,
+      "pos": "GK",
+      "wage": 9000
     }
   ],
   "stadiumCapacity": 36462

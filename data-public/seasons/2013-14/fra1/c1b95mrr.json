@@ -672,6 +672,33 @@
       "pos": "CB",
       "wage": 23500,
       "weight": 74
+    },
+    {
+      "attrs": {
+        "aer": 72,
+        "com": 70,
+        "han": 70,
+        "ldr": 69,
+        "one": 72,
+        "pac": 51,
+        "pas": 59,
+        "pos": 71,
+        "ref": 70,
+        "sta": 61,
+        "str": 69,
+        "vis": 59
+      },
+      "birth": "1990-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 197,
+      "id": "p1ct18q3",
+      "name": "Mamadou Samasse",
+      "nation": "MLI",
+      "nation2": "FRA",
+      "number": 30,
+      "pos": "GK",
+      "wage": 24000
     }
   ],
   "stadiumCapacity": 18250

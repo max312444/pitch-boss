@@ -701,6 +701,32 @@
       "pos": "DM",
       "wage": 489500,
       "weight": 83
+    },
+    {
+      "attrs": {
+        "aer": 82,
+        "com": 76,
+        "dri": 64,
+        "ldr": 78,
+        "pac": 75,
+        "pas": 67,
+        "pos": 78,
+        "sho": 51,
+        "sta": 75,
+        "str": 82,
+        "tac": 81,
+        "vis": 62
+      },
+      "birth": "2002-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 186,
+      "id": "p0d0l4f1",
+      "name": "Gerard Mertin",
+      "nation": "ESP",
+      "number": 18,
+      "pos": "CB",
+      "wage": 220500
     }
   ],
   "stadiumCapacity": 105000

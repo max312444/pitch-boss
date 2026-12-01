@@ -801,6 +801,34 @@
       "number": null,
       "pos": "RW",
       "wage": 17500
+    },
+    {
+      "attrs": {
+        "aer": 69,
+        "com": 73,
+        "han": 73,
+        "ldr": 73,
+        "one": 71,
+        "pac": 55,
+        "pas": 65,
+        "pos": 73,
+        "ref": 76,
+        "sta": 63,
+        "str": 72,
+        "vis": 61
+      },
+      "birth": "1997-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 188,
+      "id": "p0lu7poi",
+      "name": "Ionut Redu",
+      "nation": "ROU",
+      "number": 97,
+      "pos": "GK",
+      "verify": true,
+      "wage": 49500,
+      "weight": 76
     }
   ],
   "stadiumCapacity": 75817

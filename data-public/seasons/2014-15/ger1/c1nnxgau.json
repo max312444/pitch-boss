@@ -780,6 +780,33 @@
       "pos": "RW",
       "wage": 11000,
       "weight": 65
+    },
+    {
+      "attrs": {
+        "aer": 74,
+        "com": 65,
+        "dri": 54,
+        "ldr": 70,
+        "pac": 64,
+        "pas": 59,
+        "pos": 75,
+        "sho": 41,
+        "sta": 63,
+        "str": 74,
+        "tac": 73,
+        "vis": 54
+      },
+      "birth": "1985-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 178,
+      "id": "p06eqjkw",
+      "name": "Gonzalo Jera",
+      "nation": "CHI",
+      "number": 2,
+      "pos": "CB",
+      "wage": 19000,
+      "weight": 76
     }
   ],
   "stadiumCapacity": 34034

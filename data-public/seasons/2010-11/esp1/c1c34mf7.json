@@ -881,6 +881,32 @@
       "pos": "RB",
       "wage": 5500,
       "weight": 75
+    },
+    {
+      "attrs": {
+        "aer": 70,
+        "com": 68,
+        "dri": 70,
+        "ldr": 69,
+        "pac": 67,
+        "pas": 61,
+        "pos": 67,
+        "sho": 74,
+        "sta": 68,
+        "str": 73,
+        "tac": 39,
+        "vis": 63
+      },
+      "birth": "1980-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 187,
+      "id": "p12d8ei5",
+      "name": "Ryki",
+      "nation": "ESP",
+      "number": 11,
+      "pos": "ST",
+      "wage": 17500
     }
   ],
   "stadiumCapacity": 32490

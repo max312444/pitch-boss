@@ -869,6 +869,32 @@
       "number": 36,
       "pos": "CM",
       "wage": 9000
+    },
+    {
+      "attrs": {
+        "aer": 67,
+        "com": 62,
+        "dri": 56,
+        "ldr": 69,
+        "pac": 63,
+        "pas": 57,
+        "pos": 69,
+        "sho": 40,
+        "sta": 62,
+        "str": 68,
+        "tac": 73,
+        "vis": 50
+      },
+      "birth": "1990-01-01",
+      "contract": null,
+      "foot": null,
+      "height": null,
+      "id": "p0o8r1tm",
+      "name": "Miroslav Stapanek",
+      "nation": "CZE",
+      "number": 33,
+      "pos": "CB",
+      "wage": 18500
     }
   ],
   "stadiumCapacity": 57000

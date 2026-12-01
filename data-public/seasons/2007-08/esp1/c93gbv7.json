@@ -727,6 +727,33 @@
       "pos": "LB",
       "wage": 9000,
       "weight": 85
+    },
+    {
+      "attrs": {
+        "aer": 76,
+        "com": 66,
+        "dri": 59,
+        "ldr": 76,
+        "pac": 67,
+        "pas": 60,
+        "pos": 75,
+        "sho": 47,
+        "sta": 68,
+        "str": 73,
+        "tac": 77,
+        "vis": 57
+      },
+      "birth": "1979-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 181,
+      "id": "p04yeso9",
+      "name": "Luis Pryeto",
+      "nation": "ESP",
+      "number": 14,
+      "pos": "CB",
+      "wage": 15500,
+      "weight": 76
     }
   ],
   "stadiumCapacity": 53289

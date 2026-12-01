@@ -560,6 +560,61 @@
       "pos": "GK",
       "wage": 41500,
       "weight": 80
+    },
+    {
+      "attrs": {
+        "aer": 66,
+        "com": 63,
+        "dri": 55,
+        "ldr": 69,
+        "pac": 60,
+        "pas": 57,
+        "pos": 70,
+        "sho": 41,
+        "sta": 60,
+        "str": 66,
+        "tac": 66,
+        "vis": 50
+      },
+      "birth": "1990-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p0rqbt7l",
+      "name": "Michel Macado",
+      "nation": "BRA",
+      "nation2": "ESP",
+      "number": 2,
+      "pos": "CB",
+      "wage": 17500,
+      "weight": 76
+    },
+    {
+      "attrs": {
+        "aer": 62,
+        "com": 72,
+        "dri": 68,
+        "ldr": 73,
+        "pac": 64,
+        "pas": 74,
+        "pos": 72,
+        "sho": 67,
+        "sta": 76,
+        "str": 65,
+        "tac": 65,
+        "vis": 72
+      },
+      "birth": "1986-09-01",
+      "contract": null,
+      "foot": null,
+      "height": 177,
+      "id": "p1wy8bga",
+      "name": "Varza",
+      "nation": "ESP",
+      "number": 7,
+      "pos": "CM",
+      "wage": 37000,
+      "weight": 68
     }
   ],
   "stadiumCapacity": 22000

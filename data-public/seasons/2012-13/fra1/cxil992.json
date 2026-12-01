@@ -678,6 +678,33 @@
       "pos": "RW",
       "wage": 11500,
       "weight": 71
+    },
+    {
+      "attrs": {
+        "aer": 54,
+        "com": 61,
+        "dri": 57,
+        "ldr": 58,
+        "pac": 66,
+        "pas": 59,
+        "pos": 60,
+        "sho": 41,
+        "sta": 63,
+        "str": 56,
+        "tac": 67,
+        "vis": 57
+      },
+      "birth": "1988-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 175,
+      "id": "p0fgj2d5",
+      "name": "Helder Maorilio",
+      "nation": "BRA",
+      "number": 2,
+      "pos": "RB",
+      "wage": 10000,
+      "weight": 70
     }
   ],
   "stadiumCapacity": 20087

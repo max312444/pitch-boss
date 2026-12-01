@@ -801,6 +801,62 @@
       "pos": "CM",
       "wage": 7500,
       "weight": 73
+    },
+    {
+      "attrs": {
+        "aer": 56,
+        "com": 66,
+        "dri": 61,
+        "ldr": 60,
+        "pac": 58,
+        "pas": 65,
+        "pos": 64,
+        "sho": 58,
+        "sta": 70,
+        "str": 60,
+        "tac": 60,
+        "vis": 68
+      },
+      "birth": "1989-10-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p0pqc86s",
+      "name": "Nicolas Viole",
+      "nation": "ITA",
+      "number": 21,
+      "pos": "CM",
+      "wage": 9500,
+      "weight": 77
+    },
+    {
+      "alt": [
+        "RB"
+      ],
+      "attrs": {
+        "aer": 62,
+        "com": 52,
+        "dri": 44,
+        "ldr": 56,
+        "pac": 49,
+        "pas": 47,
+        "pos": 63,
+        "sho": 32,
+        "sta": 54,
+        "str": 58,
+        "tac": 61,
+        "vis": 43
+      },
+      "birth": "1981-03-01",
+      "contract": null,
+      "foot": null,
+      "height": null,
+      "id": "p0tlipyu",
+      "name": "Antonio Ryzzo",
+      "nation": "ITA",
+      "number": 23,
+      "pos": "CB",
+      "wage": 3000
     }
   ],
   "stadiumCapacity": 27543

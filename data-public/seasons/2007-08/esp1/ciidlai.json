@@ -608,6 +608,36 @@
       "pos": "DM",
       "wage": 11500,
       "weight": 78
+    },
+    {
+      "alt": [
+        "ST"
+      ],
+      "attrs": {
+        "aer": 58,
+        "com": 71,
+        "dri": 67,
+        "ldr": 66,
+        "pac": 67,
+        "pas": 74,
+        "pos": 70,
+        "sho": 65,
+        "sta": 70,
+        "str": 62,
+        "tac": 63,
+        "vis": 69
+      },
+      "birth": "1982-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 179,
+      "id": "p1xjs1on",
+      "name": "Juanma Ortyz",
+      "nation": "ESP",
+      "number": 17,
+      "pos": "CM",
+      "wage": 17500,
+      "weight": 70
     }
   ],
   "stadiumCapacity": 22000

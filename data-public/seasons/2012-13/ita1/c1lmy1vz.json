@@ -712,6 +712,61 @@
       "pos": "DM",
       "wage": 46500,
       "weight": 75
+    },
+    {
+      "attrs": {
+        "aer": 77,
+        "com": 78,
+        "dri": 76,
+        "ldr": 71,
+        "pac": 79,
+        "pas": 67,
+        "pos": 73,
+        "sho": 79,
+        "sta": 73,
+        "str": 81,
+        "tac": 50,
+        "vis": 71
+      },
+      "birth": "1988-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 194,
+      "id": "p10136xk",
+      "loan": "c3rxz75",
+      "name": "Nicklas Bandtner",
+      "nation": "DEN",
+      "number": null,
+      "pos": "ST",
+      "wage": 49000,
+      "weight": 86
+    },
+    {
+      "attrs": {
+        "aer": 78,
+        "com": 77,
+        "han": 82,
+        "ldr": 78,
+        "one": 79,
+        "pac": 63,
+        "pas": 69,
+        "pos": 82,
+        "ref": 84,
+        "sta": 65,
+        "str": 75,
+        "vis": 71
+      },
+      "birth": "1982-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 186,
+      "id": "p1wlaipb",
+      "name": "Rubinhu",
+      "nation": "BRA",
+      "number": null,
+      "pos": "GK",
+      "wage": 64000,
+      "weight": 82
     }
   ],
   "stadiumCapacity": 41700

@@ -684,6 +684,37 @@
       "pos": "CM",
       "wage": 42500,
       "weight": 73
+    },
+    {
+      "alt": [
+        "DM"
+      ],
+      "attrs": {
+        "aer": 76,
+        "com": 84,
+        "dri": 87,
+        "ldr": 86,
+        "pac": 83,
+        "pas": 85,
+        "pos": 83,
+        "sho": 82,
+        "sta": 87,
+        "str": 79,
+        "tac": 80,
+        "vis": 87
+      },
+      "birth": "1991-12-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p1nkhtk6",
+      "name": "Jorgynho",
+      "nation": "ITA",
+      "nation2": "BRA",
+      "number": 8,
+      "pos": "CM",
+      "wage": 105500,
+      "weight": 65
     }
   ],
   "stadiumCapacity": 54726

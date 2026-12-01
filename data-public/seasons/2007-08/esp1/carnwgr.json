@@ -752,6 +752,33 @@
       "pos": "CM",
       "wage": 25000,
       "weight": 79
+    },
+    {
+      "attrs": {
+        "aer": 74,
+        "com": 69,
+        "dri": 56,
+        "ldr": 71,
+        "pac": 64,
+        "pas": 61,
+        "pos": 75,
+        "sho": 45,
+        "sta": 65,
+        "str": 74,
+        "tac": 72,
+        "vis": 55
+      },
+      "birth": "1979-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p0qrgvie",
+      "name": "Cata Dyaz",
+      "nation": "ARG",
+      "number": 3,
+      "pos": "CB",
+      "verify": true,
+      "wage": 14500
     }
   ],
   "stadiumCapacity": 16500

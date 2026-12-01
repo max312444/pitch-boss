@@ -641,6 +641,33 @@
       "number": 93,
       "pos": "AM",
       "wage": 2500
+    },
+    {
+      "attrs": {
+        "aer": 65,
+        "com": 66,
+        "dri": 69,
+        "ldr": 70,
+        "pac": 73,
+        "pas": 68,
+        "pos": 70,
+        "sho": 52,
+        "sta": 72,
+        "str": 64,
+        "tac": 73,
+        "vis": 66
+      },
+      "birth": "1984-10-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p1cmwzxk",
+      "name": "Giovanni Marchesa",
+      "nation": "ITA",
+      "number": 15,
+      "pos": "RB",
+      "wage": 25000,
+      "weight": 75
     }
   ],
   "stadiumCapacity": 33205

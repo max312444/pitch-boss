@@ -788,6 +788,61 @@
       "pos": "GK",
       "wage": 43000,
       "weight": 92
+    },
+    {
+      "attrs": {
+        "aer": 76,
+        "com": 81,
+        "dri": 77,
+        "ldr": 79,
+        "pac": 81,
+        "pas": 72,
+        "pos": 77,
+        "sho": 85,
+        "sta": 72,
+        "str": 80,
+        "tac": 52,
+        "vis": 73
+      },
+      "birth": "1988-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 187,
+      "id": "p0zryl0g",
+      "loan": "c1gmgvn8",
+      "name": "Nikola Kalynic",
+      "nation": "CRO",
+      "number": 7,
+      "pos": "ST",
+      "wage": 108000,
+      "weight": 80
+    },
+    {
+      "attrs": {
+        "aer": 74,
+        "com": 73,
+        "dri": 71,
+        "ldr": 68,
+        "pac": 71,
+        "pas": 62,
+        "pos": 70,
+        "sho": 75,
+        "sta": 67,
+        "str": 74,
+        "tac": 46,
+        "vis": 67
+      },
+      "birth": "1995-11-01",
+      "contract": null,
+      "foot": null,
+      "height": 185,
+      "id": "p1k60sj6",
+      "name": "Andre Silve",
+      "nation": "POR",
+      "number": 9,
+      "pos": "ST",
+      "wage": 47500,
+      "weight": 75
     }
   ],
   "stadiumCapacity": 75817

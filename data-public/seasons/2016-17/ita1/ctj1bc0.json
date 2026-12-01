@@ -794,6 +794,33 @@
       "pos": "AM",
       "wage": 26500,
       "weight": 73
+    },
+    {
+      "attrs": {
+        "aer": 61,
+        "com": 67,
+        "dri": 62,
+        "ldr": 57,
+        "pac": 62,
+        "pas": 52,
+        "pos": 61,
+        "sho": 66,
+        "sta": 61,
+        "str": 62,
+        "tac": 36,
+        "vis": 52
+      },
+      "birth": "1996-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 186,
+      "id": "p10qf87h",
+      "name": "Mamadou Tounkera",
+      "nation": "ESP",
+      "nation2": "SEN",
+      "number": 71,
+      "pos": "ST",
+      "wage": 9500
     }
   ],
   "stadiumCapacity": 70634

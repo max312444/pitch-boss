@@ -769,6 +769,34 @@
       "pos": "CM",
       "wage": 58500,
       "weight": 67
+    },
+    {
+      "attrs": {
+        "aer": 73,
+        "com": 81,
+        "han": 80,
+        "ldr": 79,
+        "one": 78,
+        "pac": 63,
+        "pas": 66,
+        "pos": 76,
+        "ref": 81,
+        "sta": 65,
+        "str": 72,
+        "vis": 65
+      },
+      "birth": "1973-10-01",
+      "contract": null,
+      "foot": null,
+      "height": 195,
+      "id": "p1wwq7h4",
+      "name": "Dyda",
+      "nation": "BRA",
+      "nation2": "ITA",
+      "number": 1,
+      "pos": "GK",
+      "wage": 55000,
+      "weight": 85
     }
   ],
   "stadiumCapacity": 75817

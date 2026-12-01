@@ -713,6 +713,91 @@
       "pos": "AM",
       "wage": 20500,
       "weight": 72
+    },
+    {
+      "alt": [
+        "CM"
+      ],
+      "attrs": {
+        "aer": 62,
+        "com": 66,
+        "dri": 64,
+        "ldr": 59,
+        "pac": 65,
+        "pas": 60,
+        "pos": 60,
+        "sho": 68,
+        "sta": 60,
+        "str": 62,
+        "tac": 36,
+        "vis": 58
+      },
+      "birth": "1985-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p11sxpy0",
+      "name": "Paolo Grossy",
+      "nation": "ITA",
+      "number": 17,
+      "pos": "ST",
+      "wage": 10000,
+      "weight": 78
+    },
+    {
+      "attrs": {
+        "aer": 63,
+        "com": 57,
+        "dri": 43,
+        "ldr": 60,
+        "pac": 56,
+        "pas": 50,
+        "pos": 62,
+        "sho": 33,
+        "sta": 57,
+        "str": 60,
+        "tac": 63,
+        "vis": 46
+      },
+      "birth": "1986-11-01",
+      "contract": null,
+      "foot": null,
+      "height": 177,
+      "id": "p12a9kqq",
+      "name": "Andrea Russi",
+      "nation": "ITA",
+      "number": 21,
+      "pos": "CB",
+      "wage": 5000,
+      "weight": 70
+    },
+    {
+      "attrs": {
+        "aer": 63,
+        "com": 62,
+        "dri": 59,
+        "ldr": 60,
+        "pac": 65,
+        "pas": 54,
+        "pos": 59,
+        "sho": 70,
+        "sta": 61,
+        "str": 62,
+        "tac": 31,
+        "vis": 56
+      },
+      "birth": "1985-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p1i75cpq",
+      "loan": "ccjvkg5",
+      "name": "Pablo Gonzelez",
+      "nation": "ARG",
+      "number": null,
+      "pos": "ST",
+      "wage": 8500,
+      "weight": 72
     }
   ],
   "stadiumCapacity": 15373

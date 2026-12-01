@@ -687,6 +687,35 @@
       "number": 26,
       "pos": "CM",
       "wage": 22500
+    },
+    {
+      "alt": [
+        "DM"
+      ],
+      "attrs": {
+        "aer": 68,
+        "com": 74,
+        "dri": 75,
+        "ldr": 77,
+        "pac": 73,
+        "pas": 80,
+        "pos": 76,
+        "sho": 71,
+        "sta": 76,
+        "str": 69,
+        "tac": 72,
+        "vis": 75
+      },
+      "birth": "1981-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 188,
+      "id": "p14czej1",
+      "name": "Borja Fernandaz",
+      "nation": "ESP",
+      "number": 6,
+      "pos": "CM",
+      "wage": 25500
     }
   ],
   "stadiumCapacity": 27618

@@ -690,6 +690,34 @@
       "pos": "DM",
       "wage": 40500,
       "weight": 76
+    },
+    {
+      "attrs": {
+        "aer": 72,
+        "com": 80,
+        "dri": 73,
+        "ldr": 71,
+        "pac": 79,
+        "pas": 69,
+        "pos": 72,
+        "sho": 82,
+        "sta": 70,
+        "str": 74,
+        "tac": 43,
+        "vis": 66
+      },
+      "birth": "1983-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 174,
+      "id": "p047auqe",
+      "name": "Lisandro Lupez",
+      "nation": "ARG",
+      "nation2": "ITA",
+      "number": 9,
+      "pos": "ST",
+      "wage": 42000,
+      "weight": 74
     }
   ],
   "stadiumCapacity": 59286

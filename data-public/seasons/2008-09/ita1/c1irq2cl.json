@@ -824,6 +824,33 @@
       "pos": "ST",
       "wage": 8500,
       "weight": 72
+    },
+    {
+      "attrs": {
+        "aer": 50,
+        "com": 62,
+        "dri": 60,
+        "ldr": 60,
+        "pac": 58,
+        "pas": 65,
+        "pos": 58,
+        "sho": 54,
+        "sta": 63,
+        "str": 55,
+        "tac": 61,
+        "vis": 64
+      },
+      "birth": "1983-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p0q30kxt",
+      "name": "Manuel Mancyni",
+      "nation": "ITA",
+      "number": 83,
+      "pos": "CM",
+      "wage": 7000,
+      "weight": 78
     }
   ],
   "stadiumCapacity": 15373

@@ -672,6 +672,36 @@
       "number": 30,
       "pos": "DM",
       "wage": 15000
+    },
+    {
+      "alt": [
+        "RB"
+      ],
+      "attrs": {
+        "aer": 64,
+        "com": 63,
+        "dri": 51,
+        "ldr": 69,
+        "pac": 57,
+        "pas": 58,
+        "pos": 70,
+        "sho": 40,
+        "sta": 63,
+        "str": 69,
+        "tac": 70,
+        "vis": 53
+      },
+      "birth": "1986-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 188,
+      "id": "p0i5pue3",
+      "name": "Carlos Martynez",
+      "nation": "ESP",
+      "number": 2,
+      "pos": "CB",
+      "wage": 16000,
+      "weight": 78
     }
   ],
   "stadiumCapacity": 40000

@@ -776,6 +776,34 @@
       "pos": "CB",
       "wage": 5500,
       "weight": 82
+    },
+    {
+      "attrs": {
+        "aer": 65,
+        "com": 69,
+        "han": 74,
+        "ldr": 73,
+        "one": 73,
+        "pac": 51,
+        "pas": 59,
+        "pos": 74,
+        "ref": 73,
+        "sta": 58,
+        "str": 64,
+        "vis": 58
+      },
+      "birth": "1986-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 195,
+      "id": "p0tmwlt0",
+      "loan": "c1lu3dkl",
+      "name": "Thomas Kesslar",
+      "nation": "GER",
+      "number": 26,
+      "pos": "GK",
+      "wage": 23500,
+      "weight": 85
     }
   ],
   "stadiumCapacity": 29546

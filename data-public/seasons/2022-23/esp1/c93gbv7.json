@@ -785,6 +785,32 @@
       "number": 31,
       "pos": "CB",
       "wage": 29500
+    },
+    {
+      "attrs": {
+        "aer": 72,
+        "com": 68,
+        "han": 75,
+        "ldr": 72,
+        "one": 69,
+        "pac": 55,
+        "pas": 59,
+        "pos": 73,
+        "ref": 73,
+        "sta": 58,
+        "str": 66,
+        "vis": 57
+      },
+      "birth": "1998-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 188,
+      "id": "p0cb2jgy",
+      "name": "Andar Iru",
+      "nation": "ESP",
+      "number": 35,
+      "pos": "GK",
+      "wage": 42000
     }
   ],
   "stadiumCapacity": 53289

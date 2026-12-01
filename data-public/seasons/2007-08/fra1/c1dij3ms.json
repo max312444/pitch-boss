@@ -700,6 +700,60 @@
       "number": null,
       "pos": "CB",
       "wage": 2000
+    },
+    {
+      "attrs": {
+        "aer": 63,
+        "com": 70,
+        "dri": 63,
+        "ldr": 66,
+        "pac": 68,
+        "pas": 59,
+        "pos": 65,
+        "sho": 68,
+        "sta": 62,
+        "str": 67,
+        "tac": 40,
+        "vis": 63
+      },
+      "birth": "1986-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 188,
+      "id": "p19h2uwg",
+      "name": "Mamadou Samessa",
+      "nation": "FRA",
+      "nation2": "MLI",
+      "number": 19,
+      "pos": "ST",
+      "wage": 10000,
+      "weight": 82
+    },
+    {
+      "attrs": {
+        "aer": 51,
+        "com": 63,
+        "dri": 62,
+        "ldr": 56,
+        "pac": 63,
+        "pas": 57,
+        "pos": 63,
+        "sho": 44,
+        "sta": 66,
+        "str": 56,
+        "tac": 67,
+        "vis": 55
+      },
+      "birth": "1985-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 169,
+      "id": "p031kaww",
+      "name": "Ibrahima Camare",
+      "nation": "GUI",
+      "number": 29,
+      "pos": "RB",
+      "wage": 6500
     }
   ],
   "stadiumCapacity": 25000

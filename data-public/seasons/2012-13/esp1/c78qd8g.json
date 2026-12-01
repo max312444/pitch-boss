@@ -618,6 +618,63 @@
       "pos": "ST",
       "wage": 44500,
       "weight": 75
+    },
+    {
+      "attrs": {
+        "aer": 63,
+        "com": 75,
+        "dri": 69,
+        "ldr": 69,
+        "pac": 70,
+        "pas": 73,
+        "pos": 72,
+        "sho": 66,
+        "sta": 77,
+        "str": 66,
+        "tac": 68,
+        "vis": 76
+      },
+      "birth": "1983-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 178,
+      "id": "p1p1bdhy",
+      "name": "Joan Vardu",
+      "nation": "ESP",
+      "number": 10,
+      "pos": "CM",
+      "wage": 34500,
+      "weight": 72
+    },
+    {
+      "alt": [
+        "CM"
+      ],
+      "attrs": {
+        "aer": 70,
+        "com": 67,
+        "dri": 49,
+        "ldr": 65,
+        "pac": 63,
+        "pas": 59,
+        "pos": 72,
+        "sho": 39,
+        "sta": 59,
+        "str": 69,
+        "tac": 66,
+        "vis": 49
+      },
+      "birth": "1986-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p1tr7ov3",
+      "name": "Javi Lopaz",
+      "nation": "ESP",
+      "number": 16,
+      "pos": "CB",
+      "wage": 12500,
+      "weight": 74
     }
   ],
   "stadiumCapacity": 43667

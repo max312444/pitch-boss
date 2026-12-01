@@ -709,6 +709,59 @@
       "pos": "AM",
       "wage": 8500,
       "weight": 63
+    },
+    {
+      "attrs": {
+        "aer": 68,
+        "com": 74,
+        "dri": 72,
+        "ldr": 67,
+        "pac": 72,
+        "pas": 64,
+        "pos": 71,
+        "sho": 75,
+        "sta": 69,
+        "str": 75,
+        "tac": 40,
+        "vis": 61
+      },
+      "birth": "1985-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 166,
+      "id": "p1kognbl",
+      "name": "Sebastian Fernandaz",
+      "nation": "URU",
+      "number": 11,
+      "pos": "ST",
+      "wage": 22500
+    },
+    {
+      "attrs": {
+        "aer": 60,
+        "com": 70,
+        "dri": 65,
+        "ldr": 64,
+        "pac": 65,
+        "pas": 67,
+        "pos": 64,
+        "sho": 62,
+        "sta": 73,
+        "str": 63,
+        "tac": 67,
+        "vis": 71
+      },
+      "birth": "1984-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 186,
+      "id": "p0ypu7u5",
+      "name": "Sandro Sylva",
+      "nation": "BRA",
+      "number": 22,
+      "pos": "CM",
+      "wage": 19500,
+      "weight": 79
     }
   ],
   "stadiumCapacity": 30778

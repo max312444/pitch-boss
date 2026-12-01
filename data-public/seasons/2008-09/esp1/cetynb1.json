@@ -657,6 +657,37 @@
       "number": 25,
       "pos": "GK",
       "wage": 118000
+    },
+    {
+      "alt": [
+        "CM",
+        "DM"
+      ],
+      "attrs": {
+        "aer": 79,
+        "com": 76,
+        "dri": 62,
+        "ldr": 78,
+        "pac": 72,
+        "pas": 70,
+        "pos": 79,
+        "sho": 51,
+        "sta": 72,
+        "str": 81,
+        "tac": 80,
+        "vis": 60
+      },
+      "birth": "1987-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 186,
+      "id": "p188r7ev",
+      "name": "Javi Garcya",
+      "nation": "ESP",
+      "number": 24,
+      "pos": "CB",
+      "wage": 81500,
+      "weight": 71
     }
   ],
   "stadiumCapacity": 83186

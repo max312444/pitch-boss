@@ -725,6 +725,33 @@
       "pos": "ST",
       "wage": 3500,
       "weight": 76
+    },
+    {
+      "attrs": {
+        "aer": 71,
+        "com": 71,
+        "han": 71,
+        "ldr": 68,
+        "one": 68,
+        "pac": 57,
+        "pas": 63,
+        "pos": 74,
+        "ref": 74,
+        "sta": 60,
+        "str": 70,
+        "vis": 58
+      },
+      "birth": "1975-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 190,
+      "id": "p1r4nklb",
+      "name": "Roberto Colombu",
+      "nation": "ITA",
+      "number": 15,
+      "pos": "GK",
+      "wage": 18500,
+      "weight": 80
     }
   ],
   "stadiumCapacity": 36462

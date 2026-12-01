@@ -671,6 +671,34 @@
       "pos": "RW",
       "wage": 10000,
       "weight": 56
+    },
+    {
+      "attrs": {
+        "aer": 55,
+        "com": 66,
+        "dri": 61,
+        "ldr": 63,
+        "pac": 61,
+        "pas": 64,
+        "pos": 64,
+        "sho": 55,
+        "sta": 68,
+        "str": 56,
+        "tac": 59,
+        "vis": 65
+      },
+      "birth": "2001-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 168,
+      "id": "p1yrwmus",
+      "name": "David Da Custa",
+      "nation": "POR",
+      "nation2": "BRA",
+      "number": 20,
+      "pos": "CM",
+      "wage": 21000,
+      "weight": 64
     }
   ],
   "stadiumCapacity": 38223

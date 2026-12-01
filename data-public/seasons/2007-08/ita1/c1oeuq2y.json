@@ -738,6 +738,32 @@
       "pos": "GK",
       "wage": 7000,
       "weight": 81
+    },
+    {
+      "attrs": {
+        "aer": 58,
+        "com": 58,
+        "dri": 54,
+        "ldr": 54,
+        "pac": 60,
+        "pas": 47,
+        "pos": 56,
+        "sho": 63,
+        "sta": 57,
+        "str": 55,
+        "tac": 28,
+        "vis": 49
+      },
+      "birth": "1989-08-01",
+      "contract": null,
+      "foot": null,
+      "height": null,
+      "id": "p00vzaib",
+      "name": "Stefano Crysci",
+      "nation": "ITA",
+      "number": 31,
+      "pos": "ST",
+      "wage": 4000
     }
   ],
   "stadiumCapacity": 22352

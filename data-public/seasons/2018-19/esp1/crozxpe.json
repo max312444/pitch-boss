@@ -681,6 +681,33 @@
       "pos": "CB",
       "wage": 11500,
       "weight": 74
+    },
+    {
+      "attrs": {
+        "aer": 66,
+        "com": 69,
+        "han": 72,
+        "ldr": 69,
+        "one": 67,
+        "pac": 51,
+        "pas": 57,
+        "pos": 71,
+        "ref": 75,
+        "sta": 60,
+        "str": 64,
+        "vis": 58
+      },
+      "birth": "1992-12-01",
+      "contract": null,
+      "foot": null,
+      "height": 191,
+      "id": "p0kkopd1",
+      "name": "Aleksandar Jovanuvic",
+      "nation": "SRB",
+      "number": 25,
+      "pos": "GK",
+      "wage": 40500,
+      "weight": 86
     }
   ],
   "stadiumCapacity": 9000

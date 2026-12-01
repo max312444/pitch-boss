@@ -622,6 +622,32 @@
       "pos": "GK",
       "wage": 33000,
       "weight": 78
+    },
+    {
+      "attrs": {
+        "aer": 62,
+        "com": 62,
+        "han": 64,
+        "ldr": 63,
+        "one": 59,
+        "pac": 46,
+        "pas": 49,
+        "pos": 65,
+        "ref": 63,
+        "sta": 47,
+        "str": 58,
+        "vis": 47
+      },
+      "birth": "1999-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 185,
+      "id": "p1ljz03o",
+      "name": "Lucas Dies",
+      "nation": "FRA",
+      "number": 16,
+      "pos": "GK",
+      "wage": 17000
     }
   ],
   "stadiumCapacity": 18482

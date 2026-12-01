@@ -665,6 +665,33 @@
       "number": 42,
       "pos": "CB",
       "wage": 32000
+    },
+    {
+      "attrs": {
+        "aer": 70,
+        "com": 65,
+        "dri": 51,
+        "ldr": 65,
+        "pac": 57,
+        "pas": 60,
+        "pos": 67,
+        "sho": 37,
+        "sta": 61,
+        "str": 71,
+        "tac": 71,
+        "vis": 54
+      },
+      "birth": "1997-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p1f1nmyb",
+      "name": "Aaron Mertin",
+      "nation": "ESP",
+      "number": 3,
+      "pos": "CB",
+      "wage": 25000,
+      "weight": 72
     }
   ],
   "stadiumCapacity": 34034

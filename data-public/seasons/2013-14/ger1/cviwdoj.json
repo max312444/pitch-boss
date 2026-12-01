@@ -756,6 +756,33 @@
       "number": 37,
       "pos": "GK",
       "wage": 3500
+    },
+    {
+      "attrs": {
+        "aer": 67,
+        "com": 64,
+        "dri": 50,
+        "ldr": 63,
+        "pac": 61,
+        "pas": 54,
+        "pos": 70,
+        "sho": 36,
+        "sta": 60,
+        "str": 67,
+        "tac": 66,
+        "vis": 51
+      },
+      "birth": "1990-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 172,
+      "id": "p1df5ud3",
+      "name": "Fabian Hollend",
+      "nation": "GER",
+      "number": 32,
+      "pos": "CB",
+      "wage": 10500,
+      "weight": 75
     }
   ],
   "stadiumCapacity": 74475

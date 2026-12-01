@@ -768,6 +768,32 @@
       "pos": "CM",
       "wage": 7000,
       "weight": 75
+    },
+    {
+      "attrs": {
+        "aer": 61,
+        "com": 74,
+        "dri": 67,
+        "ldr": 73,
+        "pac": 68,
+        "pas": 74,
+        "pos": 67,
+        "sho": 66,
+        "sta": 75,
+        "str": 66,
+        "tac": 68,
+        "vis": 75
+      },
+      "birth": "1976-11-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p1t36mdn",
+      "name": "Sergio Gonzelez",
+      "nation": "ESP",
+      "number": 8,
+      "pos": "CM",
+      "wage": 20500
     }
   ],
   "stadiumCapacity": 32490

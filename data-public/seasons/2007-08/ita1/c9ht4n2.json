@@ -791,6 +791,60 @@
       "pos": "ST",
       "wage": 18500,
       "weight": 77
+    },
+    {
+      "attrs": {
+        "aer": 78,
+        "com": 74,
+        "dri": 64,
+        "ldr": 79,
+        "pac": 71,
+        "pas": 65,
+        "pos": 77,
+        "sho": 49,
+        "sta": 73,
+        "str": 77,
+        "tac": 80,
+        "vis": 64
+      },
+      "birth": "1985-10-01",
+      "contract": null,
+      "foot": null,
+      "height": 195,
+      "id": "p0gxz6n3",
+      "name": "Digeo",
+      "nation": "BRA",
+      "number": 31,
+      "pos": "CB",
+      "wage": 44000,
+      "weight": 80
+    },
+    {
+      "attrs": {
+        "aer": 81,
+        "com": 89,
+        "dri": 80,
+        "ldr": 84,
+        "pac": 88,
+        "pas": 77,
+        "pos": 82,
+        "sho": 88,
+        "sta": 80,
+        "str": 84,
+        "tac": 53,
+        "vis": 77
+      },
+      "birth": "1976-09-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p0we5ep4",
+      "name": "Runaldo",
+      "nation": "BRA",
+      "number": 99,
+      "pos": "ST",
+      "wage": 127000,
+      "weight": 90
     }
   ],
   "stadiumCapacity": 75817

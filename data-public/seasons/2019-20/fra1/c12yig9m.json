@@ -595,6 +595,33 @@
       "pos": "GK",
       "wage": 16000,
       "weight": 80
+    },
+    {
+      "attrs": {
+        "aer": 67,
+        "com": 74,
+        "dri": 70,
+        "ldr": 68,
+        "pac": 76,
+        "pas": 73,
+        "pos": 78,
+        "sho": 54,
+        "sta": 76,
+        "str": 70,
+        "tac": 78,
+        "vis": 71
+      },
+      "birth": "1990-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 172,
+      "id": "p1gslj96",
+      "name": "Fabyo",
+      "nation": "BRA",
+      "number": 2,
+      "pos": "RB",
+      "wage": 42500,
+      "weight": 64
     }
   ],
   "stadiumCapacity": 35318

@@ -636,6 +636,36 @@
       "pos": "AM",
       "wage": 259000,
       "weight": 79
+    },
+    {
+      "alt": [
+        "RB"
+      ],
+      "attrs": {
+        "aer": 85,
+        "com": 84,
+        "dri": 73,
+        "ldr": 86,
+        "pac": 75,
+        "pas": 77,
+        "pos": 87,
+        "sho": 54,
+        "sta": 78,
+        "str": 85,
+        "tac": 90,
+        "vis": 70
+      },
+      "birth": "1991-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 184,
+      "id": "p0h5o8lx",
+      "name": "Danylo",
+      "nation": "BRA",
+      "number": 23,
+      "pos": "CB",
+      "wage": 207000,
+      "weight": 77
     }
   ],
   "stadiumCapacity": 83186

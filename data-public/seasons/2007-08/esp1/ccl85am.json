@@ -771,6 +771,35 @@
       "pos": "CM",
       "wage": 16000,
       "weight": 78
+    },
+    {
+      "alt": [
+        "DM"
+      ],
+      "attrs": {
+        "aer": 60,
+        "com": 73,
+        "dri": 67,
+        "ldr": 72,
+        "pac": 70,
+        "pas": 73,
+        "pos": 70,
+        "sho": 68,
+        "sta": 71,
+        "str": 70,
+        "tac": 67,
+        "vis": 72
+      },
+      "birth": "1981-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p1vzk6ls",
+      "name": "Jordi Lupez",
+      "nation": "ESP",
+      "number": 18,
+      "pos": "CM",
+      "wage": 24500
     }
   ],
   "stadiumCapacity": 23

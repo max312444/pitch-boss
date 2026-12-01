@@ -669,6 +669,33 @@
       "pos": "ST",
       "wage": 21000,
       "weight": 75
+    },
+    {
+      "attrs": {
+        "aer": 75,
+        "com": 66,
+        "dri": 53,
+        "ldr": 69,
+        "pac": 64,
+        "pas": 65,
+        "pos": 76,
+        "sho": 40,
+        "sta": 64,
+        "str": 73,
+        "tac": 73,
+        "vis": 56
+      },
+      "birth": "1981-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p0y5dtgr",
+      "name": "Angel Lopaz",
+      "nation": "ESP",
+      "number": 6,
+      "pos": "CB",
+      "wage": 14000,
+      "weight": 71
     }
   ],
   "stadiumCapacity": 24891

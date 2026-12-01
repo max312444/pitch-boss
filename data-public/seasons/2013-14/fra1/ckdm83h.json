@@ -701,6 +701,60 @@
       "pos": "GK",
       "wage": 13500,
       "weight": 76
+    },
+    {
+      "attrs": {
+        "aer": 59,
+        "com": 63,
+        "dri": 63,
+        "ldr": 63,
+        "pac": 65,
+        "pas": 52,
+        "pos": 63,
+        "sho": 68,
+        "sta": 57,
+        "str": 61,
+        "tac": 32,
+        "vis": 52
+      },
+      "birth": "1991-11-01",
+      "contract": null,
+      "foot": null,
+      "height": 173,
+      "id": "p0bg6uve",
+      "name": "Ibrahim Sissoku",
+      "nation": "CIV",
+      "number": 2,
+      "pos": "ST",
+      "wage": 8000,
+      "weight": 68
+    },
+    {
+      "attrs": {
+        "aer": 50,
+        "com": 63,
+        "dri": 56,
+        "ldr": 62,
+        "pac": 59,
+        "pas": 65,
+        "pos": 62,
+        "sho": 58,
+        "sta": 60,
+        "str": 55,
+        "tac": 59,
+        "vis": 64
+      },
+      "birth": "1992-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p09xoraw",
+      "name": "Ismael Diomanda",
+      "nation": "CIV",
+      "number": 28,
+      "pos": "CM",
+      "wage": 9000,
+      "weight": 75
     }
   ],
   "stadiumCapacity": 41965

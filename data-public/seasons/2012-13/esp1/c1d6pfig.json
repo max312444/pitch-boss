@@ -616,6 +616,36 @@
       "pos": "CM",
       "wage": 23000,
       "weight": 69
+    },
+    {
+      "alt": [
+        "ST"
+      ],
+      "attrs": {
+        "aer": 61,
+        "com": 70,
+        "dri": 69,
+        "ldr": 65,
+        "pac": 61,
+        "pas": 72,
+        "pos": 64,
+        "sho": 63,
+        "sta": 69,
+        "str": 61,
+        "tac": 62,
+        "vis": 70
+      },
+      "birth": "1988-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 175,
+      "id": "p0stifnt",
+      "name": "Alex Lopaz",
+      "nation": "ESP",
+      "number": 8,
+      "pos": "CM",
+      "wage": 22500,
+      "weight": 64
     }
   ],
   "stadiumCapacity": 24870

@@ -776,6 +776,32 @@
       "number": 92,
       "pos": "GK",
       "wage": 1500
+    },
+    {
+      "attrs": {
+        "aer": 64,
+        "com": 64,
+        "han": 66,
+        "ldr": 59,
+        "one": 61,
+        "pac": 47,
+        "pas": 55,
+        "pos": 66,
+        "ref": 64,
+        "sta": 53,
+        "str": 61,
+        "vis": 52
+      },
+      "birth": "1989-03-01",
+      "contract": null,
+      "foot": null,
+      "height": null,
+      "id": "p1idzwu4",
+      "name": "Stefano Rosso",
+      "nation": "ITA",
+      "number": 16,
+      "pos": "GK",
+      "wage": 7000
     }
   ],
   "stadiumCapacity": 22352

@@ -639,6 +639,33 @@
       "pos": "RB",
       "wage": 182000,
       "weight": 75
+    },
+    {
+      "attrs": {
+        "aer": 92,
+        "com": 91,
+        "dri": 91,
+        "ldr": 86,
+        "pac": 89,
+        "pas": 86,
+        "pos": 87,
+        "sho": 91,
+        "sta": 85,
+        "str": 93,
+        "tac": 59,
+        "vis": 86
+      },
+      "birth": "1987-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p1m7y5w3",
+      "name": "Luis Suaraz",
+      "nation": "URU",
+      "number": 9,
+      "pos": "ST",
+      "wage": 245500,
+      "weight": 86
     }
   ],
   "stadiumCapacity": 70813

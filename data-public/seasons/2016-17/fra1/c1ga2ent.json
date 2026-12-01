@@ -657,6 +657,37 @@
       "number": 35,
       "pos": "RW",
       "wage": 62500
+    },
+    {
+      "alt": [
+        "LB"
+      ],
+      "attrs": {
+        "aer": 76,
+        "com": 86,
+        "dri": 84,
+        "ldr": 83,
+        "pac": 91,
+        "pas": 86,
+        "pos": 85,
+        "sho": 67,
+        "sta": 94,
+        "str": 83,
+        "tac": 86,
+        "vis": 84
+      },
+      "birth": "1981-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 176,
+      "id": "p1pd5yt5",
+      "name": "Maxwall",
+      "nation": "BRA",
+      "nation2": "NED",
+      "number": 17,
+      "pos": "RB",
+      "wage": 385500,
+      "weight": 74
     }
   ],
   "stadiumCapacity": 47930

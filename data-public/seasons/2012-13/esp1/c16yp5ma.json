@@ -614,6 +614,35 @@
       "pos": "GK",
       "wage": 18500,
       "weight": 82
+    },
+    {
+      "attrs": {
+        "aer": 67,
+        "com": 61,
+        "dri": 53,
+        "ldr": 67,
+        "pac": 62,
+        "pas": 60,
+        "pos": 69,
+        "sho": 39,
+        "sta": 63,
+        "str": 71,
+        "tac": 66,
+        "vis": 53
+      },
+      "birth": "1992-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 185,
+      "id": "p083ejk9",
+      "loan": "c78qd8g",
+      "name": "Jordi Amet",
+      "nation": "ESP",
+      "nation2": "IDN",
+      "number": 16,
+      "pos": "CB",
+      "wage": 14500,
+      "weight": 80
     }
   ],
   "stadiumCapacity": 14708

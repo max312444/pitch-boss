@@ -743,6 +743,66 @@
       "pos": "RW",
       "wage": 8000,
       "weight": 71
+    },
+    {
+      "alt": [
+        "CB"
+      ],
+      "attrs": {
+        "aer": 53,
+        "com": 66,
+        "dri": 66,
+        "ldr": 65,
+        "pac": 58,
+        "pas": 68,
+        "pos": 63,
+        "sho": 61,
+        "sta": 66,
+        "str": 62,
+        "tac": 62,
+        "vis": 63
+      },
+      "birth": "1987-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 184,
+      "id": "p1qkpziy",
+      "name": "Michele Rinaldy",
+      "nation": "ITA",
+      "number": 6,
+      "pos": "CM",
+      "wage": 12000,
+      "weight": 77
+    },
+    {
+      "alt": [
+        "RB"
+      ],
+      "attrs": {
+        "aer": 65,
+        "com": 57,
+        "dri": 43,
+        "ldr": 62,
+        "pac": 57,
+        "pas": 50,
+        "pos": 66,
+        "sho": 32,
+        "sta": 58,
+        "str": 59,
+        "tac": 62,
+        "vis": 46
+      },
+      "birth": "1977-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 184,
+      "id": "p199sg21",
+      "name": "Alessandro Parysi",
+      "nation": "ITA",
+      "number": 21,
+      "pos": "CB",
+      "wage": 5000,
+      "weight": 77
     }
   ],
   "stadiumCapacity": 58270

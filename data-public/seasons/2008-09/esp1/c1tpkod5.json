@@ -688,6 +688,89 @@
       "pos": "RB",
       "wage": 11000,
       "weight": 67
+    },
+    {
+      "attrs": {
+        "aer": 61,
+        "com": 58,
+        "dri": 44,
+        "ldr": 59,
+        "pac": 52,
+        "pas": 47,
+        "pos": 60,
+        "sho": 33,
+        "sta": 50,
+        "str": 62,
+        "tac": 57,
+        "vis": 42
+      },
+      "birth": "1974-01-01",
+      "contract": null,
+      "foot": null,
+      "height": null,
+      "id": "p1citg59",
+      "name": "Nero",
+      "nation": "ESP",
+      "number": 3,
+      "pos": "CB",
+      "wage": 4500
+    },
+    {
+      "attrs": {
+        "aer": 57,
+        "com": 65,
+        "dri": 67,
+        "ldr": 66,
+        "pac": 63,
+        "pas": 68,
+        "pos": 61,
+        "sho": 58,
+        "sta": 67,
+        "str": 58,
+        "tac": 62,
+        "vis": 65
+      },
+      "birth": "1986-09-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p0ay2r1l",
+      "name": "Pablo de Luces",
+      "nation": "ESP",
+      "number": 10,
+      "pos": "CM",
+      "wage": 15000,
+      "weight": 71
+    },
+    {
+      "alt": [
+        "CM"
+      ],
+      "attrs": {
+        "aer": 63,
+        "com": 71,
+        "dri": 63,
+        "ldr": 65,
+        "pac": 67,
+        "pas": 57,
+        "pos": 62,
+        "sho": 73,
+        "sta": 63,
+        "str": 66,
+        "tac": 35,
+        "vis": 58
+      },
+      "birth": "1981-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 175,
+      "id": "p0m38sfv",
+      "name": "Tati Maldonedo",
+      "nation": "ESP",
+      "number": 25,
+      "pos": "ST",
+      "wage": 13500,
+      "weight": 76
     }
   ],
   "stadiumCapacity": 29371

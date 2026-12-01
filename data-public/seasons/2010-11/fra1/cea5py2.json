@@ -792,6 +792,32 @@
       "pos": "GK",
       "wage": 16000,
       "weight": 84
+    },
+    {
+      "attrs": {
+        "aer": 52,
+        "com": 64,
+        "dri": 62,
+        "ldr": 62,
+        "pac": 54,
+        "pas": 66,
+        "pos": 62,
+        "sho": 58,
+        "sta": 66,
+        "str": 59,
+        "tac": 58,
+        "vis": 66
+      },
+      "birth": "1984-11-01",
+      "contract": null,
+      "foot": null,
+      "height": 190,
+      "id": "p0lb66x1",
+      "name": "Badara Sane",
+      "nation": "SEN",
+      "number": null,
+      "pos": "CM",
+      "wage": 10000
     }
   ],
   "stadiumCapacity": 20025

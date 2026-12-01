@@ -612,6 +612,66 @@
       "pos": "ST",
       "wage": 18000,
       "weight": 87
+    },
+    {
+      "alt": [
+        "AM"
+      ],
+      "attrs": {
+        "aer": 63,
+        "com": 72,
+        "dri": 68,
+        "ldr": 69,
+        "pac": 68,
+        "pas": 75,
+        "pos": 70,
+        "sho": 63,
+        "sta": 70,
+        "str": 67,
+        "tac": 64,
+        "vis": 72
+      },
+      "birth": "1986-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 178,
+      "id": "p0ylx8oj",
+      "name": "Matias Fernendez",
+      "nation": "CHI",
+      "number": 14,
+      "pos": "CM",
+      "wage": 21500,
+      "weight": 72
+    },
+    {
+      "alt": [
+        "RB"
+      ],
+      "attrs": {
+        "aer": 75,
+        "com": 70,
+        "dri": 63,
+        "ldr": 76,
+        "pac": 67,
+        "pas": 65,
+        "pos": 76,
+        "sho": 50,
+        "sta": 70,
+        "str": 74,
+        "tac": 78,
+        "vis": 61
+      },
+      "birth": "1981-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p0y5dtgr",
+      "name": "Angel Lopaz",
+      "nation": "ESP",
+      "number": 18,
+      "pos": "CB",
+      "wage": 22500,
+      "weight": 71
     }
   ],
   "stadiumCapacity": 24891

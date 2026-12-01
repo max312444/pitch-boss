@@ -655,6 +655,63 @@
       "pos": "CM",
       "wage": 13500,
       "weight": 74
+    },
+    {
+      "attrs": {
+        "aer": 56,
+        "com": 65,
+        "dri": 63,
+        "ldr": 62,
+        "pac": 59,
+        "pas": 69,
+        "pos": 67,
+        "sho": 62,
+        "sta": 66,
+        "str": 61,
+        "tac": 61,
+        "vis": 67
+      },
+      "birth": "1992-10-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p0w7ln6t",
+      "name": "Alex Fernandaz",
+      "nation": "ESP",
+      "number": 7,
+      "pos": "CM",
+      "wage": 17500,
+      "weight": 74
+    },
+    {
+      "alt": [
+        "CM"
+      ],
+      "attrs": {
+        "aer": 65,
+        "com": 66,
+        "dri": 50,
+        "ldr": 66,
+        "pac": 59,
+        "pas": 58,
+        "pos": 71,
+        "sho": 38,
+        "sta": 62,
+        "str": 68,
+        "tac": 71,
+        "vis": 53
+      },
+      "birth": "1986-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p1tr7ov3",
+      "name": "Javi Lopaz",
+      "nation": "ESP",
+      "number": 16,
+      "pos": "CB",
+      "wage": 13000,
+      "weight": 74
     }
   ],
   "stadiumCapacity": 43667

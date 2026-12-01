@@ -784,6 +784,90 @@
       "pos": "CM",
       "wage": 18500,
       "weight": 78
+    },
+    {
+      "alt": [
+        "CM"
+      ],
+      "attrs": {
+        "aer": 70,
+        "com": 64,
+        "dri": 54,
+        "ldr": 72,
+        "pac": 59,
+        "pas": 61,
+        "pos": 73,
+        "sho": 42,
+        "sta": 67,
+        "str": 71,
+        "tac": 73,
+        "vis": 53
+      },
+      "birth": "1993-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 184,
+      "id": "p02e5mhd",
+      "name": "Petric",
+      "nation": "ESP",
+      "number": 4,
+      "pos": "CB",
+      "wage": 17500,
+      "weight": 72
+    },
+    {
+      "attrs": {
+        "aer": 62,
+        "com": 63,
+        "dri": 66,
+        "ldr": 63,
+        "pac": 68,
+        "pas": 59,
+        "pos": 64,
+        "sho": 69,
+        "sta": 62,
+        "str": 68,
+        "tac": 35,
+        "vis": 55
+      },
+      "birth": "1996-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 186,
+      "id": "p10qf87h",
+      "name": "Mamadou Tounkera",
+      "nation": "SEN",
+      "number": 71,
+      "pos": "ST",
+      "wage": 14000
+    },
+    {
+      "attrs": {
+        "aer": 61,
+        "com": 75,
+        "dri": 75,
+        "ldr": 74,
+        "pac": 71,
+        "pas": 76,
+        "pos": 71,
+        "sho": 69,
+        "sta": 78,
+        "str": 72,
+        "tac": 67,
+        "vis": 76
+      },
+      "birth": "1986-11-01",
+      "contract": null,
+      "foot": null,
+      "height": 175,
+      "id": "p15z5gpc",
+      "loan": "c1893r82",
+      "name": "Neni",
+      "nation": "POR",
+      "number": null,
+      "pos": "CM",
+      "wage": 48000,
+      "weight": 66
     }
   ],
   "stadiumCapacity": 70634

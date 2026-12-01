@@ -687,6 +687,65 @@
       "pos": "ST",
       "wage": 25000,
       "weight": 80
+    },
+    {
+      "attrs": {
+        "aer": 56,
+        "com": 61,
+        "dri": 55,
+        "ldr": 57,
+        "pac": 58,
+        "pas": 54,
+        "pos": 60,
+        "sho": 61,
+        "sta": 54,
+        "str": 57,
+        "tac": 31,
+        "vis": 55
+      },
+      "birth": "1989-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p02md5nw",
+      "name": "Dominique Malonge",
+      "nation": "FRA",
+      "nation2": "CGO",
+      "number": 17,
+      "pos": "ST",
+      "wage": 4500,
+      "weight": 80
+    },
+    {
+      "alt": [
+        "AM"
+      ],
+      "attrs": {
+        "aer": 71,
+        "com": 79,
+        "dri": 77,
+        "ldr": 76,
+        "pac": 74,
+        "pas": 81,
+        "pos": 79,
+        "sho": 69,
+        "sta": 83,
+        "str": 75,
+        "tac": 71,
+        "vis": 76
+      },
+      "birth": "1984-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p1l6qtfs",
+      "name": "Luis Jymenez",
+      "nation": "CHI",
+      "nation2": "ITA",
+      "number": null,
+      "pos": "CM",
+      "wage": 28000,
+      "weight": 74
     }
   ],
   "stadiumCapacity": 23860

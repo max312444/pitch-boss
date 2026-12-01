@@ -640,6 +640,63 @@
       "number": null,
       "pos": "CM",
       "wage": 12000
+    },
+    {
+      "alt": [
+        "RB"
+      ],
+      "attrs": {
+        "aer": 73,
+        "com": 63,
+        "dri": 56,
+        "ldr": 66,
+        "pac": 61,
+        "pas": 63,
+        "pos": 73,
+        "sho": 44,
+        "sta": 67,
+        "str": 67,
+        "tac": 71,
+        "vis": 51
+      },
+      "birth": "1986-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 188,
+      "id": "p0i5pue3",
+      "name": "Carlos Martynez",
+      "nation": "ESP",
+      "number": 2,
+      "pos": "CB",
+      "wage": 13500,
+      "weight": 78
+    },
+    {
+      "attrs": {
+        "aer": 58,
+        "com": 68,
+        "dri": 65,
+        "ldr": 68,
+        "pac": 65,
+        "pas": 71,
+        "pos": 63,
+        "sho": 59,
+        "sta": 71,
+        "str": 59,
+        "tac": 64,
+        "vis": 69
+      },
+      "birth": "1980-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p010n38s",
+      "name": "Diego Rives",
+      "nation": "ESP",
+      "number": 19,
+      "pos": "CM",
+      "wage": 17500,
+      "weight": 80
     }
   ],
   "stadiumCapacity": 40000

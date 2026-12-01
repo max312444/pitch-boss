@@ -677,6 +677,36 @@
       "pos": "CB",
       "wage": 80000,
       "weight": 85
+    },
+    {
+      "alt": [
+        "LW"
+      ],
+      "attrs": {
+        "aer": 68,
+        "com": 77,
+        "dri": 73,
+        "ldr": 76,
+        "pac": 69,
+        "pas": 81,
+        "pos": 78,
+        "sho": 68,
+        "sta": 78,
+        "str": 69,
+        "tac": 70,
+        "vis": 81
+      },
+      "birth": "1986-11-01",
+      "contract": null,
+      "foot": null,
+      "height": 175,
+      "id": "p15z5gpc",
+      "name": "Neni",
+      "nation": "POR",
+      "number": 17,
+      "pos": "CM",
+      "wage": 66000,
+      "weight": 66
     }
   ],
   "stadiumCapacity": 49430

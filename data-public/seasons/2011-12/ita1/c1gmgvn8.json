@@ -814,6 +814,33 @@
       "pos": "RB",
       "wage": 10000,
       "weight": 72
+    },
+    {
+      "attrs": {
+        "aer": 61,
+        "com": 71,
+        "dri": 70,
+        "ldr": 71,
+        "pac": 66,
+        "pas": 74,
+        "pos": 69,
+        "sho": 60,
+        "sta": 72,
+        "str": 64,
+        "tac": 67,
+        "vis": 71
+      },
+      "birth": "1984-12-01",
+      "contract": null,
+      "foot": null,
+      "height": 184,
+      "id": "p0m39xcx",
+      "name": "Andrea Lezzari",
+      "nation": "ITA",
+      "number": 21,
+      "pos": "CM",
+      "wage": 18500,
+      "weight": 75
     }
   ],
   "stadiumCapacity": 43325

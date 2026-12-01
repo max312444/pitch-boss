@@ -671,6 +671,61 @@
       "number": null,
       "pos": "AM",
       "wage": 22000
+    },
+    {
+      "attrs": {
+        "aer": 77,
+        "com": 74,
+        "dri": 64,
+        "ldr": 75,
+        "pac": 72,
+        "pas": 66,
+        "pos": 75,
+        "sho": 45,
+        "sta": 72,
+        "str": 77,
+        "tac": 78,
+        "vis": 64
+      },
+      "birth": "1983-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 188,
+      "id": "p0cd9msi",
+      "name": "Henryque",
+      "nation": "BRA",
+      "number": 3,
+      "pos": "CB",
+      "verify": true,
+      "wage": 41000,
+      "weight": 78
+    },
+    {
+      "attrs": {
+        "aer": 57,
+        "com": 63,
+        "dri": 65,
+        "ldr": 65,
+        "pac": 56,
+        "pas": 69,
+        "pos": 59,
+        "sho": 56,
+        "sta": 69,
+        "str": 59,
+        "tac": 58,
+        "vis": 64
+      },
+      "birth": "1988-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 179,
+      "id": "p14feuyr",
+      "name": "Abdou Traure",
+      "nation": "MLI",
+      "number": 32,
+      "pos": "CM",
+      "wage": 16000,
+      "weight": 73
     }
   ],
   "stadiumCapacity": 42566

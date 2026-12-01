@@ -651,6 +651,35 @@
       "pos": "CM",
       "wage": 21500,
       "weight": 70
+    },
+    {
+      "alt": [
+        "CM"
+      ],
+      "attrs": {
+        "aer": 64,
+        "com": 66,
+        "dri": 60,
+        "ldr": 66,
+        "pac": 59,
+        "pas": 65,
+        "pos": 68,
+        "sho": 55,
+        "sta": 71,
+        "str": 67,
+        "tac": 67,
+        "vis": 67
+      },
+      "birth": "1988-09-01",
+      "contract": null,
+      "foot": null,
+      "height": 170,
+      "id": "p0869aj2",
+      "name": "Almog Cohan",
+      "nation": "ISR",
+      "number": 18,
+      "pos": "DM",
+      "wage": 21000
     }
   ],
   "stadiumCapacity": 50000

@@ -769,6 +769,60 @@
       "pos": "AM",
       "wage": 6000,
       "weight": 77
+    },
+    {
+      "attrs": {
+        "aer": 58,
+        "com": 68,
+        "dri": 69,
+        "ldr": 66,
+        "pac": 64,
+        "pas": 70,
+        "pos": 67,
+        "sho": 67,
+        "sta": 72,
+        "str": 64,
+        "tac": 70,
+        "vis": 71
+      },
+      "birth": "1981-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 179,
+      "id": "p0kvb312",
+      "name": "Joequin",
+      "nation": "ESP",
+      "number": 17,
+      "pos": "CM",
+      "wage": 22000,
+      "weight": 80
+    },
+    {
+      "attrs": {
+        "aer": 61,
+        "com": 72,
+        "dri": 71,
+        "ldr": 72,
+        "pac": 66,
+        "pas": 72,
+        "pos": 70,
+        "sho": 67,
+        "sta": 73,
+        "str": 66,
+        "tac": 63,
+        "vis": 74
+      },
+      "birth": "1984-12-01",
+      "contract": null,
+      "foot": null,
+      "height": 184,
+      "id": "p0m39xcx",
+      "name": "Andrea Lezzari",
+      "nation": "ITA",
+      "number": 32,
+      "pos": "CM",
+      "wage": 27000,
+      "weight": 75
     }
   ],
   "stadiumCapacity": 43325

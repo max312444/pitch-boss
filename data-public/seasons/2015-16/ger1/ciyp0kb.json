@@ -705,6 +705,33 @@
       "pos": "CM",
       "wage": 89500,
       "weight": 83
+    },
+    {
+      "attrs": {
+        "aer": 62,
+        "com": 68,
+        "dri": 65,
+        "ldr": 60,
+        "pac": 65,
+        "pas": 60,
+        "pos": 65,
+        "sho": 67,
+        "sta": 62,
+        "str": 66,
+        "tac": 37,
+        "vis": 55
+      },
+      "birth": "1996-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 187,
+      "id": "p0cy8f55",
+      "name": "Batuhan Altıntes",
+      "nation": "TUR",
+      "number": 33,
+      "pos": "ST",
+      "wage": 16000,
+      "weight": 85
     }
   ],
   "stadiumCapacity": 57000

@@ -713,6 +713,61 @@
       "number": null,
       "pos": "RB",
       "wage": 11000
+    },
+    {
+      "attrs": {
+        "aer": 66,
+        "com": 76,
+        "dri": 72,
+        "ldr": 73,
+        "pac": 72,
+        "pas": 80,
+        "pos": 76,
+        "sho": 73,
+        "sta": 81,
+        "str": 73,
+        "tac": 70,
+        "vis": 78
+      },
+      "birth": "1993-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 173,
+      "id": "p1oc4xdg",
+      "name": "Joao Mariu",
+      "nation": "POR",
+      "nation2": "ANG",
+      "number": 10,
+      "pos": "CM",
+      "wage": 114500,
+      "weight": 67
+    },
+    {
+      "attrs": {
+        "aer": 84,
+        "com": 81,
+        "dri": 65,
+        "ldr": 84,
+        "pac": 79,
+        "pas": 75,
+        "pos": 82,
+        "sho": 55,
+        "sta": 79,
+        "str": 87,
+        "tac": 84,
+        "vis": 65
+      },
+      "birth": "1984-09-01",
+      "contract": null,
+      "foot": null,
+      "height": 186,
+      "id": "p1uxj8hs",
+      "name": "Mirenda",
+      "nation": "BRA",
+      "number": 25,
+      "pos": "CB",
+      "wage": 152000,
+      "weight": 77
     }
   ],
   "stadiumCapacity": 75817

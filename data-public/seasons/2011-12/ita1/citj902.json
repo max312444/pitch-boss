@@ -723,6 +723,33 @@
       "pos": "ST",
       "wage": 18000,
       "weight": 78
+    },
+    {
+      "attrs": {
+        "aer": 54,
+        "com": 68,
+        "dri": 63,
+        "ldr": 62,
+        "pac": 58,
+        "pas": 64,
+        "pos": 65,
+        "sho": 57,
+        "sta": 69,
+        "str": 59,
+        "tac": 62,
+        "vis": 68
+      },
+      "birth": "1987-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 186,
+      "id": "p110r60v",
+      "name": "Luigi Giurgi",
+      "nation": "ITA",
+      "number": 2,
+      "pos": "CM",
+      "wage": 16000,
+      "weight": 75
     }
   ],
   "stadiumCapacity": 17875

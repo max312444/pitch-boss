@@ -673,6 +673,33 @@
       "pos": "CB",
       "wage": 19000,
       "weight": 83
+    },
+    {
+      "attrs": {
+        "aer": 71,
+        "com": 72,
+        "dri": 75,
+        "ldr": 72,
+        "pac": 74,
+        "pas": 68,
+        "pos": 71,
+        "sho": 74,
+        "sta": 67,
+        "str": 71,
+        "tac": 41,
+        "vis": 67
+      },
+      "birth": "1982-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 179,
+      "id": "p1ci6ggs",
+      "name": "Piao",
+      "nation": "BRA",
+      "number": 12,
+      "pos": "ST",
+      "wage": 31500,
+      "weight": 68
     }
   ],
   "stadiumCapacity": 54726

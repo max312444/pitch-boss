@@ -857,6 +857,32 @@
       "pos": "GK",
       "wage": 7000,
       "weight": 79
+    },
+    {
+      "attrs": {
+        "aer": 54,
+        "com": 65,
+        "dri": 66,
+        "ldr": 65,
+        "pac": 59,
+        "pas": 70,
+        "pos": 60,
+        "sho": 61,
+        "sta": 68,
+        "str": 60,
+        "tac": 62,
+        "vis": 65
+      },
+      "birth": "1979-09-01",
+      "contract": null,
+      "foot": null,
+      "height": null,
+      "id": "p1nf1tuh",
+      "name": "David de Fraitas",
+      "nation": "FRA",
+      "number": 18,
+      "pos": "CM",
+      "wage": 10000
     }
   ],
   "stadiumCapacity": 35318

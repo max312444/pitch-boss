@@ -680,6 +680,34 @@
       "pos": "ST",
       "wage": 74000,
       "weight": 78
+    },
+    {
+      "attrs": {
+        "aer": 77,
+        "com": 67,
+        "dri": 56,
+        "ldr": 72,
+        "pac": 62,
+        "pas": 63,
+        "pos": 76,
+        "sho": 47,
+        "sta": 67,
+        "str": 76,
+        "tac": 73,
+        "vis": 59
+      },
+      "birth": "1983-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 188,
+      "id": "p0cd9msi",
+      "name": "Henryque",
+      "nation": "BRA",
+      "number": 3,
+      "pos": "CB",
+      "verify": true,
+      "wage": 27000,
+      "weight": 78
     }
   ],
   "stadiumCapacity": 42566

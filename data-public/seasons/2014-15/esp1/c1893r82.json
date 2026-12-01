@@ -689,6 +689,33 @@
       "pos": "AM",
       "wage": 32500,
       "weight": 64
+    },
+    {
+      "attrs": {
+        "aer": 66,
+        "com": 73,
+        "dri": 72,
+        "ldr": 68,
+        "pac": 77,
+        "pas": 71,
+        "pos": 75,
+        "sho": 53,
+        "sta": 77,
+        "str": 70,
+        "tac": 74,
+        "vis": 66
+      },
+      "birth": "1984-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 172,
+      "id": "p0ps9exw",
+      "name": "Joao Pareira",
+      "nation": "POR",
+      "number": 12,
+      "pos": "RB",
+      "wage": 35000,
+      "weight": 64
     }
   ],
   "stadiumCapacity": 49430

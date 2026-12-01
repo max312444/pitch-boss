@@ -810,6 +810,33 @@
       "number": 40,
       "pos": "GK",
       "wage": 5500
+    },
+    {
+      "attrs": {
+        "aer": 63,
+        "com": 73,
+        "dri": 74,
+        "ldr": 72,
+        "pac": 67,
+        "pas": 76,
+        "pos": 75,
+        "sho": 70,
+        "sta": 74,
+        "str": 66,
+        "tac": 71,
+        "vis": 76
+      },
+      "birth": "1984-12-01",
+      "contract": null,
+      "foot": null,
+      "height": 178,
+      "id": "p1fuhwf4",
+      "name": "Carlos Albertu",
+      "nation": "BRA",
+      "number": 19,
+      "pos": "CM",
+      "wage": 31000,
+      "weight": 71
     }
   ],
   "stadiumCapacity": 42500

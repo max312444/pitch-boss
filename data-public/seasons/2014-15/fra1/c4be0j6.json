@@ -644,6 +644,37 @@
       "pos": "GK",
       "wage": 7500,
       "weight": 86
+    },
+    {
+      "alt": [
+        "CM"
+      ],
+      "attrs": {
+        "aer": 79,
+        "com": 77,
+        "dri": 63,
+        "ldr": 81,
+        "pac": 76,
+        "pas": 68,
+        "pos": 83,
+        "sho": 52,
+        "sta": 74,
+        "str": 82,
+        "tac": 81,
+        "vis": 66
+      },
+      "birth": "1993-10-01",
+      "contract": null,
+      "foot": null,
+      "height": 188,
+      "id": "p05ejk2l",
+      "loan": "rio-ave",
+      "name": "Fabynho",
+      "nation": "BRA",
+      "number": 2,
+      "pos": "CB",
+      "wage": 49500,
+      "weight": 78
     }
   ],
   "stadiumCapacity": 18523

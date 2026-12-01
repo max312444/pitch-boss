@@ -110,7 +110,7 @@ function leftBefore(profile, clubQid, membership, date, age) {
   return null;
 }
 
-async function buildLeague({ league, apply, overwrite, seasonFilter, log }) {
+async function buildLeague({ league, apply, overwrite, addMissing, seasonFilter, log }) {
   const cfg = LEAGUES[league];
   if (!cfg) throw new Error(`config.LEAGUES에 ${league} 없음`);
   const toCode = nationLookup();
@@ -396,6 +396,7 @@ async function buildLeague({ league, apply, overwrite, seasonFilter, log }) {
         ...(loan ? { loan } : {}),
         ...(verify ? { verify: true } : {}),
         _ovr: ovr,
+        ...(c.fromWikipedia ? { _wp: true } : {}),
       });
     }
     // 같은 등번호가 겹치면 뒤쪽은 비운다 (출처 등번호는 드물고, 겹치면 확인 불가)
@@ -405,11 +406,12 @@ async function buildLeague({ league, apply, overwrite, seasonFilter, log }) {
 
     const top = squad.map(p => p._ovr).sort((a, b) => b - a).slice(0, 15);
     const reputation = Math.round(top.reduce((a, v) => a + v, 0) / Math.max(1, top.length));
-    for (const p of squad) delete p._ovr;
+    const wpIds = new Set(squad.filter((p) => p._wp).map((p) => p.id));
+    for (const p of squad) { delete p._ovr; delete p._wp; }
     const wages = squad.reduce((a, p) => a + p.wage, 0);
     const info = clubInfo[clubQid] || {};
     outputs.push({
-      season, club, info, clubQid,
+      season, club, info, clubQid, wpIds,
       file: {
         season, club, league,
         reputation,
@@ -436,10 +438,55 @@ async function buildLeague({ league, apply, overwrite, seasonFilter, log }) {
   if (!apply) return { stats, outputs, missingSeasons, preview: true };
 
   // ⑥ 쓰기
-  let written = 0, skipped = 0, guarded = 0;
+  let written = 0, skipped = 0, guarded = 0, added = 0;
   const leagueFiles = new Map();
+  const seasonIds = new Map();   // 시즌 → 그 시즌 모든 리그 선수단에 이미 있는 선수 ID (빠진 선수 넣기용)
+  const idsOf = (season) => {
+    if (seasonIds.has(season)) return seasonIds.get(season);
+    const ids = new Set();
+    const dir = path.join(SEASONS_DIR, season);
+    for (const lg of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
+      if (!fs.statSync(path.join(dir, lg)).isDirectory()) continue;
+      for (const f of fs.readdirSync(path.join(dir, lg))) if (f.endsWith('.json') && !f.startsWith('_')) for (const x of readJson(path.join(dir, lg, f)).squad || []) ids.add(x.id);
+    }
+    seasonIds.set(season, ids);
+    return ids;
+  };
+  // 기존 기록의 생년월일 (선수 ID → birth): 넣는 선수도 같은 값으로 (Wikidata 생년월일이 바뀌면 ID 출생연도와 어긋나 fix-league 가 지움 — 페페 1984 → 1983)
+  let knownBirth = null;
+  const birthOf = (id) => {
+    if (!knownBirth) {
+      knownBirth = new Map();
+      for (const s of fs.readdirSync(SEASONS_DIR)) {
+        const dir = path.join(SEASONS_DIR, s);
+        if (!fs.statSync(dir).isDirectory()) continue;
+        for (const lg of fs.readdirSync(dir)) {
+          if (!fs.statSync(path.join(dir, lg)).isDirectory()) continue;
+          for (const f of fs.readdirSync(path.join(dir, lg))) if (f.endsWith('.json') && !f.startsWith('_')) for (const x of readJson(path.join(dir, lg, f)).squad || []) if (x.birth && !knownBirth.has(x.id)) knownBirth.set(x.id, x.birth);
+        }
+      }
+    }
+    return knownBirth.get(id);
+  };
   for (const o of outputs) {
     const p = path.join(SEASONS_DIR, o.season, league, `${o.club}.json`);
+    // 빠진 선수만 넣기 (--add-missing): 기존 파일은 그대로 두고, 위키백과 1군 명단에 있는데 그 시즌 어느 선수단에도 없는 선수만 덧붙인다
+    //  (2026-11-10 전 build 는 명단 링크가 지금 동명이인 안내 문서로 가는 선수를 못 이어 빠뜨렸다 — 2014-15 바르셀로나 루이스 수아레스 등)
+    if (fs.existsSync(p) && addMissing) {
+      const prev = readJson(p);
+      const have = idsOf(o.season);
+      const add = o.file.squad.filter((x) => o.wpIds.has(x.id) && !have.has(x.id));
+      if (add.length) {
+        const nums = new Set(prev.squad.map((x) => x.number).filter((n) => n != null));
+        for (const x of add) { const b = birthOf(x.id); if (b) x.birth = b; if (x.number != null && nums.has(x.number)) x.number = null; if (x.number != null) nums.add(x.number); have.add(x.id); }
+        prev.squad.push(...add);
+        fs.writeFileSync(`${p}.tmp`, JSON.stringify(prev, null, 2) + '\n');
+        fs.renameSync(`${p}.tmp`, p);
+        added += add.length;
+        log(`  + ${o.season} ${o.club}: ${add.map((x) => x.name).join(', ')}`);
+      }
+      continue;
+    }
     if (fs.existsSync(p) && !overwrite) { skipped++; continue; }
     // 안전장치: 이미 선수단이 충분한 파일을 훨씬 적은 선수단으로 덮어쓰지 않는다 (출처 조회 실패로 빈 명단이 나온 경우)
     if (fs.existsSync(p)) {
@@ -471,7 +518,7 @@ async function buildLeague({ league, apply, overwrite, seasonFilter, log }) {
     note: 'Wikidata 지명도·국가대표 출전·나이·리그 수준으로 추정. 실제 능력치 아님',
   };
   writeJsonIfChanged(metaFile, meta);
-  log(`⑥ 파일 ${written}개 작성 · 이미 있어서 건너뜀 ${skipped}개${guarded ? ` · 안전장치로 유지 ${guarded}개` : ""}`);
+  log(`⑥ 파일 ${written}개 작성 · 이미 있어서 건너뜀 ${skipped}개${guarded ? ` · 안전장치로 유지 ${guarded}개` : ""}${addMissing ? ` · 빠진 선수 ${added}명 넣음` : ''}`);
   return { stats, written, skipped, missingSeasons };
 }
 

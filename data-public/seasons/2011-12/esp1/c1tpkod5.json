@@ -641,6 +641,33 @@
       "pos": "GK",
       "wage": 30500,
       "weight": 75
+    },
+    {
+      "attrs": {
+        "aer": 68,
+        "com": 59,
+        "dri": 47,
+        "ldr": 63,
+        "pac": 60,
+        "pas": 57,
+        "pos": 66,
+        "sho": 35,
+        "sta": 56,
+        "str": 65,
+        "tac": 65,
+        "vis": 46
+      },
+      "birth": "1980-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 185,
+      "id": "p15rq0mk",
+      "name": "Ivan Hernendez",
+      "nation": "ESP",
+      "number": 14,
+      "pos": "CB",
+      "wage": 10000,
+      "weight": 80
     }
   ],
   "stadiumCapacity": 29371

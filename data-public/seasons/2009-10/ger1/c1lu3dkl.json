@@ -588,6 +588,89 @@
       "pos": "CB",
       "wage": 43500,
       "weight": 82
+    },
+    {
+      "attrs": {
+        "aer": 78,
+        "com": 72,
+        "dri": 61,
+        "ldr": 77,
+        "pac": 68,
+        "pas": 68,
+        "pos": 75,
+        "sho": 47,
+        "sta": 68,
+        "str": 80,
+        "tac": 75,
+        "vis": 58
+      },
+      "birth": "1980-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 178,
+      "id": "p0c69bko",
+      "name": "Youssef Mohamed",
+      "nation": "LBN",
+      "number": 3,
+      "pos": "CB",
+      "wage": 30000
+    },
+    {
+      "attrs": {
+        "aer": 62,
+        "com": 65,
+        "han": 68,
+        "ldr": 64,
+        "one": 68,
+        "pac": 50,
+        "pas": 55,
+        "pos": 64,
+        "ref": 66,
+        "sta": 53,
+        "str": 62,
+        "vis": 55
+      },
+      "birth": "1986-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 195,
+      "id": "p0tmwlt0",
+      "name": "Thomas Kesslar",
+      "nation": "GER",
+      "number": 18,
+      "pos": "GK",
+      "wage": 12500,
+      "weight": 85
+    },
+    {
+      "alt": [
+        "ST"
+      ],
+      "attrs": {
+        "aer": 78,
+        "com": 74,
+        "dri": 59,
+        "ldr": 71,
+        "pac": 71,
+        "pas": 68,
+        "pos": 74,
+        "sho": 45,
+        "sta": 71,
+        "str": 73,
+        "tac": 74,
+        "vis": 62
+      },
+      "birth": "1980-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 190,
+      "id": "p0ehjjip",
+      "name": "Kevin McKanna",
+      "nation": "CAN",
+      "number": 23,
+      "pos": "CB",
+      "wage": 28000,
+      "weight": 85
     }
   ],
   "stadiumCapacity": 46195

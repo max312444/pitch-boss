@@ -647,6 +647,32 @@
       "pos": "ST",
       "wage": 7000,
       "weight": 66
+    },
+    {
+      "attrs": {
+        "aer": 71,
+        "com": 72,
+        "dri": 72,
+        "ldr": 73,
+        "pac": 76,
+        "pas": 63,
+        "pos": 71,
+        "sho": 77,
+        "sta": 73,
+        "str": 73,
+        "tac": 43,
+        "vis": 68
+      },
+      "birth": "1985-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 166,
+      "id": "p1kognbl",
+      "name": "Sebastian Fernandaz",
+      "nation": "URU",
+      "number": 11,
+      "pos": "ST",
+      "wage": 28000
     }
   ],
   "stadiumCapacity": 30778

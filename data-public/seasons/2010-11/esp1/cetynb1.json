@@ -674,6 +674,33 @@
       "pos": "CB",
       "wage": 151500,
       "weight": 85
+    },
+    {
+      "attrs": {
+        "aer": 91,
+        "com": 86,
+        "dri": 70,
+        "ldr": 84,
+        "pac": 82,
+        "pas": 79,
+        "pos": 86,
+        "sho": 59,
+        "sta": 84,
+        "str": 88,
+        "tac": 89,
+        "vis": 74
+      },
+      "birth": "1984-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 188,
+      "id": "p0l7x4k2",
+      "name": "Pape",
+      "nation": "POR",
+      "nation2": "BRA",
+      "number": 3,
+      "pos": "CB",
+      "wage": 191000
     }
   ],
   "stadiumCapacity": 83186

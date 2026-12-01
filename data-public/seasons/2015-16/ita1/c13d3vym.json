@@ -746,6 +746,64 @@
       "pos": "CB",
       "wage": 5000,
       "weight": 75
+    },
+    {
+      "attrs": {
+        "aer": 78,
+        "com": 70,
+        "dri": 56,
+        "ldr": 74,
+        "pac": 69,
+        "pas": 62,
+        "pos": 73,
+        "sho": 43,
+        "sta": 71,
+        "str": 76,
+        "tac": 75,
+        "vis": 61
+      },
+      "birth": "1986-10-01",
+      "contract": null,
+      "foot": null,
+      "height": 185,
+      "id": "p0bjatpl",
+      "name": "Henriqoe",
+      "nation": "BRA",
+      "number": 4,
+      "pos": "CB",
+      "wage": 26000,
+      "weight": 73
+    },
+    {
+      "alt": [
+        "DM"
+      ],
+      "attrs": {
+        "aer": 72,
+        "com": 82,
+        "dri": 79,
+        "ldr": 81,
+        "pac": 75,
+        "pas": 82,
+        "pos": 78,
+        "sho": 78,
+        "sta": 84,
+        "str": 81,
+        "tac": 80,
+        "vis": 87
+      },
+      "birth": "1991-12-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p1nkhtk6",
+      "name": "Jorgynho",
+      "nation": "ITA",
+      "nation2": "BRA",
+      "number": 8,
+      "pos": "CM",
+      "wage": 93000,
+      "weight": 65
     }
   ],
   "stadiumCapacity": 54726

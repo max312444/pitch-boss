@@ -699,6 +699,63 @@
       "pos": "CB",
       "wage": 5000,
       "weight": 72
+    },
+    {
+      "attrs": {
+        "aer": 69,
+        "com": 62,
+        "dri": 50,
+        "ldr": 66,
+        "pac": 57,
+        "pas": 58,
+        "pos": 71,
+        "sho": 35,
+        "sta": 61,
+        "str": 64,
+        "tac": 68,
+        "vis": 52
+      },
+      "birth": "1974-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p0vmz8x1",
+      "name": "Javi Naverro",
+      "nation": "ESP",
+      "number": 2,
+      "pos": "CB",
+      "wage": 7500,
+      "weight": 75
+    },
+    {
+      "alt": [
+        "LB"
+      ],
+      "attrs": {
+        "aer": 70,
+        "com": 77,
+        "dri": 72,
+        "ldr": 70,
+        "pac": 81,
+        "pas": 77,
+        "pos": 73,
+        "sho": 55,
+        "sta": 81,
+        "str": 73,
+        "tac": 75,
+        "vis": 72
+      },
+      "birth": "1982-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 178,
+      "id": "p0wmpd2p",
+      "name": "Fernando Nevarro",
+      "nation": "ESP",
+      "number": 18,
+      "pos": "RB",
+      "wage": 35000,
+      "weight": 70
     }
   ],
   "stadiumCapacity": 43751

@@ -680,6 +680,63 @@
       "pos": "ST",
       "wage": 8000,
       "weight": 84
+    },
+    {
+      "alt": [
+        "CB"
+      ],
+      "attrs": {
+        "aer": 60,
+        "com": 68,
+        "dri": 68,
+        "ldr": 69,
+        "pac": 64,
+        "pas": 67,
+        "pos": 63,
+        "sho": 60,
+        "sta": 71,
+        "str": 62,
+        "tac": 61,
+        "vis": 71
+      },
+      "birth": "1986-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p1tr7ov3",
+      "name": "Javi Lopaz",
+      "nation": "ESP",
+      "number": 16,
+      "pos": "CM",
+      "wage": 28500,
+      "weight": 74
+    },
+    {
+      "attrs": {
+        "aer": 60,
+        "com": 69,
+        "dri": 72,
+        "ldr": 66,
+        "pac": 65,
+        "pas": 70,
+        "pos": 67,
+        "sho": 65,
+        "sta": 72,
+        "str": 68,
+        "tac": 64,
+        "vis": 74
+      },
+      "birth": "1989-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p102nxau",
+      "name": "Hernan Parez",
+      "nation": "PAR",
+      "number": 17,
+      "pos": "CM",
+      "wage": 37000,
+      "weight": 77
     }
   ],
   "stadiumCapacity": 43667

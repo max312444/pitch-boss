@@ -592,6 +592,63 @@
       "number": null,
       "pos": "RW",
       "wage": 42500
+    },
+    {
+      "attrs": {
+        "aer": 63,
+        "com": 73,
+        "dri": 70,
+        "ldr": 68,
+        "pac": 71,
+        "pas": 75,
+        "pos": 71,
+        "sho": 65,
+        "sta": 78,
+        "str": 70,
+        "tac": 70,
+        "vis": 74
+      },
+      "birth": "1986-09-01",
+      "contract": null,
+      "foot": null,
+      "height": 177,
+      "id": "p1wy8bga",
+      "name": "Varza",
+      "nation": "ESP",
+      "number": 7,
+      "pos": "CM",
+      "wage": 35500,
+      "weight": 68
+    },
+    {
+      "alt": [
+        "CM"
+      ],
+      "attrs": {
+        "aer": 64,
+        "com": 57,
+        "dri": 50,
+        "ldr": 65,
+        "pac": 57,
+        "pas": 53,
+        "pos": 65,
+        "sho": 35,
+        "sta": 59,
+        "str": 61,
+        "tac": 68,
+        "vis": 47
+      },
+      "birth": "1982-09-01",
+      "contract": null,
+      "foot": null,
+      "height": 177,
+      "id": "p14wt11t",
+      "name": "Rafyta",
+      "nation": "ESP",
+      "number": 20,
+      "pos": "CB",
+      "wage": 10500,
+      "weight": 70
     }
   ],
   "stadiumCapacity": 22000

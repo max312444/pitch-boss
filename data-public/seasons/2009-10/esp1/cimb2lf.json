@@ -669,6 +669,38 @@
       "number": null,
       "pos": "ST",
       "wage": 15500
+    },
+    {
+      "alt": [
+        "DM"
+      ],
+      "attrs": {
+        "aer": 62,
+        "com": 68,
+        "dri": 65,
+        "ldr": 68,
+        "pac": 64,
+        "pas": 72,
+        "pos": 68,
+        "sho": 60,
+        "sta": 68,
+        "str": 63,
+        "tac": 65,
+        "vis": 70
+      },
+      "birth": "1985-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 177,
+      "id": "p1lyimd4",
+      "loan": "c1c34mf7",
+      "name": "Alex Bergantynos",
+      "nation": "ESP",
+      "number": 4,
+      "pos": "CM",
+      "verify": true,
+      "wage": 25500,
+      "weight": 71
     }
   ],
   "stadiumCapacity": 20523

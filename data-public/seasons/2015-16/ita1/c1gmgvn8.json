@@ -629,6 +629,33 @@
       "pos": "AM",
       "wage": 47000,
       "weight": 79
+    },
+    {
+      "attrs": {
+        "aer": 75,
+        "com": 79,
+        "dri": 78,
+        "ldr": 77,
+        "pac": 83,
+        "pas": 71,
+        "pos": 75,
+        "sho": 86,
+        "sta": 75,
+        "str": 80,
+        "tac": 49,
+        "vis": 71
+      },
+      "birth": "1988-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 187,
+      "id": "p0zryl0g",
+      "name": "Nikola Kalynic",
+      "nation": "CRO",
+      "number": 9,
+      "pos": "ST",
+      "wage": 57500,
+      "weight": 80
     }
   ],
   "stadiumCapacity": 43325

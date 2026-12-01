@@ -844,6 +844,32 @@
       "number": 36,
       "pos": "CB",
       "wage": 4500
+    },
+    {
+      "attrs": {
+        "aer": 55,
+        "com": 68,
+        "dri": 64,
+        "ldr": 65,
+        "pac": 66,
+        "pas": 73,
+        "pos": 67,
+        "sho": 59,
+        "sta": 73,
+        "str": 66,
+        "tac": 63,
+        "vis": 70
+      },
+      "birth": "1984-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p0290rwb",
+      "name": "Christian Moller",
+      "nation": "GER",
+      "number": 37,
+      "pos": "CM",
+      "wage": 18000
     }
   ],
   "stadiumCapacity": 22528

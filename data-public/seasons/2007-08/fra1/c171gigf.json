@@ -749,6 +749,60 @@
       "number": null,
       "pos": "AM",
       "wage": 7500
+    },
+    {
+      "attrs": {
+        "aer": 75,
+        "com": 70,
+        "dri": 57,
+        "ldr": 74,
+        "pac": 62,
+        "pas": 64,
+        "pos": 74,
+        "sho": 39,
+        "sta": 65,
+        "str": 72,
+        "tac": 75,
+        "vis": 52
+      },
+      "birth": "1983-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 188,
+      "id": "p0cd9msi",
+      "name": "Henryque",
+      "nation": "BRA",
+      "number": 3,
+      "pos": "CB",
+      "verify": true,
+      "wage": 12000,
+      "weight": 78
+    },
+    {
+      "attrs": {
+        "aer": 63,
+        "com": 74,
+        "dri": 75,
+        "ldr": 71,
+        "pac": 66,
+        "pas": 76,
+        "pos": 74,
+        "sho": 65,
+        "sta": 74,
+        "str": 67,
+        "tac": 71,
+        "vis": 73
+      },
+      "birth": "1982-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 172,
+      "id": "p19u1j0f",
+      "name": "Alejandro Alonsu",
+      "nation": "ARG",
+      "number": 8,
+      "pos": "CM",
+      "wage": 23000
     }
   ],
   "stadiumCapacity": 42566

@@ -712,6 +712,36 @@
       "number": null,
       "pos": "RW",
       "wage": 12000
+    },
+    {
+      "alt": [
+        "RB"
+      ],
+      "attrs": {
+        "aer": 82,
+        "com": 75,
+        "dri": 63,
+        "ldr": 83,
+        "pac": 72,
+        "pas": 72,
+        "pos": 80,
+        "sho": 50,
+        "sta": 72,
+        "str": 83,
+        "tac": 84,
+        "vis": 68
+      },
+      "birth": "1987-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 191,
+      "id": "p07zo7eu",
+      "name": "Mercelo",
+      "nation": "BRA",
+      "number": 6,
+      "pos": "CB",
+      "wage": 98500,
+      "weight": 79
     }
   ],
   "stadiumCapacity": 59286

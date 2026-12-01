@@ -799,6 +799,33 @@
       "pos": "ST",
       "wage": 41500,
       "weight": 84
+    },
+    {
+      "attrs": {
+        "aer": 57,
+        "com": 69,
+        "dri": 63,
+        "ldr": 66,
+        "pac": 62,
+        "pas": 69,
+        "pos": 67,
+        "sho": 63,
+        "sta": 68,
+        "str": 65,
+        "tac": 62,
+        "vis": 66
+      },
+      "birth": "1990-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 186,
+      "id": "p0m4fuem",
+      "name": "Lucas Souze",
+      "nation": "BRA",
+      "number": 70,
+      "pos": "CM",
+      "wage": 18000,
+      "weight": 80
     }
   ],
   "stadiumCapacity": 22352

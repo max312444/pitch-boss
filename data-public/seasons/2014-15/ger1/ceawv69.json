@@ -730,6 +730,33 @@
       "pos": "CB",
       "wage": 31000,
       "weight": 86
+    },
+    {
+      "attrs": {
+        "aer": 70,
+        "com": 68,
+        "dri": 58,
+        "ldr": 69,
+        "pac": 60,
+        "pas": 64,
+        "pos": 70,
+        "sho": 45,
+        "sta": 67,
+        "str": 70,
+        "tac": 70,
+        "vis": 53
+      },
+      "birth": "1990-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 189,
+      "id": "p1daak9s",
+      "name": "Stefan Mitruvic",
+      "nation": "SRB",
+      "number": 15,
+      "pos": "CB",
+      "wage": 19500,
+      "weight": 84
     }
   ],
   "stadiumCapacity": 34700

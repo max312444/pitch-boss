@@ -816,6 +816,35 @@
       "pos": "GK",
       "wage": 20500,
       "weight": 92
+    },
+    {
+      "alt": [
+        "RB"
+      ],
+      "attrs": {
+        "aer": 83,
+        "com": 72,
+        "dri": 60,
+        "ldr": 76,
+        "pac": 71,
+        "pas": 68,
+        "pos": 81,
+        "sho": 52,
+        "sta": 73,
+        "str": 79,
+        "tac": 79,
+        "vis": 65
+      },
+      "birth": "1982-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 188,
+      "id": "p0vpak3s",
+      "name": "Alax",
+      "nation": "BRA",
+      "number": 33,
+      "pos": "CB",
+      "wage": 64000
     }
   ],
   "stadiumCapacity": 75817

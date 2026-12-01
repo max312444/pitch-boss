@@ -739,6 +739,34 @@
       "pos": "GK",
       "wage": 5000,
       "weight": 79
+    },
+    {
+      "attrs": {
+        "aer": 46,
+        "com": 57,
+        "dri": 56,
+        "ldr": 53,
+        "pac": 49,
+        "pas": 62,
+        "pos": 56,
+        "sho": 49,
+        "sta": 57,
+        "str": 49,
+        "tac": 56,
+        "vis": 58
+      },
+      "birth": "1992-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p02oaai7",
+      "name": "Marco da Sylva",
+      "nation": "FRA",
+      "nation2": "POR",
+      "number": 26,
+      "pos": "CM",
+      "wage": 6000,
+      "weight": 72
     }
   ],
   "stadiumCapacity": 25000

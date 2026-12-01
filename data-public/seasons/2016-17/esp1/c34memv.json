@@ -734,6 +734,33 @@
       "number": 27,
       "pos": "CB",
       "wage": 8000
+    },
+    {
+      "attrs": {
+        "aer": 78,
+        "com": 68,
+        "dri": 57,
+        "ldr": 76,
+        "pac": 69,
+        "pas": 65,
+        "pos": 77,
+        "sho": 46,
+        "sta": 70,
+        "str": 77,
+        "tac": 73,
+        "vis": 58
+      },
+      "birth": "1985-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p0r3lfzx",
+      "name": "Alexys",
+      "nation": "ESP",
+      "number": 4,
+      "pos": "CB",
+      "wage": 37500,
+      "weight": 75
     }
   ],
   "stadiumCapacity": 19840

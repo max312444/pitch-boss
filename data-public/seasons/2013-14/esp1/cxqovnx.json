@@ -629,6 +629,60 @@
       "number": null,
       "pos": "CM",
       "wage": 24000
+    },
+    {
+      "attrs": {
+        "aer": 70,
+        "com": 65,
+        "dri": 53,
+        "ldr": 67,
+        "pac": 59,
+        "pas": 55,
+        "pos": 68,
+        "sho": 38,
+        "sta": 60,
+        "str": 67,
+        "tac": 68,
+        "vis": 54
+      },
+      "birth": "1989-11-01",
+      "contract": null,
+      "foot": null,
+      "height": 174,
+      "id": "p0jpajod",
+      "name": "Brayan Angulu",
+      "nation": "COL",
+      "nation2": "ESP",
+      "number": 16,
+      "pos": "CB",
+      "wage": 13500,
+      "weight": 71
+    },
+    {
+      "attrs": {
+        "aer": 59,
+        "com": 64,
+        "dri": 61,
+        "ldr": 63,
+        "pac": 60,
+        "pas": 55,
+        "pos": 62,
+        "sho": 69,
+        "sta": 62,
+        "str": 63,
+        "tac": 34,
+        "vis": 53
+      },
+      "birth": "1980-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 187,
+      "id": "p12d8ei5",
+      "name": "Ryki",
+      "nation": "ESP",
+      "number": 21,
+      "pos": "ST",
+      "wage": 11500
     }
   ],
   "stadiumCapacity": 19436

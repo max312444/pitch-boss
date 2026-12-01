@@ -642,6 +642,35 @@
       "pos": "DM",
       "wage": 16500,
       "weight": 69
+    },
+    {
+      "alt": [
+        "CM"
+      ],
+      "attrs": {
+        "aer": 60,
+        "com": 62,
+        "dri": 67,
+        "ldr": 66,
+        "pac": 71,
+        "pas": 62,
+        "pos": 64,
+        "sho": 51,
+        "sta": 73,
+        "str": 65,
+        "tac": 67,
+        "vis": 57
+      },
+      "birth": "1983-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 172,
+      "id": "p1g6ds2a",
+      "name": "Marco Remos",
+      "nation": "POR",
+      "number": 2,
+      "pos": "RB",
+      "wage": 16000
     }
   ],
   "stadiumCapacity": 38223

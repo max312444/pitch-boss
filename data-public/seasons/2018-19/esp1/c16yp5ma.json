@@ -713,6 +713,33 @@
       "pos": "ST",
       "wage": 14500,
       "weight": 82
+    },
+    {
+      "attrs": {
+        "aer": 57,
+        "com": 65,
+        "dri": 60,
+        "ldr": 60,
+        "pac": 60,
+        "pas": 52,
+        "pos": 56,
+        "sho": 61,
+        "sta": 57,
+        "str": 61,
+        "tac": 32,
+        "vis": 50
+      },
+      "birth": "1982-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 179,
+      "id": "p0c15fad",
+      "name": "Javi Guerre",
+      "nation": "ESP",
+      "number": 24,
+      "pos": "ST",
+      "wage": 11500,
+      "weight": 77
     }
   ],
   "stadiumCapacity": 14708

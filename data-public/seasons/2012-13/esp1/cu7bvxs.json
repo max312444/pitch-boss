@@ -610,6 +610,33 @@
       "pos": "CB",
       "wage": 13000,
       "weight": 70
+    },
+    {
+      "attrs": {
+        "aer": 49,
+        "com": 56,
+        "dri": 57,
+        "ldr": 56,
+        "pac": 58,
+        "pas": 57,
+        "pos": 55,
+        "sho": 40,
+        "sta": 58,
+        "str": 56,
+        "tac": 58,
+        "vis": 50
+      },
+      "birth": "1976-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p0y7gpcc",
+      "name": "Juanfren",
+      "nation": "ESP",
+      "number": 12,
+      "pos": "RB",
+      "wage": 6000,
+      "weight": 78
     }
   ],
   "stadiumCapacity": 26354

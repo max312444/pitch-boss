@@ -672,6 +672,149 @@
       "number": null,
       "pos": "DM",
       "wage": 14000
+    },
+    {
+      "alt": [
+        "RB"
+      ],
+      "attrs": {
+        "aer": 69,
+        "com": 61,
+        "dri": 50,
+        "ldr": 70,
+        "pac": 61,
+        "pas": 55,
+        "pos": 70,
+        "sho": 37,
+        "sta": 60,
+        "str": 70,
+        "tac": 67,
+        "vis": 52
+      },
+      "birth": "1980-08-01",
+      "contract": null,
+      "foot": null,
+      "height": null,
+      "id": "p1x7cx8y",
+      "name": "Jose Izqoierdo",
+      "nation": "ESP",
+      "number": 2,
+      "pos": "CB",
+      "wage": 7000
+    },
+    {
+      "attrs": {
+        "aer": 67,
+        "com": 70,
+        "dri": 68,
+        "ldr": 67,
+        "pac": 73,
+        "pas": 66,
+        "pos": 72,
+        "sho": 77,
+        "sta": 65,
+        "str": 75,
+        "tac": 39,
+        "vis": 61
+      },
+      "birth": "1982-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p0ys13il",
+      "name": "Javier Purtillo",
+      "nation": "ESP",
+      "number": 9,
+      "pos": "ST",
+      "wage": 15000,
+      "weight": 70
+    },
+    {
+      "attrs": {
+        "aer": 71,
+        "com": 66,
+        "dri": 54,
+        "ldr": 66,
+        "pac": 56,
+        "pas": 59,
+        "pos": 68,
+        "sho": 39,
+        "sta": 58,
+        "str": 70,
+        "tac": 67,
+        "vis": 49
+      },
+      "birth": "1981-10-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p1atdsg6",
+      "name": "Igotz Garda",
+      "nation": "ESP",
+      "number": 15,
+      "pos": "CB",
+      "wage": 7000
+    },
+    {
+      "alt": [
+        "ST"
+      ],
+      "attrs": {
+        "aer": 67,
+        "com": 65,
+        "dri": 51,
+        "ldr": 68,
+        "pac": 56,
+        "pas": 54,
+        "pos": 67,
+        "sho": 40,
+        "sta": 58,
+        "str": 67,
+        "tac": 66,
+        "vis": 47
+      },
+      "birth": "1986-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 185,
+      "id": "p01kiebg",
+      "name": "Kike Sole",
+      "nation": "ESP",
+      "number": 22,
+      "pos": "CB",
+      "wage": 6000,
+      "weight": 82
+    },
+    {
+      "alt": [
+        "DM",
+        "CB"
+      ],
+      "attrs": {
+        "aer": 68,
+        "com": 78,
+        "dri": 77,
+        "ldr": 75,
+        "pac": 71,
+        "pas": 77,
+        "pos": 78,
+        "sho": 69,
+        "sta": 76,
+        "str": 73,
+        "tac": 71,
+        "vis": 78
+      },
+      "birth": "1987-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 186,
+      "id": "p188r7ev",
+      "name": "Javi Garcya",
+      "nation": "ESP",
+      "number": null,
+      "pos": "CM",
+      "wage": 32000,
+      "weight": 71
     }
   ],
   "stadiumCapacity": 23576

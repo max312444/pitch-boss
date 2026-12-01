@@ -832,6 +832,34 @@
       "pos": "DM",
       "wage": 32000,
       "weight": 80
+    },
+    {
+      "attrs": {
+        "aer": 73,
+        "com": 67,
+        "dri": 53,
+        "ldr": 69,
+        "pac": 61,
+        "pas": 59,
+        "pos": 70,
+        "sho": 43,
+        "sta": 63,
+        "str": 74,
+        "tac": 75,
+        "vis": 59
+      },
+      "birth": "1986-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 194,
+      "id": "p0f3tvbv",
+      "name": "Manuel da Coste",
+      "nation": "POR",
+      "nation2": "MAR",
+      "number": 54,
+      "pos": "CB",
+      "wage": 14500,
+      "weight": 83
     }
   ],
   "stadiumCapacity": 43325

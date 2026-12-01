@@ -819,6 +819,35 @@
       "number": 37,
       "pos": "RW",
       "wage": 12500
+    },
+    {
+      "alt": [
+        "RB"
+      ],
+      "attrs": {
+        "aer": 65,
+        "com": 56,
+        "dri": 47,
+        "ldr": 59,
+        "pac": 54,
+        "pas": 50,
+        "pos": 65,
+        "sho": 30,
+        "sta": 57,
+        "str": 61,
+        "tac": 60,
+        "vis": 42
+      },
+      "birth": "1999-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 176,
+      "id": "p0g3lclu",
+      "name": "Gorka Zaberte",
+      "nation": "ESP",
+      "number": 30,
+      "pos": "CB",
+      "wage": 11000
     }
   ],
   "stadiumCapacity": 23576

@@ -728,6 +728,32 @@
       "pos": "LW",
       "wage": 9500,
       "weight": 65
+    },
+    {
+      "attrs": {
+        "aer": 63,
+        "com": 61,
+        "dri": 48,
+        "ldr": 60,
+        "pac": 54,
+        "pas": 52,
+        "pos": 61,
+        "sho": 33,
+        "sta": 58,
+        "str": 60,
+        "tac": 66,
+        "vis": 44
+      },
+      "birth": "1988-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 186,
+      "id": "p1wk70q9",
+      "name": "Jonathan Quartay",
+      "nation": "GHA",
+      "number": 19,
+      "pos": "CB",
+      "wage": 5000
     }
   ],
   "stadiumCapacity": 36178

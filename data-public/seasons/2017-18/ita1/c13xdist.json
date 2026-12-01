@@ -839,6 +839,33 @@
       "pos": "CM",
       "wage": 37000,
       "weight": 77
+    },
+    {
+      "attrs": {
+        "aer": 67,
+        "com": 73,
+        "dri": 67,
+        "ldr": 64,
+        "pac": 70,
+        "pas": 61,
+        "pos": 71,
+        "sho": 75,
+        "sta": 66,
+        "str": 69,
+        "tac": 40,
+        "vis": 62
+      },
+      "birth": "1992-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 179,
+      "id": "p04t8ik4",
+      "name": "Ladislav Krajci",
+      "nation": "CZE",
+      "number": 11,
+      "pos": "ST",
+      "wage": 24500,
+      "weight": 61
     }
   ],
   "stadiumCapacity": 36462

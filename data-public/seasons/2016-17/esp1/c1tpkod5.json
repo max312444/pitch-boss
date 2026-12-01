@@ -673,6 +673,34 @@
       "number": 30,
       "pos": "GK",
       "wage": 12000
+    },
+    {
+      "attrs": {
+        "aer": 62,
+        "com": 66,
+        "dri": 69,
+        "ldr": 66,
+        "pac": 74,
+        "pas": 67,
+        "pos": 70,
+        "sho": 48,
+        "sta": 74,
+        "str": 68,
+        "tac": 71,
+        "vis": 60
+      },
+      "birth": "1990-08-01",
+      "contract": null,
+      "foot": null,
+      "height": 171,
+      "id": "p1kkw2so",
+      "loan": "cutqra6",
+      "name": "Dooglas",
+      "nation": "BRA",
+      "number": 2,
+      "pos": "RB",
+      "wage": 36500,
+      "weight": 60
     }
   ],
   "stadiumCapacity": 29371

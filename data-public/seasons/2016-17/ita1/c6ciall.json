@@ -663,6 +663,32 @@
       "pos": "CB",
       "wage": 11000,
       "weight": 85
+    },
+    {
+      "attrs": {
+        "aer": 53,
+        "com": 54,
+        "dri": 40,
+        "ldr": 50,
+        "pac": 45,
+        "pas": 43,
+        "pos": 54,
+        "sho": 24,
+        "sta": 48,
+        "str": 52,
+        "tac": 57,
+        "vis": 41
+      },
+      "birth": "2000-10-01",
+      "contract": null,
+      "foot": null,
+      "height": null,
+      "id": "p0t0h44h",
+      "name": "Gianmarco Ferreri",
+      "nation": "ITA",
+      "number": null,
+      "pos": "CB",
+      "wage": 4000
     }
   ],
   "stadiumCapacity": 16640

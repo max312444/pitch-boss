@@ -703,6 +703,34 @@
       "pos": "LB",
       "wage": 6500,
       "weight": 73
+    },
+    {
+      "attrs": {
+        "aer": 54,
+        "com": 64,
+        "dri": 60,
+        "ldr": 61,
+        "pac": 58,
+        "pas": 65,
+        "pos": 61,
+        "sho": 55,
+        "sta": 65,
+        "str": 55,
+        "tac": 58,
+        "vis": 59
+      },
+      "birth": "1994-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 181,
+      "id": "p0occh1k",
+      "name": "Alexis Parez",
+      "nation": "PAR",
+      "nation2": "COL",
+      "number": 11,
+      "pos": "CM",
+      "verify": true,
+      "wage": 11500
     }
   ],
   "stadiumCapacity": 24891

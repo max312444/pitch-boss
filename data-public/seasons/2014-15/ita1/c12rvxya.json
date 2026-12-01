@@ -737,6 +737,36 @@
       "pos": "AM",
       "wage": 23000,
       "weight": 75
+    },
+    {
+      "alt": [
+        "RB"
+      ],
+      "attrs": {
+        "aer": 54,
+        "com": 63,
+        "dri": 62,
+        "ldr": 65,
+        "pac": 61,
+        "pas": 69,
+        "pos": 66,
+        "sho": 58,
+        "sta": 64,
+        "str": 60,
+        "tac": 61,
+        "vis": 63
+      },
+      "birth": "1991-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 179,
+      "id": "p0npm5ok",
+      "name": "Gabriel Silve",
+      "nation": "BRA",
+      "number": 34,
+      "pos": "CM",
+      "wage": 15000,
+      "weight": 75
     }
   ],
   "stadiumCapacity": 25312

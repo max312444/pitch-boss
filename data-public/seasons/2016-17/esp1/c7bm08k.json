@@ -644,6 +644,37 @@
       "pos": "CB",
       "wage": 21000,
       "weight": 76
+    },
+    {
+      "alt": [
+        "AM"
+      ],
+      "attrs": {
+        "aer": 56,
+        "com": 70,
+        "dri": 64,
+        "ldr": 67,
+        "pac": 62,
+        "pas": 74,
+        "pos": 69,
+        "sho": 60,
+        "sta": 71,
+        "str": 67,
+        "tac": 66,
+        "vis": 71
+      },
+      "birth": "1991-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 180,
+      "id": "p03b8q84",
+      "loan": "c18b5h2v",
+      "name": "Juta",
+      "nation": "ESP",
+      "number": 10,
+      "pos": "CM",
+      "wage": 34500,
+      "weight": 67
     }
   ],
   "stadiumCapacity": 8164

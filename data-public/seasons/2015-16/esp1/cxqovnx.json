@@ -593,6 +593,92 @@
       "pos": "GK",
       "wage": 35000,
       "weight": 81
+    },
+    {
+      "attrs": {
+        "aer": 73,
+        "com": 73,
+        "han": 74,
+        "ldr": 69,
+        "one": 75,
+        "pac": 56,
+        "pas": 64,
+        "pos": 74,
+        "ref": 77,
+        "sta": 66,
+        "str": 68,
+        "vis": 63
+      },
+      "birth": "1986-12-01",
+      "contract": null,
+      "foot": null,
+      "height": 184,
+      "id": "p1wrunlb",
+      "loan": "porto",
+      "name": "Andres Fernandaz",
+      "nation": "ESP",
+      "number": 13,
+      "pos": "GK",
+      "wage": 43000,
+      "weight": 84
+    },
+    {
+      "alt": [
+        "LB"
+      ],
+      "attrs": {
+        "aer": 66,
+        "com": 59,
+        "dri": 45,
+        "ldr": 61,
+        "pac": 52,
+        "pas": 56,
+        "pos": 64,
+        "sho": 37,
+        "sta": 60,
+        "str": 61,
+        "tac": 67,
+        "vis": 45
+      },
+      "birth": "1995-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 177,
+      "id": "p07bwq5i",
+      "loan": "c1893r82",
+      "name": "Salva Roiz",
+      "nation": "ESP",
+      "number": 14,
+      "pos": "CB",
+      "wage": 10500
+    },
+    {
+      "attrs": {
+        "aer": 63,
+        "com": 68,
+        "dri": 64,
+        "ldr": 62,
+        "pac": 68,
+        "pas": 60,
+        "pos": 67,
+        "sho": 68,
+        "sta": 59,
+        "str": 66,
+        "tac": 36,
+        "vis": 61
+      },
+      "birth": "1993-10-01",
+      "contract": null,
+      "foot": null,
+      "height": 175,
+      "id": "p1dkx7qk",
+      "loan": "c12rvxya",
+      "name": "Nicolas Lupez",
+      "nation": "URU",
+      "number": 15,
+      "pos": "ST",
+      "wage": 20000,
+      "weight": 67
     }
   ],
   "stadiumCapacity": 19436

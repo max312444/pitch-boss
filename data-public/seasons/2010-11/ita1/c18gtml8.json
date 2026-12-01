@@ -764,6 +764,33 @@
       "pos": "LB",
       "wage": 10000,
       "weight": 65
+    },
+    {
+      "attrs": {
+        "aer": 60,
+        "com": 53,
+        "dri": 38,
+        "ldr": 55,
+        "pac": 51,
+        "pas": 48,
+        "pos": 61,
+        "sho": 29,
+        "sta": 53,
+        "str": 56,
+        "tac": 56,
+        "vis": 42
+      },
+      "birth": "1991-01-01",
+      "contract": null,
+      "foot": null,
+      "height": null,
+      "id": "p1m5419y",
+      "name": "Frank Kamelu",
+      "nation": "NGA",
+      "nation2": "GHA",
+      "number": 27,
+      "pos": "CB",
+      "wage": 3500
     }
   ],
   "stadiumCapacity": 16308

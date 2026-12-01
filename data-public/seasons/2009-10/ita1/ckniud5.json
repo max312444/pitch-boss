@@ -849,6 +849,37 @@
       "pos": "ST",
       "wage": 4000,
       "weight": 86
+    },
+    {
+      "alt": [
+        "RB",
+        "LB"
+      ],
+      "attrs": {
+        "aer": 67,
+        "com": 63,
+        "dri": 48,
+        "ldr": 62,
+        "pac": 59,
+        "pas": 58,
+        "pos": 66,
+        "sho": 39,
+        "sta": 64,
+        "str": 65,
+        "tac": 67,
+        "vis": 54
+      },
+      "birth": "1977-04-01",
+      "contract": null,
+      "foot": null,
+      "height": 184,
+      "id": "p199sg21",
+      "name": "Alessandro Parysi",
+      "nation": "ITA",
+      "number": 21,
+      "pos": "CB",
+      "wage": 6500,
+      "weight": 77
     }
   ],
   "stadiumCapacity": 58270

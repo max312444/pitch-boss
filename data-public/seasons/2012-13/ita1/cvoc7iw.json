@@ -658,6 +658,33 @@
       "pos": "GK",
       "wage": 32000,
       "weight": 81
+    },
+    {
+      "attrs": {
+        "aer": 61,
+        "com": 66,
+        "dri": 61,
+        "ldr": 60,
+        "pac": 64,
+        "pas": 56,
+        "pos": 62,
+        "sho": 68,
+        "sta": 61,
+        "str": 66,
+        "tac": 35,
+        "vis": 56
+      },
+      "birth": "1993-10-01",
+      "contract": null,
+      "foot": null,
+      "height": 175,
+      "id": "p1dkx7qk",
+      "name": "Nicolas Lupez",
+      "nation": "URU",
+      "number": 17,
+      "pos": "ST",
+      "wage": 13500,
+      "weight": 67
     }
   ],
   "stadiumCapacity": 70634

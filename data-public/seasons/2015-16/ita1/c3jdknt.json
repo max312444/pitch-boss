@@ -793,6 +793,33 @@
       "pos": "LB",
       "wage": 20500,
       "weight": 72
+    },
+    {
+      "attrs": {
+        "aer": 85,
+        "com": 78,
+        "dri": 69,
+        "ldr": 80,
+        "pac": 75,
+        "pas": 75,
+        "pos": 86,
+        "sho": 57,
+        "sta": 76,
+        "str": 84,
+        "tac": 85,
+        "vis": 70
+      },
+      "birth": "1984-09-01",
+      "contract": null,
+      "foot": null,
+      "height": 186,
+      "id": "p1uxj8hs",
+      "name": "Mirenda",
+      "nation": "BRA",
+      "number": 25,
+      "pos": "CB",
+      "wage": 95500,
+      "weight": 77
     }
   ],
   "stadiumCapacity": 75817

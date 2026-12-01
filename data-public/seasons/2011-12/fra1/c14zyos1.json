@@ -561,6 +561,60 @@
       "pos": "GK",
       "wage": 14500,
       "weight": 83
+    },
+    {
+      "attrs": {
+        "aer": 71,
+        "com": 65,
+        "dri": 49,
+        "ldr": 66,
+        "pac": 57,
+        "pas": 58,
+        "pos": 65,
+        "sho": 35,
+        "sta": 63,
+        "str": 66,
+        "tac": 70,
+        "vis": 53
+      },
+      "birth": "1985-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 181,
+      "id": "p12v3wba",
+      "name": "Mohamed Fufana",
+      "nation": "FRA",
+      "nation2": "MLI",
+      "number": 2,
+      "pos": "CB",
+      "wage": 10000,
+      "weight": 72
+    },
+    {
+      "attrs": {
+        "aer": 63,
+        "com": 66,
+        "han": 68,
+        "ldr": 63,
+        "one": 66,
+        "pac": 50,
+        "pas": 54,
+        "pos": 69,
+        "ref": 69,
+        "sta": 53,
+        "str": 66,
+        "vis": 55
+      },
+      "birth": "1991-06-01",
+      "contract": null,
+      "foot": null,
+      "height": 187,
+      "id": "p0arjgzy",
+      "name": "Marc Vydal",
+      "nation": "FRA",
+      "number": 16,
+      "pos": "GK",
+      "wage": 12500
     }
   ],
   "stadiumCapacity": 33150

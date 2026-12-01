@@ -706,6 +706,36 @@
       "number": 30,
       "pos": "GK",
       "wage": 7500
+    },
+    {
+      "alt": [
+        "CM"
+      ],
+      "attrs": {
+        "aer": 58,
+        "com": 64,
+        "dri": 58,
+        "ldr": 57,
+        "pac": 61,
+        "pas": 51,
+        "pos": 58,
+        "sho": 64,
+        "sta": 60,
+        "str": 58,
+        "tac": 31,
+        "vis": 51
+      },
+      "birth": "1985-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 179,
+      "id": "p0bdhkyw",
+      "name": "Kamel Lerbi",
+      "nation": "ALG",
+      "nation2": "FRA",
+      "number": 22,
+      "pos": "ST",
+      "wage": 4500
     }
   ],
   "stadiumCapacity": 36178

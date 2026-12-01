@@ -925,6 +925,35 @@
       "number": 36,
       "pos": "ST",
       "wage": 3000
+    },
+    {
+      "alt": [
+        "DM"
+      ],
+      "attrs": {
+        "aer": 58,
+        "com": 68,
+        "dri": 61,
+        "ldr": 64,
+        "pac": 61,
+        "pas": 66,
+        "pos": 61,
+        "sho": 57,
+        "sta": 65,
+        "str": 60,
+        "tac": 65,
+        "vis": 65
+      },
+      "birth": "1984-11-01",
+      "contract": null,
+      "foot": null,
+      "height": 190,
+      "id": "p0lb66x1",
+      "name": "Badara Sane",
+      "nation": "SEN",
+      "number": 19,
+      "pos": "CM",
+      "wage": 9000
     }
   ],
   "stadiumCapacity": 20025

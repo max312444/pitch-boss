@@ -850,6 +850,151 @@
       "pos": "CB",
       "wage": 4500,
       "weight": 78
+    },
+    {
+      "alt": [
+        "CM",
+        "AM"
+      ],
+      "attrs": {
+        "aer": 64,
+        "com": 62,
+        "dri": 59,
+        "ldr": 62,
+        "pac": 62,
+        "pas": 55,
+        "pos": 59,
+        "sho": 66,
+        "sta": 57,
+        "str": 65,
+        "tac": 31,
+        "vis": 54
+      },
+      "birth": "1974-01-01",
+      "contract": null,
+      "foot": null,
+      "height": 181,
+      "id": "p1oh0kdp",
+      "name": "Francesco Cuzza",
+      "nation": "ITA",
+      "number": 10,
+      "pos": "ST",
+      "wage": 5500,
+      "weight": 73
+    },
+    {
+      "attrs": {
+        "aer": 69,
+        "com": 67,
+        "dri": 55,
+        "ldr": 66,
+        "pac": 57,
+        "pas": 58,
+        "pos": 66,
+        "sho": 41,
+        "sta": 63,
+        "str": 65,
+        "tac": 72,
+        "vis": 51
+      },
+      "birth": "1983-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 179,
+      "id": "p0ivwuu8",
+      "name": "Miguel Garcya",
+      "nation": "POR",
+      "number": 15,
+      "pos": "CB",
+      "wage": 7500
+    },
+    {
+      "attrs": {
+        "aer": 68,
+        "com": 58,
+        "dri": 45,
+        "ldr": 66,
+        "pac": 58,
+        "pas": 55,
+        "pos": 62,
+        "sho": 35,
+        "sta": 57,
+        "str": 63,
+        "tac": 67,
+        "vis": 49
+      },
+      "birth": "1985-02-01",
+      "contract": null,
+      "foot": null,
+      "height": 175,
+      "id": "p1024u19",
+      "name": "Pablo Alverez",
+      "nation": "URU",
+      "number": 20,
+      "pos": "CB",
+      "wage": 4500,
+      "weight": 70
+    },
+    {
+      "alt": [
+        "AM",
+        "CM"
+      ],
+      "attrs": {
+        "aer": 51,
+        "com": 55,
+        "dri": 56,
+        "ldr": 51,
+        "pac": 57,
+        "pas": 51,
+        "pos": 52,
+        "sho": 60,
+        "sta": 50,
+        "str": 56,
+        "tac": 29,
+        "vis": 50
+      },
+      "birth": "1988-03-01",
+      "contract": null,
+      "foot": null,
+      "height": 173,
+      "id": "p1av884c",
+      "name": "Jose Montial",
+      "nation": "PAR",
+      "number": 25,
+      "pos": "ST",
+      "wage": 2500,
+      "weight": 71
+    },
+    {
+      "alt": [
+        "ST"
+      ],
+      "attrs": {
+        "aer": 52,
+        "com": 59,
+        "dri": 57,
+        "ldr": 58,
+        "pac": 57,
+        "pas": 65,
+        "pos": 58,
+        "sho": 58,
+        "sta": 64,
+        "str": 56,
+        "tac": 61,
+        "vis": 65
+      },
+      "birth": "1986-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 177,
+      "id": "p0udc9nl",
+      "name": "Leonardo Pettynari",
+      "nation": "ITA",
+      "number": 32,
+      "pos": "CM",
+      "wage": 6000,
+      "weight": 76
     }
   ],
   "stadiumCapacity": 27543

@@ -708,6 +708,33 @@
       "pos": "RB",
       "wage": 10000,
       "weight": 72
+    },
+    {
+      "attrs": {
+        "aer": 64,
+        "com": 74,
+        "dri": 71,
+        "ldr": 69,
+        "pac": 68,
+        "pas": 78,
+        "pos": 74,
+        "sho": 68,
+        "sta": 79,
+        "str": 68,
+        "tac": 68,
+        "vis": 72
+      },
+      "birth": "1986-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 184,
+      "id": "p0nnth0s",
+      "name": "Raul Garcya",
+      "nation": "ESP",
+      "number": 22,
+      "pos": "CM",
+      "wage": 46500,
+      "weight": 81
     }
   ],
   "stadiumCapacity": 53289

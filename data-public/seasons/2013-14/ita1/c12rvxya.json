@@ -643,6 +643,91 @@
       "pos": "GK",
       "wage": 18500,
       "weight": 85
+    },
+    {
+      "attrs": {
+        "aer": 64,
+        "com": 68,
+        "dri": 64,
+        "ldr": 63,
+        "pac": 65,
+        "pas": 59,
+        "pos": 66,
+        "sho": 65,
+        "sta": 61,
+        "str": 62,
+        "tac": 34,
+        "vis": 56
+      },
+      "birth": "1993-10-01",
+      "contract": null,
+      "foot": null,
+      "height": 175,
+      "id": "p1dkx7qk",
+      "name": "Nicolas Lupez",
+      "nation": "URU",
+      "number": 17,
+      "pos": "ST",
+      "wage": 11500,
+      "weight": 67
+    },
+    {
+      "attrs": {
+        "aer": 62,
+        "com": 71,
+        "dri": 70,
+        "ldr": 69,
+        "pac": 65,
+        "pas": 76,
+        "pos": 69,
+        "sho": 66,
+        "sta": 73,
+        "str": 67,
+        "tac": 68,
+        "vis": 75
+      },
+      "birth": "1984-12-01",
+      "contract": null,
+      "foot": null,
+      "height": 184,
+      "id": "p0m39xcx",
+      "loan": "c1gmgvn8",
+      "name": "Andrea Lezzari",
+      "nation": "ITA",
+      "number": 21,
+      "pos": "CM",
+      "wage": 31000,
+      "weight": 75
+    },
+    {
+      "alt": [
+        "CM"
+      ],
+      "attrs": {
+        "aer": 55,
+        "com": 61,
+        "dri": 59,
+        "ldr": 60,
+        "pac": 65,
+        "pas": 61,
+        "pos": 64,
+        "sho": 46,
+        "sta": 63,
+        "str": 55,
+        "tac": 65,
+        "vis": 54
+      },
+      "birth": "1991-05-01",
+      "contract": null,
+      "foot": null,
+      "height": 179,
+      "id": "p0npm5ok",
+      "name": "Gabriel Silve",
+      "nation": "BRA",
+      "number": 34,
+      "pos": "RB",
+      "wage": 10000,
+      "weight": 75
     }
   ],
   "stadiumCapacity": 25312

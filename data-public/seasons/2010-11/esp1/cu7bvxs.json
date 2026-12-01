@@ -673,6 +673,59 @@
       "pos": "ST",
       "wage": 24500,
       "weight": 84
+    },
+    {
+      "attrs": {
+        "aer": 57,
+        "com": 60,
+        "dri": 62,
+        "ldr": 61,
+        "pac": 66,
+        "pas": 58,
+        "pos": 62,
+        "sho": 42,
+        "sta": 65,
+        "str": 60,
+        "tac": 63,
+        "vis": 54
+      },
+      "birth": "1976-07-01",
+      "contract": null,
+      "foot": null,
+      "height": 183,
+      "id": "p0y7gpcc",
+      "name": "Juanfren",
+      "nation": "ESP",
+      "number": 12,
+      "pos": "RB",
+      "wage": 9500,
+      "weight": 78
+    },
+    {
+      "attrs": {
+        "aer": 56,
+        "com": 63,
+        "dri": 59,
+        "ldr": 59,
+        "pac": 61,
+        "pas": 64,
+        "pos": 59,
+        "sho": 56,
+        "sta": 66,
+        "str": 57,
+        "tac": 63,
+        "vis": 68
+      },
+      "birth": "1976-11-01",
+      "contract": null,
+      "foot": null,
+      "height": 182,
+      "id": "p1t36mdn",
+      "name": "Sergio Gonzelez",
+      "nation": "ESP",
+      "number": 16,
+      "pos": "CM",
+      "wage": 11500
     }
   ],
   "stadiumCapacity": 26354
