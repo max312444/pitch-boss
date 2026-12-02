@@ -139,7 +139,7 @@ cd game && npm run history                 # 선수 이력 (data-public/history/
 
 ### ▶ 새 세션은 여기부터: 지금 하던 일 (2026-11-19 기준)
 
-**현재 버전 v2.29** (편의 기능 5개, 2026-12-01) — 커밋 완료 (푸시 전). 선수 사진은 `tools/data_pipeline/photos-runner.cmd` 로 Claude 없이 전체 시즌 (2025-26 → 2000-01) 을 차례로 수집 중 — 진행도 `data/_pipeline/photos-progress.json`, 기록 `data/_pipeline/photos-runner.log`. 멈추면 cmd 를 다시 실행하면 이어서 (한 번에 하나만 돎, 절전 막기 포함). runner · 진행도 기록도 커밋됨. 사진 수집은 PHOTO_FROM=900 으로 이어서 (세션과 따로) 진행 중 사진 수집 기준 (정면 · 또렷 · 유니폼 우선, faces.js · photos.js) 도 커밋됨 v2.19 (셀온 · 보너스 조항 보강) · v2.18.2 (세이브 크기 줄이기) 는 커밋 · 푸시 · 배포 완료 (실명 데이터는 원래 커밋 안 함). 실명 데이터 백업: 바탕화면 `PITCH_BOSS/01_실명데이터/pitchboss-실명데이터-백업-2026-11-23` (1부 · 2부 10개 리그 전부, `data/` 를 그대로 복사 · `_pipeline/backup-seasons-*` 만 뺌. 옛 판은 `이전_보관`).
+**현재 버전 v2.29** (편의 기능 5개, 2026-12-01) — 커밋 · 푸시 완료. 선수 사진은 `tools/data_pipeline/photos-runner.cmd` 로 Claude 없이 전체 시즌 (2025-26 → 2000-01) 을 차례로 수집 중 — 진행도 `data/_pipeline/photos-progress.json`, 기록 `data/_pipeline/photos-runner.log`. 멈추면 cmd 를 다시 실행하면 이어서 (한 번에 하나만 돎, 절전 막기 포함). runner · 진행도 기록도 커밋됨. 사진 수집은 PHOTO_FROM=900 으로 이어서 (세션과 따로) 진행 중 사진 수집 기준 (정면 · 또렷 · 유니폼 우선, faces.js · photos.js) 도 커밋됨 v2.19 (셀온 · 보너스 조항 보강) · v2.18.2 (세이브 크기 줄이기) 는 커밋 · 푸시 · 배포 완료 (실명 데이터는 원래 커밋 안 함). 실명 데이터 백업: 바탕화면 `PITCH_BOSS/01_실명데이터/pitchboss-실명데이터-백업-2026-11-23` (1부 · 2부 10개 리그 전부, `data/` 를 그대로 복사 · `_pipeline/backup-seasons-*` 만 뺌. 옛 판은 `이전_보관`).
 2부 리그 5개 수집 · publish · 게임 확인까지 끝 (2026-11-19). 다음 할 일은 아래 로드맵.
 
 | 리그 | 상태 (실명 데이터는 로컬 `data/` 에만, 커밋 안 함) |
