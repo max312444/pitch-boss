@@ -20,6 +20,7 @@ import { ageOn } from './condition';
 import { teamStrength } from './ai';
 import { canAfford, marketValue, wageDemand, windowEnd, windowOpen } from './transfer';
 import { bargainOf } from './firesale';
+import { REPORT_K, scoutOf } from './scout';
 
 export interface Appeal { player: string; club: string; date: string; until: string; /** 겨룰 우리 주전 (없으면 빈 자리) */ rival?: string; /** 언론 플레이 결과 */ press?: PressResult }
 export type PressResult = 'ok' | 'angry' | 'none';
@@ -111,6 +112,8 @@ export function appealDay(w: World, rng: Rng): GameEvent[] {
   if (!cands.length) return [];
   const { p, rival } = rng.weighted(cands, (c) => c.wt);
   seen[p.id] = w.season;
+  // 에이전트가 자료를 보내 온다: 능력치를 스카우트한 것처럼 정확히 공개 (그 시즌)
+  const k = scoutOf(w).k; k[p.id] = Math.max(k[p.id] ?? 0, REPORT_K);
   w.appeals.push({ player: p.id, club: p.clubId!, date: w.date, until, ...(rival ? { rival: rival.id } : {}) });
   // 메시지에 그때 주급을 적어 둔다 (기한이 지난 뒤 열어도 그대로 보이게)
   return [{ type: 'appeal', date: w.date, player: p.id, club: p.clubId!, until, ...(rival ? { rival: rival.id } : {}), wage: wageDemand(w, p), cut: wageDemand(w, p, w.userClubId) }];

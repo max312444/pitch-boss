@@ -19,7 +19,9 @@ interface AppState {
   setDrawer(open: boolean): void;
   /** 분석 → 이적 화면 검색 조건 */
   transferPreset: SearchPreset | null;
-  openTransfers(preset: SearchPreset | null): void;
+  openTransfers(preset: SearchPreset | null, tab?: string): void;
+  /** 이적 화면을 이 탭으로 열기 (한 번 쓰고 비움) */
+  transferTab: string | null;
   /** 검색 등에서 연 선수 정보 · 구단 창 */
   profile: string | null;
   openProfile(id: string | null): void;
@@ -40,7 +42,8 @@ export const useApp = create<AppState>((set) => ({
   drawer: false,
   setDrawer: (drawer) => set({ drawer }),
   transferPreset: null,
-  openTransfers: (preset) => set({ transferPreset: preset, tab: 'transfers' }),
+  transferTab: null,
+  openTransfers: (preset, tab) => set({ transferPreset: preset, transferTab: tab ?? null, tab: 'transfers' }),
   profile: null,
   openProfile: (id) => set({ profile: id }),
   clubView: null,

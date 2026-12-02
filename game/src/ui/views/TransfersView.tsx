@@ -12,6 +12,7 @@ import { PlayerPanel } from './PlayerPanel';
 import { NegotiationModal } from '../components/NegotiationModal';
 import { SellNegotiationModal } from '../components/SellNegotiationModal';
 import { SaleImpactBox } from '../components/SaleImpactBox';
+import { CompareMine } from '../components/CompareMine';
 import { ContractBox } from '../components/ContractBox';
 import { LoanInModal, LoanOutModal } from '../components/LoanModal';
 import { posGroup, POS_ORDER } from '../../data/rating';
@@ -45,7 +46,8 @@ export function TransfersView({ initialGroup }: { initialGroup?: Group }) {
   const w = useWorld();
   const preset = useApp((s) => s.transferPreset);
   const { toggleShortlist, toggleTransferList, release, answerOffer } = useGame();
-  const [tab, setTab] = useState<Tab>('search');
+  const [tab, setTab] = useState<Tab>(() => (useApp.getState().transferTab as Tab | null) ?? 'search');
+  useEffect(() => { if (useApp.getState().transferTab) useApp.setState({ transferTab: null }); }, []);   // 홈 팝업에서 연 탭: 한 번만
   const [filters, setFilters] = useState(false);
   const [group, setGroup] = useState<Group>(initialGroup ?? 'ALL');
   const [league, setLeague] = useState<string>(preset?.league ?? 'ALL');
@@ -67,6 +69,7 @@ export function TransfersView({ initialGroup }: { initialGroup?: Group }) {
   const [notice, setNotice] = useState<string | null>(null);
   const [talkWith, setTalkWith] = useState<string | null>(null);
   const [sellTalk, setSellTalk] = useState<string | null>(null);
+  const [compare, setCompare] = useState<string | null>(null);   // 우클릭: 우리 같은 자리 선수와 비교
 
   const club = w.clubs[w.userClubId];
   const win = windowOpen(w.season, w.date);
@@ -310,7 +313,7 @@ export function TransfersView({ initialGroup }: { initialGroup?: Group }) {
                   : league === 'BARGAIN' ? '지금 급매물이 없습니다. 재정 규정을 크게 넘긴 구단이 이적시장 첫날 내놓고 (AI 구단도 사 감), 강등 조항이 있는 선수는 소속 구단이 강등되면 나옵니다'
                   : league === 'FA' ? '지금 자유계약 선수가 없습니다 (다른 구단이 모두 데려갔거나, 이적시장 마감일에 정리됐습니다)' : '조건에 맞는 선수가 없습니다'}</td></tr>}
                 {rows.map(({ p, age, value }) => (
-                  <tr key={p.id} onClick={() => setSel(p.id)} className={`h-12 cursor-pointer lg:h-11 shadow-[inset_0_-1px_0_var(--color-line)] transition-colors ${sel === p.id ? 'bg-neon-ghost' : p.clubId ? 'hover:bg-ink-800' : 'bg-sky/[0.06] hover:bg-sky/10'}`}>
+                  <tr key={p.id} onClick={() => setSel(p.id)} onContextMenu={(e) => { e.preventDefault(); setCompare(p.id); }}  className={`h-12 cursor-pointer lg:h-11 shadow-[inset_0_-1px_0_var(--color-line)] transition-colors ${sel === p.id ? 'bg-neon-ghost' : p.clubId ? 'hover:bg-ink-800' : 'bg-sky/[0.06] hover:bg-sky/10'}`}>
                     <td className={`px-3 py-1.5 lg:min-w-[210px] lg:px-4 lg:py-0 ${!p.clubId ? 'shadow-[inset_3px_0_0_var(--color-sky)]' : p.clubId === w.userClubId && xi.starters.has(p.id) ? 'shadow-[inset_4px_0_0_var(--color-neon)]' : p.clubId === w.userClubId && xi.bench.has(p.id) ? 'shadow-[inset_4px_0_0_var(--color-sky)]' : ''}`}><span className="font-medium">{playerKo(p.id, p.name)}</span>
                       {!p.clubId && <span className="ml-2 rounded bg-sky/15 px-1.5 py-px text-[11px] font-semibold text-sky">FA</span>}
                       {p.clubId === w.userClubId && (xi.starters.has(p.id) ? <span title="지금 선발 (전술 화면 기준)" className="ml-2 rounded bg-neon px-1.5 text-[11px] font-semibold text-ink-950">선발</span>
@@ -348,17 +351,18 @@ export function TransfersView({ initialGroup }: { initialGroup?: Group }) {
       </section>
 
       {selected && <Side p={selected} mine={selected.clubId === w.userClubId} listed={listed.has(selected.id)} shortlisted={shortlist.includes(selected.id)}
-        onList={() => toggleTransferList(selected.id)} onShort={() => toggleShortlist(selected.id)} onTalk={() => setTalkWith(selected.id)}
+        onList={() => toggleTransferList(selected.id)} onShort={() => toggleShortlist(selected.id)} onTalk={() => setTalkWith(selected.id)} onCompare={() => setCompare(selected.id)}
         onRelease={() => { release(selected.id); setSel(null); setNotice(`${playerKo(selected.id, selected.name)} 방출`); }} onClose={() => setSel(null)} />}
       {sellTalk && <SellNegotiationModal offerId={sellTalk} onClose={() => setSellTalk(null)} onPick={(r) => { setSellTalk(null); pickAdvice(r); }} />}
+      {compare && <CompareMine w={w} playerId={compare} onClose={() => setCompare(null)} />}
       {talkWith && w.players[talkWith] && <NegotiationModal p={w.players[talkWith]} onClose={() => { setTalkWith(null); if (w.players[talkWith].clubId === w.userClubId) setSel(null); }} />}
     </div>
   );
 }
 
 /** 오른쪽 선수 정보 + 할 수 있는 일 (영입 협상 · 관심 목록 / 이적 명단 · 방출) */
-function Side({ p, mine, listed, shortlisted, onList, onShort, onRelease, onTalk, onClose }: {
-  p: PlayerState; mine: boolean; listed: boolean; shortlisted: boolean; onList: () => void; onShort: () => void; onRelease: () => void; onTalk: () => void; onClose: () => void;
+function Side({ p, mine, listed, shortlisted, onList, onShort, onRelease, onTalk, onCompare, onClose }: {
+  p: PlayerState; mine: boolean; listed: boolean; shortlisted: boolean; onList: () => void; onShort: () => void; onRelease: () => void; onTalk: () => void; onCompare: () => void; onClose: () => void;
 }) {
   const w = useWorld();
   const ban = talkBanned(w, p.id);
@@ -415,6 +419,7 @@ function Side({ p, mine, listed, shortlisted, onList, onShort, onRelease, onTalk
           {p.precontract?.club === w.userClubId ? '사전 계약 완료 · 7월 합류' : bosmanEligible(w, p, w.userClubId) ? '사전 계약 (보스만)' : talk?.agreed != null ? '개인 계약 협상 계속' : talk && (talk.fee || talk.wage) ? '협상 계속' : p.clubId ? '영입 협상' : '계약 협상 (FA)'}
         </button>
         {p.clubId && <button onClick={() => setLoanIn(true)} disabled={!open} title={open ? '' : '이적시장 기간에만'} className="h-10 rounded-lg px-3 text-[13px] text-sky ring-1 ring-line transition-colors hover:bg-sky/10 disabled:opacity-40">임대</button>}
+        <button onClick={onCompare} title="우리 같은 자리 선수와 능력치 비교 (표에서 우클릭해도 됩니다)" data-testid="compare-btn" className="h-10 rounded-lg px-3 text-[13px] text-mid ring-1 ring-line transition-colors hover:text-hi">비교</button>
         <button onClick={onShort} className={`h-10 rounded-lg px-4 text-[13px] ring-1 ring-line transition-colors ${shortlisted ? 'text-neon' : 'text-mid hover:text-hi'}`}>{shortlisted ? '관심 ✓' : '관심'}</button>
       </div>
       {loanIn && <LoanInModal p={p} onClose={() => setLoanIn(false)} />}

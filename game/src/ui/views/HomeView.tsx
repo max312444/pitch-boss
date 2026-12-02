@@ -42,6 +42,8 @@ function WindowBar({ w, onOpen }: { w: World; onOpen: () => void }) {
 import { resultFor, userFixtures } from './ScheduleView';
 import { goalText } from '../../engine/myclub';
 import { ManagerOffers } from '../components/ManagerCard';
+import { AppealPopup } from '../components/AppealPopup';
+import { SamePosHover } from '../components/SamePosHover';
 
 /** 주전 11명 평균 능력 */
 export const strength = (w: World, club: string) => {
@@ -93,6 +95,7 @@ export function HomeView() {
     <div className="h-full overflow-auto">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-4 p-3 lg:gap-6 lg:p-6">
         <MyClubSetup w={w} />
+        <AppealPopup w={w} />
         {next ? <NextMatch w={w} home={next.home} away={next.away} date={next.date} round={roundLabel(next)} fx={next} />
           : <section className="panel px-5 py-5 text-[15px] lg:px-8 lg:py-6">시즌이 끝났습니다 · 최종 {pos}위 · 승점 {row.pts}</section>}
         <WindowBar w={w} onOpen={() => setTab('transfers')} />
@@ -120,7 +123,7 @@ export function HomeView() {
                 {news.map((e, i) => { const d = describe(e, w); return (
                   <Row key={i}>
                     <span className={`w-8 text-[12px] font-medium ${d.tone}`}>{d.tag}</span>
-                    <span className="min-w-0 flex-1 truncate">{d.title}</span>
+                    <SamePosHover w={w} playerId={e.type === 'offer' ? e.player : undefined} className="min-w-0 flex-1"><span className="block truncate">{d.title}</span></SamePosHover>
                     <span className="tnum text-[12px] text-lo">{e.date.slice(5).replace('-', '.')}</span>
                   </Row>
                 ); })}

@@ -12,7 +12,7 @@ import { money, ratingTone } from '../format';
 import { useWorld } from '../hooks';
 import { ConditionIcon, FitnessBar, PosTag } from '../components/bits';
 import { PlayerPanel } from './PlayerPanel';
-import { ContractBox } from '../components/ContractBox';
+import { MyPlayerActions } from '../components/MyPlayerActions';
 import { expiring } from '../../engine/contract';
 import { TRAIT } from '../../engine/traits';
 import type { AttrKey } from '../../data/types';
@@ -172,6 +172,7 @@ export function SquadView() {
                         {p.precontract ? <span title={`${clubKo(p.precontract.club)}와 사전 계약 · 시즌 끝에 떠남`} className="rounded bg-red/15 px-1 text-[11px] font-semibold text-red">보스만 이적 예정</span>
                           : expiring(w, p) && <span title={`계약 ${p.contract} 만료`} className="rounded bg-amber/15 px-1 text-[11px] font-semibold text-amber">계약 만료 임박</span>}
                         {p.unhappy && <span className="rounded bg-amber/15 px-1 text-[11px] font-semibold text-amber">불만</span>}
+                        {w.transferList?.includes(p.id) && <span className="rounded bg-amber/15 px-1 text-[11px] text-amber">이적 명단</span>}
                       </div>
                       {(() => { const rs = unrestReasons(w, p); return rs.length ? <div className="mt-0.5 text-[11px] text-amber">{rs.join(' · ')}</div> : null; })()}
                       <TopAttrs w={w} p={p} first={statSort} className="mt-0.5 xl:hidden" />
@@ -195,7 +196,7 @@ export function SquadView() {
         </div>
         </>}
       </section>
-      {sel && <PlayerPanel p={sel.p} age={sel.age} ko={sel.ko} nation={nations.get(sel.p.nation)?.ko ?? sel.p.nation} actions={<ContractBox p={sel.p} />} sheet={{ open: !!selected, onClose: () => setSelected(null) }} />}
+      {sel && <PlayerPanel p={sel.p} age={sel.age} ko={sel.ko} nation={nations.get(sel.p.nation)?.ko ?? sel.p.nation} actions={<MyPlayerActions p={sel.p} onReleased={() => setSelected(null)} />} sheet={{ open: !!selected, onClose: () => setSelected(null) }} />}
     </div>
   );
 }

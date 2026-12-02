@@ -412,6 +412,8 @@ export interface World {
   /** 아직 화면에서 축하하지 않은 리그 우승 확정 (홈 · 경기 준비 화면에서 한 번) */
   clinchShow?: { league: string; club: string; left: number };
   appealSeen?: Record<string, string>;
+  /** 홈 팝업으로 이미 보여 준 이적 희망 (선수 → 어필 날짜) */
+  appealPopped?: Record<string, string>;
   /** 진행 중인 영입 협상 (선수 ID별) */
   talks?: Record<string, Talk>;
   /** 내 구단 거래 기록 (성사 · 무산, 이적 화면 「거래 현황」) */

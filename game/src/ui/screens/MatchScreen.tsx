@@ -40,6 +40,17 @@ export function MatchScreen() {
     if (half === 'before' && seg >= 9 && m?.phase === 'live') { setPlaying(false); setHalf('now'); layoutBegin(); }   // 하프타임 배치 기록 시작 (되돌리기)
   }, [seg, half, m?.phase]);
   const resume = () => { setHalf('done'); setPlaying(true); layoutEnd(); whistle('kickoff'); };
+  // 하프타임: Space 로 바로 후반 시작 (입력 칸에서는 무시)
+  useEffect(() => {
+    if (half !== 'now' || m?.phase !== 'live') return;
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (e.code !== 'Space' || e.repeat || (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable))) return;
+      e.preventDefault(); resume();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [half, m?.phase]);
 
   // 소리: 휘슬만 — 킥오프 (경기마다 한 번) · 전반 끝 · 후반 시작 · 경기 끝
   const heard = useRef({ fx: '', kick: false, full: false });
@@ -199,7 +210,7 @@ export function MatchScreen() {
               <span className="text-[15px] font-semibold text-neon">하프타임</span>
               <span className="tnum text-[13px] text-mid">{goalsSoFar.home} : {goalsSoFar.away}</span>
               <span className="hidden min-w-0 flex-1 text-[12px] text-lo sm:inline">교체 · 자리 · 포메이션 · 성향을 정리하고 후반을 시작하세요 (남은 교체 {me.maxSubs - me.subsUsed}명)</span><span className="flex-1 sm:hidden" />
-              <button onClick={resume} className="flex h-10 items-center gap-2 rounded-lg bg-neon px-5 text-[14px] font-semibold text-ink-950 hover:bg-[#5bff3d]">후반 시작 <Icon name="arrow" size={16} /></button>
+              <button onClick={resume} className="flex h-10 items-center gap-2 rounded-lg bg-neon px-5 text-[14px] font-semibold text-ink-950 hover:bg-[#5bff3d]">후반 시작 <kbd className="hidden rounded border border-ink-950/30 px-1 text-[10px] font-medium sm:inline">Space</kbd> <Icon name="arrow" size={16} /></button>
             </div>
           )}
           <div className="panel px-5 py-5">

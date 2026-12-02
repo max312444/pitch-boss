@@ -10,6 +10,7 @@ import { boardEventText, boardTag } from '../components/BoardEventModal';
 import { SCANDAL_KO, SCANDAL_TITLE } from '../../engine/scandal';
 import { COMP_TONE, compKind } from '../components/bits';
 import { overall } from '../../engine/ratings';
+import { SamePosHover } from '../components/SamePosHover';
 
 /** 이적 어필: 떠나려는 이유 (지금 구단과의 갈등) + 겨룰 우리 주전 */
 function appealWhy(w: World, id: string, rival?: string, to?: string): string {
@@ -234,11 +235,11 @@ export function InboxView() {
           return (
             <div key={i} className="flex items-start gap-3 px-4 py-3 shadow-[inset_0_-1px_0_var(--color-line)] lg:items-center lg:gap-5 lg:px-6 lg:py-4">
               <span className={`w-10 shrink-0 pt-0.5 text-[12px] font-semibold lg:pt-0 ${d.tone}`}>{d.tag}</span>
-              <div className="min-w-0 flex-1">
+              <SamePosHover w={w} playerId={e.type === 'offer' ? e.player : undefined} className="min-w-0 flex-1">
                 <div className="text-[14px] font-semibold lg:truncate">{d.title}</div>
                 {d.body && <div className="text-[12px] text-lo lg:truncate">{d.body}</div>}
                 <div className="tnum mt-0.5 text-[11px] text-lo lg:hidden">{koDate(e.date)}</div>
-              </div>
+              </SamePosHover>
               <span className="tnum hidden text-[12px] text-lo lg:inline">{koDate(e.date)}</span>
             </div>
           );

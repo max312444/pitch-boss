@@ -37,7 +37,7 @@ import { askBoard, type BoardAsk } from '../engine/board';
 import { resolveBoardEvent } from '../engine/boardEvents';
 import { answerPress, pressReaction } from '../engine/press';
 import { sagaRespond, type SagaAction } from '../engine/saga';
-import { pressPlay } from '../engine/appeal';
+import { activeAppeals, pressPlay } from '../engine/appeal';
 import { negotiateFee, type FeeResult } from '../engine/negotiation';
 import { scandalRespond, type ScandalAction } from '../engine/scandal';
 import { evaluateLoan, exerciseBuy, loanMove, loanReturn, playerWillLoan, type LoanTerms } from '../engine/loan';
@@ -272,6 +272,8 @@ interface GameStore {
   /** 직접 한 승부차기 결과 (null 이면 자동) */
   finishShootout(res: { home: import('../engine/shootoutSeq').Kick[]; away: import('../engine/shootoutSeq').Kick[] } | null): void;
   toggleShortlist(playerId: string): void;
+  /** 홈 팝업: 이 이적 희망들을 봤다고 표시 */
+  markAppealsPopped(): void;
   /** 이적 희망 선수 언론 플레이 (선수마다 한 번) */
   pressPlay(playerId: string): string;
   toggleTransferList(playerId: string): void;
@@ -1123,6 +1125,12 @@ export const useGame = create<GameStore>((set, get) => {
       return r.text;
     },
 
+    markAppealsPopped() {
+      const w = get().world!;
+      const seen = (w.appealPopped ??= {});
+      for (const a of activeAppeals(w)) seen[a.player] = a.date;
+      bump();
+    },
     toggleShortlist(playerId) {
       const w = get().world!;
       const s = (w.shortlist ??= []);
