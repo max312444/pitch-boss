@@ -41,7 +41,7 @@ export interface UnitReport {
 }
 
 /** 포메이션에서 묶음별 주전 수 */
-function needOf(formation: string, u: Unit): number {
+export function needOf(formation: string, u: Unit): number {
   const slots = FORMATIONS[formation] ?? FORMATIONS['4-4-2'];
   const n = slots.filter((s) => u.members.includes(s)).length;
   return Math.max(u.key === 'GK' ? 1 : 1, n);

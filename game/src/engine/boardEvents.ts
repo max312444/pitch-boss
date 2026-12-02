@@ -3,7 +3,8 @@
 //    - 높으면 (70+) 이사회가 쉽게 경질하지 못한다 · 낮으면 (30-) 이사회 관계가 매달 떨어진다 · 내 구단 상업 수입 ±5%
 //  이사회 이벤트 (선택지가 있는 갈등 · 요구): 스타 판매 요구 · 유스 기용 요구 · 이사회가 원하는 선수 · 감독 교체 소문 · 팬 시위
 //    + 구단 생활: 스폰서 제안 · 해외 친선 투어 초청 · 자선 행사 · 선수단 미팅 요청
-//    + 자동: 우승 보너스 예산 · 구단주 교체 (드물게, 새 시즌)
+//    + 이사회 요청: 입장권 가격 인상 · 이사회 만찬 · 단기 성적 목표 · 주급 총액 줄이기 (주급이 예산을 넘을 때)
+//    + 자동: 6경기 무패 칭찬 (관계 +) · 4연패 경고 (관계 −) · 우승 보너스 예산 · 구단주 교체 (드물게, 새 시즌)
 import { freqOf } from './gameSettings';
 import type { GameEvent, PlayerState, World } from './types';
 import type { Rng } from './rng';
@@ -12,11 +13,14 @@ import { addRelation } from './board';
 import { overall } from './ratings';
 import { ageOn } from './condition';
 import { book, clubRevenue } from './finance';
-import { marketValue, windowEnd, windowOpen } from './transfer';
-import { clubRevenue as revenueOf } from './finance';
+import { askingPrice, marketValue, playerWillJoin, rankInClub, wageDemand, wageRoom, windowEnd, windowOpen } from './transfer';
+import { saleTag } from './market';
+import { needOf, UNITS } from './analysis';
+import { clubRevenue as revenueOf, wageBillOf } from './finance';
 
-export type BoardEventKind = 'sellStar' | 'youth' | 'wanted' | 'rumour' | 'protest' | 'sponsor' | 'tour' | 'charity' | 'meeting';
-export interface BoardEvent { kind: BoardEventKind; date: string; player?: string; options: { key: string; label: string; hint: string }[] }
+export type BoardEventKind = 'sellStar' | 'youth' | 'wanted' | 'rumour' | 'protest' | 'sponsor' | 'tour' | 'charity' | 'meeting' | 'ticket' | 'dinner' | 'formPledge' | 'wageCut';
+/** players: 이사회가 원하는 선수 후보 (wanted, 최대 3명 · 한 명만 데려와도 성공) */
+export interface BoardEvent { kind: BoardEventKind; date: string; player?: string; players?: string[]; options: { key: string; label: string; hint: string }[] }
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const addDays = (d: string, n: number) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
@@ -46,6 +50,12 @@ export function boardEventDay(w: World, todays: GameEvent[], rng: Rng): GameEven
       const exp = clamp(1.4 + ((w.clubs[me].reputation - (w.clubs[opp]?.reputation ?? w.clubs[me].reputation)) / 10) + (e.home === me ? 0.2 : -0.2), 0.3, 2.7);
       const pts = g > o ? 3 : g === o ? 1 : 0;
       addFanMood(w, (pts - exp) * 1.1 + (Math.abs(g - o) >= 3 ? Math.sign(g - o) : 0));
+      // 연속 기록: 6경기 무패면 이사회 칭찬 (관계 +), 4연패면 경고 (관계 −). 기록마다 한 번
+      const st = (m.streak ??= { unbeaten: 0, losses: 0 });
+      st.unbeaten = g >= o ? st.unbeaten + 1 : 0;
+      st.losses = g < o ? st.losses + 1 : 0;
+      if (st.unbeaten === 6) { addRelation(w, 3); out.push({ type: 'info', date: w.date, text: '이사회: 6경기 무패 행진에 만족한다는 뜻을 전해 왔습니다 (관계 +)' }); }
+      if (st.losses === 4) { addRelation(w, -4); out.push({ type: 'info', date: w.date, text: '이사회: 4연패에 우려를 전해 왔습니다. 반등이 필요합니다 (관계 −)' }); }
     }
     if (e.type === 'transfer' && e.to === me && e.fee >= rev * 0.12) addFanMood(w, 4);
     if (e.type === 'transfer' && e.from === me && e.to !== me) {
@@ -71,9 +81,25 @@ export function boardEventDay(w: World, todays: GameEvent[], rng: Rng): GameEven
     m.youthPledge = undefined;
   }
   if (m.wanted) {
-    const p = w.players[m.wanted.player];
-    if (p?.clubId === me) { addRelation(w, 10); out.push({ type: 'info', date: w.date, text: "이사회: 원하던 선수를 데려와 만족합니다 (관계 +)" }); m.wanted = undefined; }
-    else if (w.date >= m.wanted.until) { addRelation(w, -4); out.push({ type: 'info', date: w.date, text: '이사회: 원하던 선수를 데려오지 못했습니다 (관계 −)' }); m.wanted = undefined; }
+    const ids = m.wanted.players ?? [m.wanted.player];
+    const p = ids.map((id) => w.players[id]).find((q) => q?.clubId === me || q?.precontract?.club === me);
+    if (p) { addRelation(w, 10); out.push({ type: 'info', date: w.date, text: `이사회: 원하던 선수 ${'{p:' + p.id + '}'}를 데려와 만족합니다 (관계 +)` }); m.wanted = undefined; }
+    else if (w.date >= m.wanted.until) { addRelation(w, -4); out.push({ type: 'info', date: w.date, text: '이사회: 원하던 선수를 한 명도 데려오지 못했습니다 (관계 −)' }); m.wanted = undefined; }
+  }
+  if (m.formPledge && w.date >= m.formPledge.until) {
+    const row = w.competitions[w.clubs[me].league]?.table[me];
+    const games = (row?.p ?? 0) - m.formPledge.played, pts = (row?.pts ?? 0) - m.formPledge.pts;
+    if (games >= 2) {
+      const ok = pts >= games * 1.5;
+      addRelation(w, ok ? 8 : -6);
+      out.push({ type: 'info', date: w.date, text: ok ? `이사회: 목표 달성 · 리그 ${games}경기 승점 ${pts} (관계 +)` : `이사회: 목표 미달 · 리그 ${games}경기 승점 ${pts} (경기당 1.5 필요, 관계 −)` });
+    }
+    m.formPledge = undefined;
+  }
+  if (m.wageCutPledge) {
+    const c = w.clubs[me];
+    if (wageBillOf(w, me) <= c.finance.wageBudget) { addRelation(w, 6); out.push({ type: 'info', date: w.date, text: '이사회: 주급 총액을 예산 안으로 줄였습니다 (관계 +)' }); m.wageCutPledge = undefined; }
+    else if (w.date >= m.wageCutPledge.until) { addRelation(w, -8); out.push({ type: 'info', date: w.date, text: '이사회: 약속한 주급 줄이기를 지키지 않았습니다 (관계 −)' }); m.wageCutPledge = undefined; }
   }
 
   // 새 이벤트: 매달 10일 (9월 ~ 4월), 이전 이벤트 뒤 45일 넘게, 하나씩
@@ -82,9 +108,51 @@ export function boardEventDay(w: World, todays: GameEvent[], rng: Rng): GameEven
     const ev = pickEvent(w, rng);
     if (ev) {
       m.boardEvent = ev; m.lastBoardEvent = w.date;
-      out.push({ type: 'board', date: w.date, kind: ev.kind, player: ev.player });
+      out.push({ type: 'board', date: w.date, kind: ev.kind, player: ev.player, ...(ev.players ? { players: ev.players } : {}) });
     }
   }
+  return out;
+}
+
+/**
+ * 이사회가 원하는 선수 후보: 실제로 데려올 수 있는 선수만
+ *  - 파는 구단이 부르는 값이 (이적 예산 + 이사회 지원 = 시장 가치의 20%) 안
+ *  - 원하는 주급이 우리 주급 여유 안 · 선수가 우리 구단에 올 마음이 있음
+ *  - 그 구단 핵심 (능력 상위 3명) 은 이적을 원하거나 시장에 나온 경우만
+ *  - 우리 팀 그 자리 (묶음) 주전보다 나아서 바로 주전이 되는 선수 (골키퍼가 좋으면 골키퍼는 원하지 않음)
+ */
+export function wantedPool(w: World): PlayerState[] {
+  const c = w.clubs[w.userClubId], d = w.date;
+  const budget = c.finance.transferBudget, room = wageRoom(w, c.id);
+  const mine = c.squad.map((id) => w.players[id]).filter((p) => p && !p.loan);
+  // 묶음마다 '주전 마지막 자리' 능력: 이보다 높아야 보강
+  const bar = new Map(UNITS.map((u) => { const o = mine.filter((p) => u.members.includes(p.pos)).map(overall).sort((a, b) => b - a); return [u.key, o[needOf(c.tactics.formation, u) - 1] ?? 0]; }));
+  const unitOf = (p: PlayerState) => UNITS.find((u) => u.members.includes(p.pos)) ?? UNITS[3];
+  const starter = Math.min(...bar.values());
+  const out: PlayerState[] = [];
+  const pool = Object.values(w.players).filter((p): p is PlayerState => !!p.clubId && p.clubId !== c.id && !p.retired && !p.loan && !p.precontract && !p.clubId.startsWith('nt-')
+    && ageOn(p.birth, d) >= 22 && ageOn(p.birth, d) <= 29 && overall(p) >= starter && marketValue(w, p) * 0.8 <= budget)
+    .sort((a, b) => overall(b) - overall(a));
+  for (const p of pool) {
+    if (out.length >= 12) break;
+    if (overall(p) <= (bar.get(unitOf(p).key) ?? 0)) continue;
+    const price = askingPrice(w, p);
+    if (price > budget + marketValue(w, p) * 0.2 || price < budget * 0.15) continue;
+    if (rankInClub(w, p) <= 3 && !saleTag(w, p)) continue;
+    const wage = wageDemand(w, p, c.id);
+    if (wage > room || !playerWillJoin(w, p, c.id, wage).ok) continue;
+    out.push(p);
+  }
+  return out;
+}
+
+/** 후보 중 3명: 위쪽 (능력 높은) 을 조금 더 자주, 되도록 다른 자리에서 */
+function pickThree(pool: PlayerState[], rng: Rng): PlayerState[] {
+  const unit = (p: PlayerState) => (UNITS.find((u) => u.members.includes(p.pos)) ?? UNITS[3]).key;
+  const order = pool.map((p, i) => ({ p, k: rng.next() * (1 + i / pool.length) })).sort((a, b) => a.k - b.k).map((x) => x.p);
+  const out: PlayerState[] = [];
+  for (const p of order) if (out.length < 3 && !out.some((q) => unit(q) === unit(p))) out.push(p);
+  for (const p of order) if (out.length < 3 && !out.includes(p)) out.push(p);
   return out;
 }
 
@@ -115,12 +183,20 @@ function pickEvent(w: World, rng: Rng): BoardEvent | null {
   if (squad.some((p) => ageOn(p.birth, d) <= 21 && overall(p) >= 58)) cands.push(() => ({ kind: 'youth', date: d, options: [
     { key: 'accept', label: '한 달 안에 유스를 더 기용하겠다', hint: '21세 이하 3경기 이상 출전시키면 관계 +, 못 지키면 −' },
     { key: 'refuse', label: '지금은 성적이 우선이다', hint: '이사회 관계 조금 −' }] }));
-  const wantPool = Object.values(w.players).filter((p): p is PlayerState => !!p.clubId && p.clubId !== c.id && !p.retired && !p.clubId.startsWith('nt-')
-    && ageOn(p.birth, d) >= 22 && ageOn(p.birth, d) <= 29 && marketValue(w, p) <= c.finance.transferBudget * 1.3 && marketValue(w, p) >= c.finance.transferBudget * 0.25)
-    .sort((a, b) => overall(b) - overall(a)).slice(0, 12);
-  if (market && wantPool.length) cands.push(() => ({ kind: 'wanted', date: d, player: rng.pick(wantPool).id, options: [
-    { key: 'accept', label: '영입을 추진하겠다', hint: '이적료 일부를 이사회가 지원 · 이번 이적시장 안에 데려오면 관계 +' },
-    { key: 'refuse', label: '전력에 필요 없다', hint: '이사회 관계 조금 −' }] }));
+  const wantPool = market ? wantedPool(w) : [];
+  if (market && wantPool.length) cands.push(() => { const ps = pickThree(wantPool, rng); return { kind: 'wanted', date: d, player: ps[0].id, players: ps.map((p) => p.id), options: [
+    { key: 'accept', label: ps.length > 1 ? `영입을 추진하겠다 (${ps.length}명 중 한 명)` : '영입을 추진하겠다', hint: '이적료 일부를 이사회가 지원 · 이번 이적시장 안에 한 명이라도 데려오면 관계 +' },
+    { key: 'refuse', label: '전력에 필요 없다', hint: '이사회 관계 조금 −' }] }; });
+  // 이사회 요청: 입장권 가격 · 만찬 · 단기 목표 · 주급 줄이기
+  cands.push(() => ({ kind: 'ticket', date: d, options: [
+    { key: 'accept', label: '가격 인상에 동의한다', hint: '' }, { key: 'refuse', label: '팬들 부담이 크다며 반대한다', hint: '' }] }));
+  cands.push(() => ({ kind: 'dinner', date: d, options: [
+    { key: 'attend', label: '참석해 구단 계획을 설명한다', hint: '' }, { key: 'skip', label: '경기 준비를 이유로 사양한다', hint: '' }] }));
+  const row = w.competitions[c.league]?.table[c.id];
+  if (row && row.p >= 3 && !m.formPledge) cands.push(() => ({ kind: 'formPledge', date: d, options: [
+    { key: 'accept', label: '목표를 받아들인다', hint: '' }, { key: 'refuse', label: '숫자로 평가받고 싶지 않다', hint: '' }] }));
+  if (wageBillOf(w, c.id) > c.finance.wageBudget * 1.02 && !m.wageCutPledge) cands.push(() => ({ kind: 'wageCut', date: d, options: [
+    { key: 'accept', label: '30일 안에 줄이겠다', hint: '' }, { key: 'refuse', label: '지금 선수단이 필요하다', hint: '' }] }));
   // 구단 생활 (조건 없이 가끔)
   cands.push(() => ({ kind: 'sponsor', date: d, options: [
     { key: 'accept', label: '계약한다', hint: '' }, { key: 'refuse', label: '구단 이미지에 맞지 않는다며 거절한다', hint: '' }] }));
@@ -152,11 +228,13 @@ export function resolveBoardEvent(w: World, key: string): GameEvent[] {
       addRelation(w, -5); return say('이사회의 유스 기용 요구를 거절했습니다');
     case 'wanted':
       if (key === 'accept' && p) {
-        const support = Math.round((marketValue(w, p) * 0.2) / 1e5) * 1e5;
+        const ps = (ev.players ?? [p.id]).map((id) => w.players[id]).filter((q): q is PlayerState => !!q);
+        // 지원금: 후보 시장 가치 평균의 20%
+        const support = Math.round((ps.reduce((s, q) => s + marketValue(w, q), 0) / ps.length * 0.2) / 1e5) * 1e5;
         c.finance.transferBudget += support;
-        m.wanted = { player: p.id, until: windowEnd(w.season, w.date) ?? addDays(w.date, 21) };   // 이번 이적시장이 닫히는 날까지
-        if (!(w.shortlist ?? []).includes(p.id)) w.shortlist = [...(w.shortlist ?? []), p.id];
-        return say(`이사회가 원하는 선수 영입을 추진합니다 · 이사회가 이적 예산 ${Math.round(support / 1e5) / 10}M 유로를 지원했습니다 (관심 목록에 추가)`);
+        m.wanted = { player: ps[0].id, players: ps.map((q) => q.id), until: windowEnd(w.season, w.date) ?? addDays(w.date, 21) };   // 이번 이적시장이 닫히는 날까지
+        w.shortlist = [...new Set([...(w.shortlist ?? []), ...ps.map((q) => q.id)])];
+        return say(`이사회가 원하는 선수 영입을 추진합니다 · ${ps.length}명 중 한 명이라도 이번 이적시장 안에 데려오면 됩니다 · 이적 예산 ${Math.round(support / 1e5) / 10}M 유로 지원 (관심 목록에 추가)`);
       }
       addRelation(w, -4); return say('이사회가 원하는 선수 영입을 거절했습니다');
     case 'rumour':
@@ -187,6 +265,20 @@ export function resolveBoardEvent(w: World, key: string): GameEvent[] {
       }
       for (const id of c.squad) { const q = w.players[id]; q.morale = clamp(q.morale - 3, 0, 100); }
       return say('미팅 요청을 거절했습니다 · 라커룸이 조용해졌습니다');
+    case 'ticket': {
+      if (key === 'accept') { const v = Math.round((clubRevenue(w, c.id) * 0.01) / 1e5) * 1e5; book(w, c.id, 'gate', v); addRelation(w, 4); addFanMood(w, -6); return say(`입장권 가격을 올렸습니다 · 수입 ${Math.round(v / 1e5) / 10}M 유로 · 이사회는 만족, 팬들은 불만`); }
+      addRelation(w, -3); addFanMood(w, 4); return say('입장권 가격 인상에 반대했습니다 · 팬들은 반기지만 이사회는 불편해합니다');
+    }
+    case 'dinner':
+      if (key === 'attend') { addRelation(w, 4); m.confidence = clamp(m.confidence + 1, 0, 100); return say('이사회 만찬에 참석해 구단 계획을 설명했습니다 · 분위기가 좋았습니다 (관계 +)'); }
+      addRelation(w, -2); return say('이사회 만찬을 사양했습니다 · 몇몇 이사가 서운해합니다');
+    case 'formPledge': {
+      if (key === 'accept') { const row = w.competitions[c.league]?.table[c.id]; m.formPledge = { until: addDays(w.date, 30), pts: row?.pts ?? 0, played: row?.p ?? 0 }; return say('이사회 단기 목표를 받아들였습니다 · 30일 동안 리그 경기당 승점 1.5 (달성하면 관계 +, 못 하면 −)'); }
+      addRelation(w, -3); return say('이사회 단기 목표를 거절했습니다');
+    }
+    case 'wageCut':
+      if (key === 'accept') { m.wageCutPledge = { until: addDays(w.date, 30) }; return say('30일 안에 주급 총액을 예산 안으로 줄이기로 약속했습니다 (선수 판매 · 임대 · 방출)'); }
+      addRelation(w, -6); return say('주급 줄이기 요구를 거절했습니다 · 이사회가 불만을 표했습니다');
     case 'protest':
       if (key === 'talk') { addFanMood(w, 8); m.confidence = clamp(m.confidence - 2, 0, 100); return say('팬들과 직접 대화했습니다 · 분위기가 조금 누그러졌습니다'); }
       addRelation(w, -8); m.confidence = clamp(m.confidence - 5, 0, 100); return say('팬 시위를 무시했습니다 · 이사회가 우려를 표했습니다');

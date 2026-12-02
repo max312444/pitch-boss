@@ -286,7 +286,7 @@ export type GameEvent =
   /** 기자회견 열림 */
   | { type: 'press'; date: string; kind: 'pre' | 'post' | 'free'; opp?: string }
   /** 이사회 이벤트 (선택지) · 구단주 교체 */
-  | { type: 'board'; date: string; kind: import('./boardEvents').BoardEventKind | 'ownerRich' | 'ownerCut'; player?: string }
+  | { type: 'board'; date: string; kind: import('./boardEvents').BoardEventKind | 'ownerRich' | 'ownerCut'; player?: string; players?: string[] }
   | { type: 'manager'; date: string; kind: 'offer' | 'renew' | 'norenew' | 'renewed' | 'sacked' | 'expired' | 'moved' | 'follow' | 'followDone' | 'followFail' | 'agreed' | 'condRefused'; club: string; from?: string; years?: number; players?: string[]; fee?: number; /** 선임 조건으로 약속된 영입 */ deal?: boolean; /** 조건 거절 이유 */ reason?: string }
   | { type: 'transfer'; date: string; player: string; from: string | null; to: string; fee: number; user: boolean }
   | { type: 'offer'; date: string; player: string; from: string; fee: number; /** 우리 선수가 먼저 그 구단에 연락해서 온 제안 (이적 어필) */ appeal?: boolean }

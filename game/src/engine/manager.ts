@@ -37,7 +37,11 @@ export interface ManagerState {
   boardEvent?: import('./boardEvents').BoardEvent;
   lastBoardEvent?: string;
   youthPledge?: { until: string; base: number };
-  wanted?: { player: string; until: string };
+  wanted?: { player: string; players?: string[]; until: string };
+  /** 이사회 단기 목표 (30일 리그 경기당 승점 1.5) · 주급 줄이기 약속 · 연속 무패 · 연속 패배 */
+  formPledge?: { until: string; pts: number; played: number };
+  wageCutPledge?: { until: string };
+  streak?: { unbeaten: number; losses: number };
   budgetPenalty?: number;
   titleBonus?: number;
   /** 기자회견 (답을 기다리는) · 마지막 기자회견 날짜 · 도발한 경기 (press.ts) */
@@ -273,7 +277,7 @@ export function moveTo(w: World, club: string, why: ManagerStint['why'], rng: Rn
   m.confidence = 60;
   m.relation = 55; m.denials = []; m.lastAsk = {};
   m.press = undefined; m.boast = undefined;
-  m.fanMood = 55; m.boardEvent = undefined; m.youthPledge = undefined; m.wanted = undefined; m.budgetPenalty = undefined; m.titleBonus = 0;
+  m.fanMood = 55; m.boardEvent = undefined; m.youthPledge = undefined; m.wanted = undefined; m.formPledge = undefined; m.wageCutPledge = undefined; m.streak = undefined; m.budgetPenalty = undefined; m.titleBonus = 0;
   m.offers = [];
   m.renewal = undefined;
   m.sackAtEnd = false;

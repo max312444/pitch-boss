@@ -193,7 +193,7 @@ export function describe(e: GameEvent, w: World): { tag: string; tone: string; t
     case 'press':
       return { tag: '언론', tone: 'text-sky', title: e.kind === 'pre' ? `경기 전 기자회견${e.opp ? ` · 상대 ${clubKo(e.opp)}` : ''}` : `경기 후 기자회견${e.opp ? ` · ${clubKo(e.opp)}전` : ''}`, body: '답변 결과는 아래 소식에 나옵니다' };
     case 'board': {
-      const t = boardEventText(w, e.kind, e.player);
+      const t = boardEventText(w, e.kind, e.player, e.players);
       const owner = e.kind === 'ownerRich' || e.kind === 'ownerCut';
       return { tag: boardTag(e.kind), tone: e.kind === 'ownerRich' ? 'text-neon' : 'text-amber', title: t.title, body: owner ? t.body : '선택한 결과는 아래 소식에 나옵니다' };
     }
