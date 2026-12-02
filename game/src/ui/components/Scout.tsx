@@ -75,7 +75,8 @@ export function ClubScoutBar({ clubId }: { clubId: string }) {
 }
 
 /** 다른 구단 선수: 얼마나 아는지 · 구단 스카우트 진행률 (스카우트는 구단 창에서 보냄) */
-export function ScoutBox({ p }: { p: PlayerState }) {
+/** onLeave: 구단 창으로 갈 때 지금 선수 창을 닫는다 (선수 창이 구단 창을 가리지 않게) */
+export function ScoutBox({ p, onLeave }: { p: PlayerState; onLeave?: () => void }) {
   const w = useWorld();
   const scout = useGame((s) => s.scout);
   const openClub = useApp((s) => s.openClub);
@@ -94,7 +95,7 @@ export function ScoutBox({ p }: { p: PlayerState }) {
       <div className="mb-2.5 h-1 overflow-hidden rounded-full bg-ink-700"><div className="h-full rounded-full bg-sky" style={{ width: `${k}%` }} /></div>
       {k < REPORT_K && (job
         ? <div className="text-sky">{job.kind === 'club' ? `${clubKo(job.target)} 스카우트 진행 중 ${scoutProgress(w, job).pct}%` : '스카우트가 관찰 중'} · {left(job.done)}일 뒤 보고서</div>
-        : <button onClick={() => openClub(p.clubId)} className="w-full rounded-md bg-sky/15 py-1.5 font-semibold text-sky ring-1 ring-sky/40 hover:bg-sky/25">
+        : <button onClick={() => { onLeave?.(); useApp.setState({ profile: null }); openClub(p.clubId); }} className="w-full rounded-md bg-sky/15 py-1.5 font-semibold text-sky ring-1 ring-sky/40 hover:bg-sky/25">
             {clubKo(p.clubId)} 창에서 스카우트 보내기 →
           </button>)}
       {league && k < 65 && (ljob

@@ -151,12 +151,16 @@ export function payScale(w: World, clubId: string): number {
 /** 선수가 바라는 주급 (유로/주).
  *  - 소속 선수: 지금 주급 +10% 와 그 구단 수준의 능력 시세 중 큰 값 (2부 선수가 갑자기 1부 큰 구단 주급을 부르지 않게)
  *    더 큰 구단으로 옮기면 그 구단 수준 시세의 85% 까지는 바란다
- *  - 자유계약 선수: 능력 시세 × 데려가는 구단 수준 (0.4~1.3) — 받아 줄 구단의 형편에 맞춘다 */
+ *  - 자유계약 선수: 능력 시세 × 데려가는 구단 수준 (0.4~1.3) — 받아 줄 구단의 형편에 맞춘다
+ *  - 소속 선수의 인상 폭은 지금 주급의 2배까지 (23세 이하 2.5배). 능력에 비해 아주 적게 받던 선수만 능력 시세의 25% 까지는 바란다
+ *    (예: 주급 49K 선수가 이적한다고 갑자기 370K 를 부르지 않게) */
+export const MOVE_RAISE = 2, MOVE_RAISE_YOUNG = 2.5;
 export function wageDemand(w: World, p: PlayerState, buyer?: string): number {
   const byAbility = wageForAbility(w, overall(p));
   const own = p.clubId ? byAbility * payScale(w, p.clubId) : 0;
   const theirs = buyer && buyer !== p.clubId ? byAbility * payScale(w, buyer) : 0;
-  const want = p.clubId ? Math.max(p.wage * 1.1, own, theirs * 0.85) : buyer ? byAbility * clamp(payScale(w, buyer), 0.4, 1.3) : byAbility;
+  const cap = Math.max(3000, p.wage * (ageOn(p.birth, w.date) <= 23 ? MOVE_RAISE_YOUNG : MOVE_RAISE), byAbility * 0.25);
+  const want = p.clubId ? Math.max(p.wage * 1.1, Math.min(Math.max(own, theirs * 0.85), cap)) : buyer ? byAbility * clamp(payScale(w, buyer), 0.4, 1.3) : byAbility;
   // 이적 어필한 선수: 우리 구단과 계약할 때는 덜 요구 (이적료는 그대로)
   const base = want * (buyer && buyer === w.userClubId && appealOf(w, p) ? APPEAL_WAGE : 1);
   return Math.max(500, Math.round(base / 500) * 500);

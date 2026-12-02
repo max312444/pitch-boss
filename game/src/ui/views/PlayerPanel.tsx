@@ -214,7 +214,7 @@ export function PlayerPanel({ p, age, ko, nation, actions, club, sheet }: { p: P
         {p.clubId && (p.dev ?? 0) !== 0 && (
           <div className="mb-3 text-[12px] text-lo">지난달 훈련 성장 <span className={(p.dev ?? 0) > 0.05 ? 'text-neon' : (p.dev ?? 0) < -0.05 ? 'text-red' : 'text-mid'}>{(p.dev ?? 0) > 0.05 ? '↑ 잘 자라는 중' : (p.dev ?? 0) < -0.05 ? '↓ 정체 · 하락' : '→ 보통'}</span> · 오른쪽 작은 숫자는 훈련으로 바뀐 만큼</div>
         )}
-        <ScoutBox p={p} />
+        <ScoutBox p={p} onLeave={sheet?.onClose} />
         <PositionRatings p={p} />
         <RetrainBox p={p} />
         {groups.map((g) => {

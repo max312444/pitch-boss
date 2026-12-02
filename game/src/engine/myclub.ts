@@ -90,7 +90,7 @@ export function investStart(clubs: ClubSeasonFile[], replaced: ClubSeasonFile) {
     finance: {
       balance: r5(Math.max(replaced.finance.balance, median(top.map((c) => c.finance.balance)))),
       transferBudget: r5(Math.max(replaced.finance.transferBudget, median(top.map((c) => c.finance.transferBudget)))),
-      wageBudget: Math.round(Math.max(replaced.finance.wageBudget, median(top.map((c) => c.finance.wageBudget)) * 1.15) / 1000) * 1000,
+      wageBudget: Math.round(Math.max(replaced.finance.wageBudget, median(top.map((c) => c.finance.wageBudget))) / 1000) * 1000,
       revenue: r5(rev * 1.25),
     },
     facilities: { training: Math.min(5, base.facilities.training + 1), youth: base.facilities.youth },

@@ -139,7 +139,7 @@ cd game && npm run history                 # 선수 이력 (data-public/history/
 
 ### ▶ 새 세션은 여기부터: 지금 하던 일 (2026-11-19 기준)
 
-**현재 버전 v2.29** (편의 기능 5개, 2026-12-01) — 커밋 · 푸시 완료. 선수 사진은 `tools/data_pipeline/photos-runner.cmd` 로 Claude 없이 전체 시즌 (2025-26 → 2000-01) 을 차례로 수집 중 — 진행도 `data/_pipeline/photos-progress.json`, 기록 `data/_pipeline/photos-runner.log`. 멈추면 cmd 를 다시 실행하면 이어서 (한 번에 하나만 돎, 절전 막기 포함). runner · 진행도 기록도 커밋됨. 사진 수집은 PHOTO_FROM=900 으로 이어서 (세션과 따로) 진행 중 사진 수집 기준 (정면 · 또렷 · 유니폼 우선, faces.js · photos.js) 도 커밋됨 v2.19 (셀온 · 보너스 조항 보강) · v2.18.2 (세이브 크기 줄이기) 는 커밋 · 푸시 · 배포 완료 (실명 데이터는 원래 커밋 안 함). 실명 데이터 백업: 바탕화면 `PITCH_BOSS/01_실명데이터/pitchboss-실명데이터-백업-2026-11-23` (1부 · 2부 10개 리그 전부, `data/` 를 그대로 복사 · `_pipeline/backup-seasons-*` 만 뺌. 옛 판은 `이전_보관`).
+**현재 버전 v2.29.2** (스카우트 버튼 → 구단 창 바로, 2026-12-02) — 커밋 · 푸시 완료. 선수 사진은 `tools/data_pipeline/photos-runner.cmd` 로 Claude 없이 전체 시즌 (2025-26 → 2000-01) 을 차례로 수집 중 — 진행도 `data/_pipeline/photos-progress.json`, 기록 `data/_pipeline/photos-runner.log`. 멈추면 cmd 를 다시 실행하면 이어서 (한 번에 하나만 돎, 절전 막기 포함). runner · 진행도 기록도 커밋됨. 사진 수집은 PHOTO_FROM=900 으로 이어서 (세션과 따로) 진행 중 사진 수집 기준 (정면 · 또렷 · 유니폼 우선, faces.js · photos.js) 도 커밋됨 v2.19 (셀온 · 보너스 조항 보강) · v2.18.2 (세이브 크기 줄이기) 는 커밋 · 푸시 · 배포 완료 (실명 데이터는 원래 커밋 안 함). 실명 데이터 백업: 바탕화면 `PITCH_BOSS/01_실명데이터/pitchboss-실명데이터-백업-2026-11-23` (1부 · 2부 10개 리그 전부, `data/` 를 그대로 복사 · `_pipeline/backup-seasons-*` 만 뺌. 옛 판은 `이전_보관`).
 2부 리그 5개 수집 · publish · 게임 확인까지 끝 (2026-11-19). 다음 할 일은 아래 로드맵.
 
 | 리그 | 상태 (실명 데이터는 로컬 `data/` 에만, 커밋 안 함) |
@@ -208,6 +208,8 @@ cd game && npm run history                 # 역대 기록 (감독 기록의 ces
 > 버전: `game/src/version.ts` (첫 화면 표시). 기능 추가 +0.1 · 작은 수정 +0.0.1, 바꿀 때마다 여기에 적는다.
 > 같은 파일의 `CHANGELOG` 맨 위에 플레이어용 한 줄 요약도 넣는다 → 첫 화면 '업데이트 소식' (새 버전을 처음 본 뒤 24시간 표시, `UpdateNotes.tsx`).
 
+0. **v2.29.2 스카우트 버튼 → 구단 창 바로** (2026-12-02) — ScoutBox onLeave: 선수 창 (PlayerPanel sheet) · profile 을 닫고 openClub.
+0. **v2.29.1 이적 요구 주급 상한** (2026-12-02) — wageDemand: 소속 선수 인상 폭 지금 주급 ×2 (23세 이하 ×2.5, MOVE_RAISE), 단 능력 시세 25% 까지는 허용. 예: 보아텡 49K → 370K 이던 것이 97K. investStart 주급 예산 = 상위 1/3 중간값 (×1.15 뺌). economy 5시즌 비교 전후 비슷. 테스트 wage.test.ts.
 0. **v2.29 편의 기능 5개** (2026-12-01) — ① MatchScreen 하프타임 Space → 후반 시작 ② AppealPopup.tsx: 홈에 새 이적 희망 팝업 (world.appealPopped, 스카우트 knowledge 에 어필 선수 95) · 「이적 희망 탭에서 보기」 (app.transferTab) ③ SamePosHover.tsx: 우리 선수 영입 제안 소식 호버 → saleImpact 같은 자리 남는 선수 (PC 는 portal 로 띄움, 휴대폰은 눌러서 줄 아래) ④ CompareMine.tsx: 이적 표 우클릭 · 선수 창 「비교」 → 우리 같은 묶음 선수와 능력치 표 ⑤ MyPlayerActions.tsx: 선수단 선수 창에서 이적 명단 · 임대 · 방출 (두 번 눌러 확인).
 0. **v2.28 보스만 합류 후 주급 여유** (2026-12-01) — 이적 화면 주급 여유 칸 밑에 「합류 후」 (bosman.ts precontractWages: 우리와 사전 계약한 선수 주급 −, 다른 구단과 사전 계약한 내 선수 주급 +). 사전 계약이 있을 때만 보임. 테스트 precontract-wage.test.ts.
 0. **v2.27.1 경기 화면 소리 버튼** (2026-12-01) — `SoundToggle.tsx` (효과음 · 음악 한 번에, settings sfx · music) 를 MatchPrep 킥오프 버튼 옆 · MatchScreen 아래 줄에. 아이콘 sound · mute. 휴대폰 속도 버튼 짧은 이름 (SPEEDS.short). 쓰지 않는 미리듣기 · 임시 파일 정리.
