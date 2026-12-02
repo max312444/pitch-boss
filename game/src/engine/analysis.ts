@@ -20,8 +20,8 @@ export const UNITS: Unit[] = [
   { key: 'GK', label: '골키퍼', slot: 'GK', group: 'GK', members: ['GK'] },
   { key: 'CB', label: '센터백', slot: 'CB', group: 'DF', members: ['CB'] },
   { key: 'FB', label: '풀백', slot: 'RB', group: 'DF', members: ['LB', 'RB', 'LWB', 'RWB'] },
-  { key: 'CM', label: '중앙 미드필더', slot: 'CM', group: 'MF', members: ['DM', 'CM'] },
-  { key: 'AW', label: '공격형 · 측면', slot: 'AM', group: 'MF', members: ['AM', 'LM', 'RM', 'LW', 'RW'] },
+  { key: 'CM', label: '중앙 미드필더', slot: 'CM', group: 'MF', members: ['DM', 'CM', 'AM'] },
+  { key: 'AW', label: '측면', slot: 'RW', group: 'FW', members: ['LM', 'RM', 'LW', 'RW'] },
   { key: 'ST', label: '스트라이커', slot: 'ST', group: 'FW', members: ['ST'] },
 ];
 

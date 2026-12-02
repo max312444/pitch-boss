@@ -62,6 +62,7 @@ export function TransfersView({ initialGroup }: { initialGroup?: Group }) {
   const [pos, setPos] = useState<Position[]>([]);            // 세부 포지션 (비어 있으면 위 그룹 기준)
   const [clubPick, setClubPick] = useState<string | null>(null);   // 구단만 보기
   const [mineGroup, setMineGroup] = useState<Group>('ALL');   // 내 선수: 포지션 그룹
+  const [minePos, setMinePos] = useState<Position | null>(null);   // 내 선수: 세부 포지션
   const [clubQ, setClubQ] = useState('');
   const [marketOnly, setMarketOnly] = useState(false);   // 이적 허용 선수만 (기본은 전체: 비매물도 웃돈 · 바이아웃 · 보스만으로 영입 가능)
   const listRef = useRef<HTMLDivElement>(null);
@@ -95,7 +96,7 @@ export function TransfersView({ initialGroup }: { initialGroup?: Group }) {
     let ps: PlayerState[];
     if (tab === 'shortlist') ps = shortlist.map((id) => w.players[id]).filter(Boolean);
     else if (tab === 'appeal') ps = appeals.map((a) => w.players[a.player]).filter(Boolean);
-    else if (tab === 'mine') ps = [...club.squad, ...(club.loanedOut ?? [])].map((id) => w.players[id]).filter((p) => p && (mineGroup === 'ALL' || posGroup(p.pos) === mineGroup));
+    else if (tab === 'mine') ps = [...club.squad, ...(club.loanedOut ?? [])].map((id) => w.players[id]).filter((p) => p && (minePos ? p.pos === minePos : mineGroup === 'ALL' || posGroup(p.pos) === mineGroup));
     else {
       ps = Object.values(w.players).filter((p) => !p.retired && p.clubId !== w.userClubId
         && (clubPick ? p.clubId === clubPick : league === 'ALL' || (league === 'FA' ? !p.clubId : league === 'BOSMAN' ? bosmanEligible(w, p, w.userClubId) : league === 'BARGAIN' ? !!bargainOf(w, p) : p.clubId && w.clubs[p.clubId]?.league === league)));
@@ -170,11 +171,20 @@ export function TransfersView({ initialGroup }: { initialGroup?: Group }) {
         {tab === 'mine' && (() => {
           const mine = [...club.squad, ...(club.loanedOut ?? [])].map((id) => w.players[id]).filter(Boolean);
           const n = (g: Group) => (g === 'ALL' ? mine.length : mine.filter((p) => posGroup(p.pos) === g).length);
+          const detail = POS_ORDER.filter((x) => mine.some((p) => p.pos === x) && (mineGroup === 'ALL' || posGroup(x) === mineGroup)).reverse();
           return (
-            <div className="mb-3 flex gap-1 overflow-x-auto rounded-lg bg-ink-900 p-1 text-[12px] sm:self-start">
+            <div className="mb-3 flex flex-col gap-2">
+            <div className="flex gap-1 overflow-x-auto rounded-lg bg-ink-900 p-1 text-[12px] sm:self-start">
               {([['ALL', '전체'], ['FW', '공격수'], ['MF', '미드필더'], ['DF', '수비수'], ['GK', '골키퍼']] as const).map(([g, label]) => (
-                <button key={g} onClick={() => setMineGroup(g)} className={`tap h-8 shrink-0 rounded-md px-3 whitespace-nowrap transition-colors ${mineGroup === g ? 'bg-ink-700 font-semibold text-hi' : 'text-mid hover:text-hi'}`}>{label} <span className="tnum text-lo">{n(g)}</span></button>
+                <button key={g} onClick={() => { setMineGroup(g); setMinePos(null); }} className={`tap h-8 shrink-0 rounded-md px-3 whitespace-nowrap transition-colors ${mineGroup === g ? 'bg-ink-700 font-semibold text-hi' : 'text-mid hover:text-hi'}`}>{label} <span className="tnum text-lo">{n(g)}</span></button>
               ))}
+            </div>
+            <div className="flex gap-1 overflow-x-auto text-[12px]" data-testid="mine-pos">
+              <span className="shrink-0 self-center pr-1 text-lo">세부 포지션</span>
+              {detail.map((x) => (
+                <button key={x} onClick={() => setMinePos(minePos === x ? null : x)} className={`tap h-8 shrink-0 rounded-md px-2.5 whitespace-nowrap transition-colors ${minePos === x ? 'bg-neon font-semibold text-ink-950' : 'bg-ink-850 text-mid ring-1 ring-line hover:text-hi'}`}>{x} <span className="tnum opacity-70">{mine.filter((p) => p.pos === x).length}</span></button>
+              ))}
+            </div>
             </div>
           );
         })()}
