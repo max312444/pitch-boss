@@ -206,6 +206,10 @@ async function photos({ club, season, league, limit, log }) {
   };
   const MATCH = /\b(vs|v|versus|against|match|game|derby|final|league|premier|liga|laliga|serie|bundesliga|ligue|cup|uefa|champions|europa|conference|copa|coppa|pokal|coupe)\b/;
   const NATIONAL = /\b(national|world cup|euro 20\d\d|nations league|copa america|africa cup|asian cup|gold cup|olympic|qualif|u 21|u21|u 23|u23)\b/;
+  // 나라 대 나라 경기 (예: England vs Serbia) = 대표팀 유니폼
+  const COUNTRY = '(england|scotland|wales|northern ireland|ireland|france|spain|portugal|italy|germany|netherlands|belgium|switzerland|austria|denmark|norway|sweden|finland|iceland|poland|czech republic|czechia|slovakia|hungary|romania|bulgaria|serbia|croatia|slovenia|bosnia and herzegovina|montenegro|north macedonia|albania|kosovo|greece|turkey|turkiye|ukraine|russia|georgia|armenia|azerbaijan|israel|cyprus|luxembourg|brazil|argentina|uruguay|colombia|chile|peru|ecuador|paraguay|venezuela|bolivia|mexico|united states|usa|canada|costa rica|panama|jamaica|morocco|algeria|tunisia|egypt|senegal|nigeria|ghana|cameroon|ivory coast|cote d ivoire|mali|guinea|burkina faso|dr congo|gabon|south africa|japan|south korea|korea republic|australia|iran|saudi arabia|qatar|new zealand)';
+  const VS_NATIONS = new RegExp('\\b' + COUNTRY + ' (vs|v|versus|against) ' + COUNTRY + '\\b');
+  const national = (text) => NATIONAL.test(text) || VS_NATIONS.test(text);
   const BAD = /\b(bus|arrival|arriving|arrives|training|warm ?up|warming|airport|hotel|fans|signing|press|conference|parade|celebration parade|ceremony|gala|award|portrait session|autograph)\b/;
 
   let done = from, withPhoto = 0, seasonsFilled = 0, files = 0;
@@ -241,17 +245,24 @@ async function photos({ club, season, league, limit, log }) {
       const raw = `${c.title} ${c.cats.join(' ')}`.toLowerCase();
       const club = clubId && clubTokens(clubId).some((t) => text.includes(t));
       let s = 0;
-      if (club) s += 5;          // 그 시즌 구단 (유니폼)
+      if (club) s += 8;          // 그 시즌 구단 (유니폼)
       if (MATCH.test(text)) s += 3;   // 경기 사진 (유니폼)
       if (/crop/.test(raw)) s += 3;
       if (/wikiportraits/.test(raw)) s += 2;   // 얼굴 촬영 (WikiPortraits)
       if (e.imgs.has(c.title)) s += 3;
-      if (NATIONAL.test(text)) s -= 3;
+      if (national(text)) s -= 6;
       if (BAD.test(text)) s -= 2;
       if (c.height >= c.width) s += 1;
       if (surname && normName(c.title).includes(surname)) s += 1;
       if (c.width < 300) s -= 4; else if (c.width < 500) s -= 1;   // 너무 작은 사진 (확대해서 봄)
       return s;
+    };
+    /** 고르는 순서 (구단 유니폼 우선): 0 그 시즌 구단 사진 · 1 그 밖 · 2 대표팀 · 버스 · 훈련 · 행사 사진. 같은 단계 안에서만 점수로 고른다 */
+    const tier = (c, clubId) => {
+      const text = normName(`${c.title} ${c.cats.join(' ')}`);
+      if (national(text)) return 2;
+      if (clubId && clubTokens(clubId).some((t) => text.includes(t))) return 0;
+      return BAD.test(text) ? 2 : 1;
     };
     const hashOf = (c) => crypto.createHash('sha1').update(c.title).digest('hex').slice(0, 16);
     /** 사진 받기 (files/ 에 저장) */
@@ -315,8 +326,11 @@ async function photos({ club, season, league, limit, log }) {
     if (REDO) { redone.add(id); delete entry.default; }
     if (!entry.default) {
       const lastClub = a0.clubs[[...a0.seasons].sort().pop()];
-      const order = [...pool.filter((c) => e.imgs.has(c.title)), ...pool.filter((c) => !e.imgs.has(c.title))
-        .map((c) => ({ c, sc: score(c, lastClub) + (photoDate(c.extmetadata) ?? '').slice(0, 4) / 1e4 })).sort((x, y) => y.sc - x.sc).slice(0, 6).map((x) => x.c)];
+      // 구단 유니폼 사진 먼저 (위키데이터 대표 사진도 대표팀 · 사복이면 뒤로)
+      const order = pool.map((c) => ({ c, t: tier(c, lastClub), sc: score(c, lastClub) + (photoDate(c.extmetadata) ?? '').slice(0, 4) / 1e4 }))
+        .sort((x, y) => x.t - y.t || y.sc - x.sc).slice(0, 7).map((x) => x.c);
+      // 그래도 없으면 예전 순서 (위키데이터 대표 사진 → 점수 순): 대표팀 · 사복 사진이라도 쓴다
+      for (const c of [...pool.filter((c) => e.imgs.has(c.title)), ...pool.filter((c) => !e.imgs.has(c.title)).sort((x, y) => score(y, lastClub) - score(x, lastClub)).slice(0, 6)]) if (!order.includes(c)) order.push(c);
       for (const c of order) { const g = await goodFace(c); if (g) { record(c, g.an.key, g.an, g.face); entry.default = g.an.key; break; } }
     }
 
@@ -326,7 +340,7 @@ async function photos({ club, season, league, limit, log }) {
       if (entry.seasons[s] && !REDO) continue;   // 이미 찾은 시즌은 건너뜀 (중간에 멈춰도 이어서) · 다시 고르려면 PHOTO_REDO=1
       const [a, b] = seasonWindow(s);
       const inSeason = pool.filter((c) => { const d = photoDate(c.extmetadata); return d && d >= a && d <= b; })
-        .map((c) => ({ c, sc: score(c, a0.clubs[s]) })).sort((x, y) => y.sc - x.sc).slice(0, 8);   // 후보 8장까지만 받아 얼굴 분석 (속도)
+        .map((c) => ({ c, t: tier(c, a0.clubs[s]), sc: score(c, a0.clubs[s]) })).sort((x, y) => x.t - y.t || y.sc - x.sc).slice(0, 8);   // 후보 8장까지만 받아 얼굴 분석 (속도)
       const ok = [];
       for (const x of inSeason) {
         const g = await goodFace(x.c);
@@ -335,8 +349,8 @@ async function photos({ club, season, league, limit, log }) {
         x.faceSc = Math.min(4, g.face.px / 60) + Math.min(4, g.face.sharp / 250) + (1 - Math.abs(g.face.yaw)) * 2;   // 크고 선명하고 정면일수록
         ok.push(x);
       }
-      ok.sort((x, y) => (y.sc + y.faceSc) - (x.sc + x.faceSc));
-      if (process.env.PHOTO_DEBUG) for (const x of ok.slice(0, 5)) log(`    [${id} ${s}] ${(x.sc + x.faceSc).toFixed(1)} (기본 ${x.sc} · 얼굴 ${x.face.px}px · 선명 ${x.face.sharp}${x.face.dist != null ? ` · 거리 ${x.face.dist.toFixed(2)}` : ''}) ${x.c.title}`);
+      ok.sort((x, y) => x.t - y.t || (y.sc + y.faceSc) - (x.sc + x.faceSc));
+      if (process.env.PHOTO_DEBUG) for (const x of ok.slice(0, 5)) log(`    [${id} ${s}] 단계 ${x.t} · ${(x.sc + x.faceSc).toFixed(1)} (기본 ${x.sc} · 얼굴 ${x.face.px}px · 선명 ${x.face.sharp}${x.face.dist != null ? ` · 거리 ${x.face.dist.toFixed(2)}` : ''}) ${x.c.title}`);
       if (!ok.length) { delete entry.seasons[s]; if (entry.cands) delete entry.cands[s]; continue; }
       // 게임에서 직접 고를 수 있는 후보 (얼굴 · 선명도 기준을 통과한 사진만, 최대 8장)
       (entry.cands ??= {})[s] = ok.slice(0, 8).map(({ c, an, face }) => ({ title: c.title, src: stdThumb(c) ?? c.thumburl, author: strip(c.extmetadata?.Artist?.value).slice(0, 120), license: strip(c.extmetadata?.LicenseShortName?.value), date: photoDate(c.extmetadata), url: c.descriptionurl, w: an.w, h: an.h, face: face.box.map((v) => Math.round(v * 1e4) / 1e4) }));
