@@ -1,6 +1,7 @@
 // 실명 데이터 넣기 (웹 배포판용): 사용자가 고른 폴더에서 필요한 파일만 골라 이 브라우저(IndexedDB)에 저장한다
 //  어디로도 전송하지 않는다. 게임이 켜질 때(main.tsx) boot() 로 먼저 읽어 두고, db.ts 가 이것을 실명 데이터로 쓴다
 //  개발 서버에서 저장소의 data/ 폴더가 있으면 그쪽이 먼저다 (db.ts)
+import { checkSize, MB } from './safeFile';
 
 const DB = 'pitchboss-realdata';
 const FILES = 'files', INFO = 'info';
@@ -62,6 +63,7 @@ export async function importRealFolder(list: FileList | PickedFile[], onProgress
   const out: [string, string][] = [];
   let bytes = 0;
   for (let i = 0; i < items.length; i++) {
+    checkSize(items[i].file, 50 * MB, items[i].rel);   // 데이터 파일 하나가 이보다 클 일은 없다
     const text = await items[i].file.text();
     try { JSON.parse(text); } catch { throw new Error(`파일이 깨져 있습니다: ${items[i].rel}`); }
     out.push([items[i].rel, text]);

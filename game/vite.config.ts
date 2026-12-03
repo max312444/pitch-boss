@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import path from 'node:path';
 import { photosPlugin } from './vite-photos';
 import { buildIdPlugin } from './vite-build-id';
+import { cspPlugin } from './vite-csp';
 
 // 배포용 빌드 (PUBLIC_ONLY=1): 실명 데이터(data/) 대신 빈 폴더를 끼워 절대 묶이지 않게 한다
 //  BASE: 배포 주소 경로 (GitHub Pages 는 /pitch-boss/)
@@ -21,7 +22,7 @@ export default defineConfig({
   ...(testing ? {} : { root: here }),
   base: process.env.BASE ?? '/',
   // 선수 사진: 내 PC 의 data/photos (개발 서버 전용, vite-photos.ts)
-  plugins: [react(), tailwindcss(), buildIdPlugin(),...(publicOnly ? [] : [photosPlugin(path.resolve(here, '../data'), path.resolve(here, '../tools'))])],
+  plugins: [react(), tailwindcss(), buildIdPlugin(), cspPlugin(), ...(publicOnly ? [] : [photosPlugin(path.resolve(here, '../data'), path.resolve(here, '../tools'))])],
   resolve: { alias: { '@': path.resolve(here, 'src'), '@data': path.resolve(here, publicOnly ? 'empty-data' : '../data'), '@pub': path.resolve(here, '../data-public') } },
   // 게임 데이터는 저장소 루트의 data/ 폴더를 그대로 읽는다
   // data/_pipeline (위키백과 캐시 · 백업 · 보고서, 수만 개 파일)은 감시하지 않는다 — 감시하다 메모리 부족으로 꺼짐

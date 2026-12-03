@@ -7,6 +7,7 @@ import { availableSeasons, clubKo, clubs, devRealEntries, koNames, leagues, load
 import { bakePhoto, custom, putDevicePhoto, putDevicePhotos, setCustomNames, type CustomNames, type NameKind } from './custom';
 import { exportRealEntries, importRealEntries, type PickedFile } from './realStore';
 import { parseCsv, SAMPLE_CSV } from './csv';
+import { checkSize, gunzipLimited, isObj, MB, safeJson, safeName, safeRel } from './safeFile';
 export { parseCsv, SAMPLE_CSV };
 
 const KO_KIND: Record<string, NameKind> = { 선수: 'players', 구단: 'clubs', 감독: 'managers', player: 'players', players: 'players', club: 'clubs', clubs: 'clubs', manager: 'managers', managers: 'managers' };
@@ -78,15 +79,16 @@ async function readText(f: Blob): Promise<string> {
 
 /** 이름 파일 올리기 (CSV · JSON) → 바뀐 수 · 건너뛴 줄 */
 export async function importNamesFile(f: File): Promise<{ applied: number; skipped: string[] }> {
+  checkSize(f, 20 * MB, '이름');
   const text = await readText(f);
   const list: { kind: NameKind; id: string; name: string; short?: string }[] = [];
   const skipped: string[] = [];
   const kindOf = (id: string, g?: string): NameKind | null => (g && KO_KIND[g.trim()]) || (clubs.has(id) ? 'clubs' : koNames.has(id) || /^p/.test(id) ? 'players' : /^m/.test(id) ? 'managers' : null);
   if (/^\s*[[{]/.test(text)) {
     // JSON: { players: { id: { name, short } }, clubs: {...}, managers: {...} } 또는 [{ id, kind, name, short }]
-    const j = JSON.parse(text);
-    if (Array.isArray(j)) for (const x of j) { const k = kindOf(String(x.id), x.kind ?? x['구분']); if (k && x.name) list.push({ kind: k, id: String(x.id), name: String(x.name), short: x.short }); }
-    else for (const k of ['players', 'clubs', 'managers'] as NameKind[]) for (const [id, v] of Object.entries((j[k] ?? {}) as Record<string, { name: string; short?: string }>)) if (v?.name) list.push({ kind: k, id, name: v.name, short: v.short });
+    const j = safeJson<Record<string, unknown> | Record<string, unknown>[]>(text);
+    if (Array.isArray(j)) for (const x of j) { if (!isObj(x)) continue; const k = kindOf(String(x.id), (x.kind ?? x['구분']) as string | undefined); const name = safeName(x.name); if (k && name) list.push({ kind: k, id: String(x.id).slice(0, 80), name, short: safeName(x.short, 40) ?? undefined }); }
+    else if (isObj(j)) for (const k of ['players', 'clubs', 'managers'] as NameKind[]) for (const [id, v] of Object.entries(isObj(j[k]) ? j[k] as Record<string, unknown> : {})) { const name = isObj(v) ? safeName(v.name) : null; if (name) list.push({ kind: k, id, name, short: safeName((v as Record<string, unknown>).short, 40) ?? undefined }); }
   } else {
     const rows = parseCsv(text);
     const head = rows[0].map((h) => h.trim().toLowerCase());
@@ -94,11 +96,11 @@ export async function importNamesFile(f: File): Promise<{ applied: number; skipp
     const ci = col('id', '번호'), cg = col('구분', 'kind', 'type'), cn = col('바꿀 이름', 'new', 'new name', 'name'), cs = col('짧은 이름', 'short');
     if (ci < 0 || cn < 0) throw new Error("첫 줄에 'id'와 '바꿀 이름' 칸이 있어야 합니다 (이름 목록을 내려받아 고쳐 주세요)");
     rows.slice(1).forEach((r, i) => {
-      const id = (r[ci] ?? '').trim(), name = (r[cn] ?? '').trim();
+      const id = (r[ci] ?? '').trim().slice(0, 80), name = safeName(r[cn] ?? '');
       if (!id || !name) return;
       const k = kindOf(id, cg >= 0 ? r[cg] : undefined);
       if (!k) { skipped.push(`${i + 2}번째 줄 (${id})`); return; }
-      list.push({ kind: k, id, name, short: cs >= 0 ? r[cs] : undefined });
+      list.push({ kind: k, id, name, short: cs >= 0 ? safeName(r[cs] ?? '', 40) ?? undefined : undefined });
     });
   }
   await setCustomNames(list);
@@ -153,9 +155,10 @@ export async function importPhotoFolder(list: FileList | PickedFile[], onProgres
   const items = (Array.from(list) as PickedFile[]).map((it) => ({ file: it instanceof File ? it : it.file, path: pathOf(it) }));
   const mf = items.filter((x) => isManifest(x.path)).sort((a, b) => +isPhotosManifest(b.path) - +isPhotosManifest(a.path))[0];
   // files 폴더만 골랐으면 목록(manifest.json)이 없다 → 개발 서버에서 받아 오기
-  const m = mf ? (JSON.parse(await mf.file.text()) as PhotoManifest)
+  if (mf) checkSize(mf.file, 200 * MB, '사진 목록');
+  const m = mf ? safeJson<PhotoManifest>(await mf.file.text())
     : import.meta.env.PROD ? null : await fetch('/photos/manifest.json', { cache: 'no-store' }).then((r) => (r.ok ? (r.json() as Promise<PhotoManifest>) : null)).catch(() => null);
-  if (!m?.players || !m.files || !Object.keys(m.files).length) throw new Error("사진 목록(manifest.json)을 찾지 못했습니다. files 말고 그 위의 'photos' 폴더를 골라 주세요 (manifest.json 과 files 폴더가 함께 있는 곳).");
+  if (!isObj(m?.players) || !isObj(m?.files) || !Object.keys(m.files).length) throw new Error("사진 목록(manifest.json)을 찾지 못했습니다. files 말고 그 위의 'photos' 폴더를 골라 주세요 (manifest.json 과 files 폴더가 함께 있는 곳).");
   // 사진 파일: 고른 폴더 안 files/ 아래 (files 폴더 자체를 골랐으면 그 안)
   const byKey = new Map<string, File>();
   for (const x of items) {
@@ -186,14 +189,6 @@ async function gzip(text: string): Promise<Blob> {
   const blob = new Blob([text]);
   if (typeof CompressionStream === 'undefined') return blob;
   return await new Response(blob.stream().pipeThrough(new CompressionStream('gzip'))).blob();
-}
-async function gunzip(f: Blob): Promise<string> {
-  const head = new Uint8Array(await f.slice(0, 2).arrayBuffer());
-  if (head[0] === 0x1f && head[1] === 0x8b) {
-    if (typeof DecompressionStream === 'undefined') throw new Error('이 브라우저는 압축 파일을 풀 수 없습니다 (최신 브라우저로 열어 주세요)');
-    return await new Response(f.stream().pipeThrough(new DecompressionStream('gzip'))).text();
-  }
-  return await f.text();
 }
 
 /** 실명 데이터를 함께 넣을 수 있는지 (이 PC data/ 폴더 · 이 브라우저에 넣어 둔 것) */
@@ -235,20 +230,26 @@ export async function exportPack(withReal: boolean, onProgress?: (msg: string) =
 /** 내 데이터 파일 가져오기: 이름 (합치기) · 사진 · 실명 데이터 (있으면 이 브라우저에 저장) */
 export async function importPack(f: File, onProgress?: (msg: string) => void): Promise<{ names: number; photos: number; real: boolean }> {
   onProgress?.('파일 푸는 중…');
-  const pack = JSON.parse(await gunzip(f)) as Pack;
-  if (pack.format !== 'pitchboss-mydata') throw new Error('PITCH BOSS 내 데이터 파일이 아닙니다');
+  // 남이 준 파일일 수 있다: 크기 제한 · 위험한 키 버리고 읽기 · 칸마다 모양 검사
+  checkSize(f, 1500 * MB, '내 데이터');
+  let pack: Pack;
+  try { pack = safeJson<Pack>(await gunzipLimited(f, 900 * MB, '내 데이터')); } catch (e) { throw new Error(e instanceof Error && e.message.includes('너무 큽니다') ? e.message : 'PITCH BOSS 내 데이터 파일이 아닙니다'); }
+  if (!isObj(pack) || pack.format !== 'pitchboss-mydata') throw new Error('PITCH BOSS 내 데이터 파일이 아닙니다');
   const list: { kind: NameKind; id: string; name: string; short?: string }[] = [];
-  for (const k of ['players', 'clubs', 'managers'] as NameKind[]) for (const [id, v] of Object.entries(pack.names?.[k] ?? {})) list.push({ kind: k, id, name: v.name, short: v.short });
+  for (const k of ['players', 'clubs', 'managers'] as NameKind[]) for (const [id, v] of Object.entries(isObj(pack.names?.[k]) ? pack.names[k] : {})) { const name = isObj(v) ? safeName(v.name) : null; if (name) list.push({ kind: k, id: id.slice(0, 80), name, short: safeName(v.short, 40) ?? undefined }); }
   await setCustomNames(list);
   onProgress?.('사진 넣는 중…');
   const blobs = new Map<string, Blob>(), out: { key: string; blob: Blob; folder?: boolean }[] = [];
-  for (const p of pack.photos ?? []) {
-    const blob = p.data ? fromB64(p.data) : p.same ? blobs.get(p.same) : undefined;
+  const photos = (Array.isArray(pack.photos) ? pack.photos : []).filter((p) => isObj(p) && typeof p.key === 'string' && p.key.length < 200 && (typeof p.data === 'string' ? p.data.length < 20 * MB : typeof p.same === 'string'));
+  for (const p of photos) {
+    let blob: Blob | undefined;
+    try { blob = p.data ? fromB64(p.data) : p.same ? blobs.get(p.same) : undefined; } catch { continue; }   // 깨진 사진은 건너뜀
     if (!blob) continue;
     blobs.set(p.key, blob); out.push({ key: p.key, blob, folder: !!p.folder });
   }
   await putDevicePhotos(out);
   let real = false;
-  if (pack.real?.length) { onProgress?.('실명 데이터 넣는 중…'); await importRealEntries(pack.real); real = true; }
-  return { names: list.length, photos: pack.photos?.length ?? 0, real };
+  const realEntries = (Array.isArray(pack.real) ? pack.real : []).filter((x): x is [string, string] => Array.isArray(x) && safeRel(x[0]) && typeof x[1] === 'string');
+  if (realEntries.length) { onProgress?.('실명 데이터 넣는 중…'); await importRealEntries(realEntries); real = true; }
+  return { names: list.length, photos: out.length, real };
 }

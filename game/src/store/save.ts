@@ -4,6 +4,7 @@ import { packWorld, unpackPlayer } from '../engine/archive';
 import { registerMyClub } from '../data/db';
 import type { MyClubState } from '../engine/myclubDesign';
 import { WORLD_VERSION, type World } from '../engine/types';
+import { checkSize, gunzipLimited, isObj, MB, safeJson } from '../data/safeFile';
 
 export interface SaveMeta {
   slot: string;
@@ -128,8 +129,11 @@ export async function exportSaveFile(world: World, label: string): Promise<void>
 
 /** 파일에서 게임 읽기 (형식 검사 · 옛 형식 변환) */
 export async function readSaveFile(file: File): Promise<World> {
+  // 남이 준 파일일 수 있다: 크기 제한 (압축 폭탄 막기) · 위험한 키 버리고 읽기 · 모양 검사
+  checkSize(file, 200 * MB, '저장');
   let data: { app?: string; world?: World };
-  try { data = JSON.parse(await gunzip(await file.arrayBuffer())); } catch { throw new Error('PITCH BOSS 저장 파일이 아닙니다'); }
-  if (data.app !== 'pitch-boss' || !data.world?.players || !data.world.userClubId) throw new Error('PITCH BOSS 저장 파일이 아닙니다');
-  return migrate(data.world);
+  try { data = safeJson(await gunzipLimited(file, 900 * MB, '저장')); } catch (e) { throw new Error(e instanceof Error && e.message.includes('너무 큽니다') ? e.message : 'PITCH BOSS 저장 파일이 아닙니다'); }
+  const w = data?.world;
+  if (!isObj(data) || data.app !== 'pitch-boss' || !isObj(w) || !isObj(w.players) || !isObj(w.clubs) || typeof w.userClubId !== 'string' || !isObj(w.clubs[w.userClubId])) throw new Error('PITCH BOSS 저장 파일이 아닙니다');
+  return migrate(w);
 }
