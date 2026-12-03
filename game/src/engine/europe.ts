@@ -6,6 +6,9 @@
 //  - 8강: 조 1위 vs 다른 조 2위, 4강: 자유 추첨 (2경기 합산, 원정 다득점 없음, 동점이면 2차전 뒤 승부차기), 결승 단판
 //  - 일정: 챔피언스리그 화요일 · 유로파리그 목요일 (리그 경기 앞뒤 하루는 피함). 결승은 리그가 끝난 뒤
 //  - 상금: 참가 · 조별리그 승 · 무 · 라운드 진출 · 우승 (2024년 기준, 시대 보정)
+//  - 2024-25 부터 (실제로 바뀐 해) 리그 페이즈 축소판: 24팀 한 순위표, 팀마다 8경기 (4개 포트에서 2팀씩, 홈 4 · 원정 4, 같은 나라는 안 만남)
+//    1~4위 8강 직행 · 5~12위 플레이오프 (5-12 · 6-11 · 7-10 · 8-9, 2경기 합산) → 이긴 4팀 8강 · 13~24위 탈락
+//    출전권 챔스 ENG 5 · ESP 5 · ITA 5 · GER 5 · FRA 4, 유로파도 그다음 순위로 같은 수
 import type { Fixture, GameEvent, TableRow, World } from './types';
 import { createRng, hashSeed, type Rng } from './rng';
 import { applyResult, emptyRow, sortTable } from './standings';
@@ -24,10 +27,13 @@ export interface EuroTie { a: string; b: string; legs: string[]; winner?: string
 export interface EuroRound { name: string; ties: EuroTie[] }
 export interface EuroComp {
   id: EuroId;
+  /** 'league' = 리그 페이즈 (2024-25~). 없으면 예전 조별리그 */
+  format?: 'league';
   season: string;
   entrants: string[];
   groups: EuroGroup[];
-  dates: { group: string[]; qf: string[]; sf: string[]; final: string };
+  /** group = 조별리그 · 리그 페이즈 경기일, po = 리그 페이즈 뒤 플레이오프 */
+  dates: { group: string[]; po?: string[]; qf: string[]; sf: string[]; final: string };
   /** 8강 · 준결승 · 결승 (진행되며 추가) */
   knockout: EuroRound[];
   fixtures: Fixture[];
@@ -41,11 +47,19 @@ const SLOTS: Record<EuroId, Record<string, number>> = {
   uel: { ENG: 3, ESP: 3, ITA: 4, GER: 3, FRA: 3 },
 };
 const SIZE = 16;
+/** 리그 페이즈 (2024-25~) */
+export const LEAGUE_FROM = '2024-25';
+export const isLeagueFormat = (season: string) => season >= LEAGUE_FROM;
+const LEAGUE_SLOTS: Record<string, number> = { ENG: 5, ESP: 5, ITA: 5, GER: 5, FRA: 4 };
+export const LEAGUE_SIZE = 24, LEAGUE_MD = 8;
+/** 리그 페이즈 순위: 1~4 8강 직행 · 5~12 플레이오프 · 나머지 탈락 */
+export const LEAGUE_DIRECT = 4, LEAGUE_PLAYOFF = 12;
+export const LEAGUE_GROUP = 'L';
 
 /** 상금 (2024년 기준 유로) */
-const PRIZE: Record<EuroId, { entry: number; win: number; draw: number; qf: number; sf: number; final: number; champion: number }> = {
-  ucl: { entry: 18.6e6, win: 2.1e6, draw: 0.7e6, qf: 11e6, sf: 12.5e6, final: 15.5e6, champion: 6.5e6 },
-  uel: { entry: 4.3e6, win: 0.45e6, draw: 0.15e6, qf: 1.8e6, sf: 2.8e6, final: 4.6e6, champion: 6e6 },
+const PRIZE: Record<EuroId, { entry: number; win: number; draw: number; po: number; qf: number; sf: number; final: number; champion: number }> = {
+  ucl: { entry: 18.6e6, win: 2.1e6, draw: 0.7e6, po: 1e6, qf: 11e6, sf: 12.5e6, final: 15.5e6, champion: 6.5e6 },
+  uel: { entry: 4.3e6, win: 0.45e6, draw: 0.15e6, po: 0.3e6, qf: 1.8e6, sf: 2.8e6, final: 4.6e6, champion: 6e6 },
 };
 const eraFactor = (season: string) => ECONOMY * Math.min(1.3, 1.07 ** (+season.slice(0, 4) - 2024));
 export const euroPrize = (c: EuroComp, k: keyof (typeof PRIZE)['ucl']) => Math.round((PRIZE[c.id][k] * eraFactor(c.season)) / 1000) * 1000;
@@ -71,6 +85,13 @@ export function euroDates(id: EuroId, season: string, busy: Set<string>): EuroCo
   const wd = id === 'ucl' ? 2 : 4;
   const last = [...busy].filter((d) => d < `${y + 1}-08-31`).sort().at(-1) ?? `${y + 1}-05-25`;
   const fin = id === 'ucl' ? addDays(last, 7 + ((6 - dow(addDays(last, 7)) + 7) % 7)) : addDays(last, 4);
+  if (isLeagueFormat(season)) return {
+    group: pickDates(`${y}-09-14`, `${y + 1}-01-31`, wd, LEAGUE_MD, busy),
+    po: pickDates(`${y + 1}-02-07`, `${y + 1}-02-28`, wd, 2, busy),
+    qf: pickDates(`${y + 1}-03-01`, `${y + 1}-04-14`, wd, 2, busy),
+    sf: pickDates(`${y + 1}-04-21`, `${y + 1}-05-16`, wd, 2, busy),
+    final: fin,
+  };
   return {
     group: pickDates(`${y}-09-14`, `${y}-12-14`, wd, 6, busy),
     qf: pickDates(`${y + 1}-03-01`, `${y + 1}-04-14`, wd, 2, busy),
@@ -90,7 +111,9 @@ function nationOrder(w: World, top: string, real?: string[]): string[] {
 }
 
 /** 출전 구단 정하기 */
-export function qualify(w: World, realStandings: Record<string, string[]> = {}): Record<EuroId, string[]> {
+export function qualify(w: World, realStandings: Record<string, string[]> = {}, league = false): Record<EuroId, string[]> {
+  const size = league ? LEAGUE_SIZE : SIZE;
+  const slots = (id: EuroId, nation: string) => (league ? LEAGUE_SLOTS[nation] : SLOTS[id][nation]) ?? 0;
   const out: Record<EuroId, string[]> = { ucl: [], uel: [] };
   const used = new Set<string>();
   const orders: Record<string, string[]> = {};
@@ -98,7 +121,7 @@ export function qualify(w: World, realStandings: Record<string, string[]> = {}):
   const prevSeason = w.history.at(-1)?.season;
   for (const id of EURO_IDS) {
     for (const [nation, order] of Object.entries(orders)) {
-      const picks = order.filter((c) => !used.has(c)).slice(0, SLOTS[id][nation] ?? 0);
+      const picks = order.filter((c) => !used.has(c)).slice(0, slots(id, nation));
       // 국내 컵 우승팀: 출전권이 없으면 유로파리그 마지막 자리
       if (id === 'uel') {
         const cw = (w.cupHistory ?? []).find((h) => h.season === prevSeason && nationOf(w.clubs[h.winner]?.league ?? '') === nation)?.winner;
@@ -108,7 +131,7 @@ export function qualify(w: World, realStandings: Record<string, string[]> = {}):
     }
     // 모자라면 남은 구단 중 명성 순
     const extra = Object.values(orders).flat().filter((c) => !used.has(c)).sort((a, b) => w.clubs[b].reputation - w.clubs[a].reputation);
-    while (out[id].length < SIZE && extra.length) { const c = extra.shift()!; used.add(c); out[id].push(c); }
+    while (out[id].length < size && extra.length) { const c = extra.shift()!; used.add(c); out[id].push(c); }
   }
   return out;
 }
@@ -147,6 +170,56 @@ export function drawGroups(w: World, teams: string[], rng: Rng): string[][] {
   return [0, 1, 2, 3].map((g) => pots.map((p) => p[g]));
 }
 
+/**
+ * 리그 페이즈 대진 (24팀 · 8경기): 명성 순 포트 4개 (6팀씩). 포트 짝마다 팀이 상대 포트 (같은 포트 포함) 2팀과 한 번씩 (홈 1 · 원정 1)
+ *  (포트는 leaguePots) 짝마다 한 바퀴 고리 (같은 포트: 6팀 고리, 다른 포트: a1 b1 a2 b2 … 12팀 고리) 로 만들어 고리 방향대로 홈 → 원정. 같은 나라끼리는 피한다
+ *  고리는 짝수 길이라 경기일 2개로 나뉜다: (1·1 2·2 3·3 4·4) (1·2 3·4) (1·3 2·4) (1·4 2·3) × 2 = 8 경기일, 경기일마다 24팀 모두 한 경기
+ */
+/** 리그 페이즈 포트: 명성 순 6팀씩. 한 포트에 같은 나라가 4팀 이상이면 (같은 나라끼리 만날 수밖에 없음) 이웃 포트와 맞바꾼다 */
+export function leaguePots(w: World, teams: string[]): string[][] {
+  const seeded = [...teams].sort((a, b) => w.clubs[b].reputation - w.clubs[a].reputation);
+  const pots = [0, 1, 2, 3].map((p) => seeded.slice(p * 6, p * 6 + 6));
+  const nat = (c: string) => nationOf(w.clubs[c].league) ?? '';
+  const n = (pot: string[], x: string) => pot.filter((t) => nat(t) === x).length;
+  for (let guard = 0; guard < 40; guard++) {
+    const p = pots.findIndex((pot) => pot.some((t) => n(pot, nat(t)) > 3));
+    if (p < 0) break;
+    const x = nat(pots[p].find((t) => n(pots[p], nat(t)) > 3)!);
+    const out = [...pots[p]].reverse().find((t) => nat(t) === x)!;   // 그 나라 중 명성 가장 낮은 팀
+    const q = p < 3 ? p + 1 : p - 1;
+    const inn = (q > p ? pots[q] : [...pots[q]].reverse()).find((t) => nat(t) !== x && n(pots[p], nat(t)) < 3 && n(pots[q], x) < 3);
+    if (!inn) break;
+    pots[p][pots[p].indexOf(out)] = inn;
+    pots[q][pots[q].indexOf(inn)] = out;
+  }
+  return pots;
+}
+
+export function drawLeague(w: World, teams: string[], rng: Rng): { home: string; away: string }[][] {
+  const pots = leaguePots(w, teams);
+  const nat = (c: string) => nationOf(w.clubs[c].league);
+  /** 고리 하나: 순서대로 이어 붙이고, 같은 나라가 붙지 않게 여러 번 섞어 본다 */
+  const ring = (p: number, q: number): string[] => {
+    let best: string[] = [], bestBad = 99;
+    for (let k = 0; k < 400 && bestBad; k++) {
+      const a = shuffle(pots[p], rng), b = p === q ? [] : shuffle(pots[q], rng);
+      const cyc = p === q ? a : a.flatMap((x, i) => [x, b[i]]);
+      const bad = cyc.filter((x, i) => nat(x) === nat(cyc[(i + 1) % cyc.length])).length;
+      if (bad < bestBad) { best = cyc; bestBad = bad; }
+    }
+    return best;
+  };
+  /** 고리 → 경기일 2개 (짝수 번째 이음 · 홀수 번째 이음). 경기일마다 방향을 바꿔 홈 · 원정이 한 번씩 */
+  const split = (cyc: string[]) => [0, 1].map((par) => cyc.flatMap((x, i) => (i % 2 === par ? [{ home: x, away: cyc[(i + 1) % cyc.length] }] : [])));
+  const days: { home: string; away: string }[][] = [];
+  for (const set of [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 1], [2, 3]], [[0, 2], [1, 3]], [[0, 3], [1, 2]]]) {
+    const parts = set.map(([p, q]) => split(ring(p, q)));
+    for (const d of [0, 1]) days.push(parts.flatMap((x) => x[d]));
+  }
+  // 경기일 순서는 섞는다 (같은 포트끼리 첫날에 몰리지 않게)
+  return shuffle(days, rng);
+}
+
 // 4팀 조 6경기 (홈 · 원정 한 번씩)
 const MD: [number, number][][] = [[[0, 1], [2, 3]], [[3, 0], [1, 2]], [[0, 2], [3, 1]], [[2, 0], [1, 3]], [[1, 0], [3, 2]], [[0, 3], [2, 1]]];
 const GROUP_NAMES = ['A', 'B', 'C', 'D'];
@@ -155,13 +228,24 @@ const GROUP_NAMES = ['A', 'B', 'C', 'D'];
 export function createEurope(w: World, rng: Rng, realStandings: Record<string, string[]> = {}): Record<string, EuroComp> {
   // 나라가 3개 미만이면 만들지 않는다 (한 나라 구단끼리의 유럽 대회 방지)
   if (Object.values(PAIRS).filter(([top]) => w.competitions[top]).length < 3) return {};
-  const q = qualify(w, realStandings);
+  const season = Object.values(w.competitions)[0]?.season ?? w.season;
+  const league = isLeagueFormat(season);
+  const q = qualify(w, realStandings, league);
   const busy = new Set(Object.values(w.competitions).flatMap((c) => c.fixtures.map((f) => f.date)));
   const out: Record<string, EuroComp> = {};
   for (const id of EURO_IDS) {
-    if (q[id].length < SIZE) continue;
-    const season = Object.values(w.competitions)[0]?.season ?? w.season;
+    if (q[id].length < (league ? LEAGUE_SIZE : SIZE)) continue;
     const comp: EuroComp = { id, season, entrants: q[id], groups: [], dates: euroDates(id, season, busy), knockout: [], fixtures: [] };
+    if (league) {
+      comp.format = 'league';
+      comp.groups.push({ name: LEAGUE_GROUP, teams: q[id], table: Object.fromEntries(q[id].map((t) => [t, emptyRow(t)])) });
+      drawLeague(w, q[id], rng).forEach((games, md) => games.forEach(({ home, away }, k) => comp.fixtures.push({
+        id: `${id}-${season}-L-${md + 1}-${k}`, league: id, round: md + 1, date: comp.dates.group[md],
+        home, away, stage: 'euro', group: LEAGUE_GROUP, name: `리그 페이즈 ${md + 1}차전`,
+      })));
+      out[id] = comp;
+      continue;
+    }
     drawGroups(w, q[id], rng).forEach((teams, gi) => {
       const name = GROUP_NAMES[gi];
       comp.groups.push({ name, teams, table: Object.fromEntries(teams.map((t) => [t, emptyRow(t)])) });
@@ -242,6 +326,18 @@ export function euroDay(w: World): GameEvent[] {
     if (groupFx.some((f) => !f.result)) continue;
     const rng = createRng((w.seed ^ hashSeed(`${c.id}-${c.season}-${c.knockout.length}`)) >>> 0);
 
+    /** 다음 라운드 날짜: 정해 둔 날이 이미 지났으면 사흘 뒤부터 */
+    const ahead = (ds: string[]) => (ds[0] <= w.date ? ds.map((_, i) => addDays(w.date, 3 + i * 7)) : ds);
+    if (!c.knockout.length && c.format === 'league') {
+      // 리그 페이즈 마감: 1~4위 8강 직행 · 5~12위 플레이오프 (5-12 · 6-11 · 7-10 · 8-9) · 나머지 탈락
+      const order = sortTable(c.groups[0].table).map((r) => r.club);
+      order.forEach((x, i) => note(x, '리그 페이즈', i < LEAGUE_PLAYOFF ? 'through' : 'out'));
+      const po = order.slice(LEAGUE_DIRECT, LEAGUE_PLAYOFF);
+      c.knockout.push({ name: '플레이오프', ties: [0, 1, 2, 3].map((k) => makeTie(c, '플레이오프', po[k], po[po.length - 1 - k], ahead(c.dates.po ?? c.dates.qf), k)) });
+      for (const t of order.slice(0, LEAGUE_DIRECT)) book(w, t, 'prize', euroPrize(c, 'qf'));
+      for (const t of po) book(w, t, 'prize', euroPrize(c, 'po'));
+      continue;
+    }
     if (!c.knockout.length) {
       // 조별리그 마감 → 8강 추첨 (조 1위 vs 다른 조 2위)
       const firsts: string[] = [], seconds: string[] = [];
@@ -287,6 +383,13 @@ export function euroDay(w: World): GameEvent[] {
       continue;
     }
     for (const t of round.ties) note(t.winner === t.a ? t.b : t.a, round.name, 'out');
+    if (round.name === '플레이오프') {
+      // 8강: 1위 vs 8-9 승자 · 2위 vs 7-10 승자 · 3위 vs 6-11 승자 · 4위 vs 5-12 승자 (2차전은 순위 높은 팀 홈)
+      const top = sortTable(c.groups[0].table).map((r) => r.club).slice(0, LEAGUE_DIRECT);
+      c.knockout.push({ name: '8강', ties: top.map((x, i) => makeTie(c, '8강', x, winners[LEAGUE_DIRECT - 1 - i], ahead(c.dates.qf), i)) });
+      for (const x of winners) { book(w, x, 'prize', euroPrize(c, 'qf')); note(x, '플레이오프', 'through', euroPrize(c, 'qf')); }
+      continue;
+    }
     if (round.name === '8강') {
       const sh = shuffle(winners, rng);
       const dates = c.dates.sf.map((d) => (d <= w.date ? addDays(w.date, 3) : d));
@@ -325,13 +428,15 @@ function winnerRewards(w: World, c: EuroComp) {
 /** 이 구단이 유럽 대회에서 어디까지 갔는지 */
 export function euroProgress(c: EuroComp, club: string): string | null {
   if (!c.entrants.includes(club)) return null;
+  const first = c.format === 'league' ? '리그 페이즈' : '조별리그';
   if (c.winner === club) return '우승';
   if (c.runnerUp === club) return '준우승';
   for (const r of c.knockout) {
     const t = r.ties.find((x) => x.a === club || x.b === club);
-    if (!t) return '조별리그 탈락';
+    if (!t && r.name === '플레이오프' && c.knockout.length > 1) continue;   // 8강 직행 (플레이오프를 건너뜀)
+    if (!t) return r.name === '플레이오프' && sortTable(c.groups[0].table).findIndex((x) => x.club === club) < LEAGUE_DIRECT ? '8강 직행' : `${first} 탈락`;
     if (t.winner && t.winner !== club) return `${r.name} 탈락`;
     if (!t.winner) return `${r.name} 진출`;
   }
-  return '조별리그';
+  return first;
 }

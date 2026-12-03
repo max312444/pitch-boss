@@ -108,7 +108,7 @@ export function createCups(w: World, rng: Rng): Record<string, Cup> {
     const prelim = n > p;
     const rounds = Math.log2(p) + (prelim ? 1 : 0);
     // 리그 경기 · 유럽 대회 예정일 (앞뒤 하루를 피한다)
-    const euroDays = Object.values(w.europe ?? {}).flatMap((e) => [...e.dates.group, ...e.dates.qf, ...e.dates.sf, e.dates.final]);
+    const euroDays = Object.values(w.europe ?? {}).flatMap((e) => [...e.dates.group, ...(e.dates.po ?? []), ...e.dates.qf, ...e.dates.sf, e.dates.final]);
     const leagueDates = new Set([...[T, S].flatMap((c) => c?.fixtures.map((f) => f.date) ?? []), ...euroDays]);
     const cup: Cup = { id: cupIdOf(nation), nation, season: T.season, entrants, dates: cupDates(T.season, rounds, leagueDates), rounds: [], fixtures: [] };
     if (prelim) {
