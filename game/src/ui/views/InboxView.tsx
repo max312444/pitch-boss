@@ -119,6 +119,11 @@ export function describe(e: GameEvent, w: World): { tag: string; tone: string; t
     case 'callup': {
       const names = e.players.map((id) => playerKo(id, w.players[id]?.name ?? id));
       const hurt = e.injured.map((id) => playerKo(id, w.players[id]?.name ?? id));
+      if (e.kind === 'continental') return { tag: '대표', tone: 'text-amber', title: `${e.cup} · 대표팀 차출 ${names.length}명`, body: `${names.join(', ')} · 대회 동안 구단 경기에 나올 수 없습니다 (나라가 일찍 떨어지면 일찍 돌아옴, 늦어도 ${(e.until ?? '').slice(5).replace('-', '/')})${hurt.length ? ` · 대회 중 부상: ${hurt.join(', ')}` : ''}` };
+      if (e.kind === 'back') {
+        const champ = (e.champions ?? []).map((id) => playerKo(id, w.players[id]?.name ?? id));
+        return { tag: '대표', tone: champ.length ? 'text-[#f2c94c]' : 'text-sky', title: `대표팀에서 복귀 ${names.length}명${champ.length ? ' · 대륙 대회 우승' : ''}`, body: `${names.join(', ')} · 체력은 떨어졌지만 경기 감각은 좋습니다${champ.length ? ` · 우승 멤버: ${champ.join(', ')} (사기 ↑)` : ''}${hurt.length ? ` · 부상 중: ${hurt.join(', ')}` : ''}` };
+      }
       return { tag: '대표', tone: hurt.length ? 'text-amber' : 'text-sky', title: `A매치 기간 · 대표팀 차출 ${names.length}명`, body: `${names.join(', ')} · 체력이 떨어져 돌아옵니다${hurt.length ? ` · 부상: ${hurt.join(', ')}` : ''}` };
     }
     case 'worldcup': {
@@ -219,7 +224,8 @@ export function describe(e: GameEvent, w: World): { tag: string; tone: string; t
       return { tag: '감독', tone: 'text-mid', title: c };
     }
     default:
-      return { tag: '알림', tone: 'text-mid', title: e.text.replace(/{p:([^}]+)}/g, (_, id: string) => playerKo(id, w.players[id]?.name ?? id)) };   // 엔진 알림의 {p:선수ID} → 한국어 이름
+      // 엔진 알림의 {p:선수ID} → 한국어 이름 (아카데미로 돌아간 선수도) · {c:구단ID} → 구단 이름
+      return { tag: '알림', tone: 'text-mid', title: e.text.replace(/{p:([^}]+)}/g, (_, id: string) => playerKo(id, w.players[id]?.name ?? w.academy?.players.find((x) => x.id === id)?.name ?? id)).replace(/{c:([^}]+)}/g, (_, id: string) => clubKo(id)) };
   }
 }
 

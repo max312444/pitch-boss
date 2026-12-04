@@ -10,7 +10,7 @@ const DROP = [
   'base', 'growth', 'hidden', 'stats', 'cupStats', 'intlStats', 'recentRatings', 'condition', 'fitness', 'morale', 'sharpness',
   'injury', 'suspension', 'yellowCount', 'loyalty', 'benchStreak', 'startStreak', 'unhappy', 'tlog', 'wage', 'contract', 'contractGen',
   'alt', 'dataAlt', 'retrain', 'retrainSaved', 'learned', 'bodyChange', 'boost', 'saga', 'precontract', 'loan', 'sellOn', 'addOn',
-  'buyout', 'buyoutClub', 'relClause', 'relClub', 'amort', 'amortEnd', 'lastFee', 'seedClubSeasons', 'seedOneClub', 'number', 'clubId', 'dev',
+  'buyout', 'buyoutClub', 'relClause', 'relClub', 'amort', 'amortEnd', 'lastFee', 'seedClubSeasons', 'seedOneClub', 'number', 'clubId', 'dev', 'away', 'cover',
 ] as const;
 
 /** 세이브에서 가볍게 줄일 선수: 지난 시즌 이전에 은퇴 (그 시즌 은퇴 소식 · 시즌 보고서는 그대로 보이게) */

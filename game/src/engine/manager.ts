@@ -36,6 +36,8 @@ export interface ManagerState {
   /** 답을 기다리는 이사회 이벤트 · 마지막 이벤트 날짜 · 약속 (유스 기용 · 이사회가 원하는 선수) · 다음 시즌 예산 감점 · 우승 보너스 */
   boardEvent?: import('./boardEvents').BoardEvent;
   lastBoardEvent?: string;
+  /** 차출 대비 제안을 이미 낸 묶음 · 날짜 ("W:2024-02-09", cover.ts) */
+  coverAsked?: string[];
   youthPledge?: { until: string; base: number };
   wanted?: { player: string; players?: string[]; until: string };
   /** 이사회 단기 목표 (30일 리그 경기당 승점 1.5) · 주급 줄이기 약속 · 연속 무패 · 연속 패배 */

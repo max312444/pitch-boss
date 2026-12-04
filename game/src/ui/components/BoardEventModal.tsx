@@ -1,7 +1,10 @@
 // 이사회 이벤트 선택 창 (스타 판매 요구 · 유스 기용 요구 · 이사회가 원하는 선수 · 감독 교체 소문 · 팬 시위)
 import type { World } from '../../engine/types';
 import { overall } from '../../engine/ratings';
-import { askingPrice, marketValue, wageDemand } from '../../engine/transfer';
+import { askingPrice, marketValue, wageDemand, wageRoom } from '../../engine/transfer';
+import { coverOffers, eurExact } from '../../engine/cover';
+import { academyOf } from '../../engine/academy';
+import { SPEC_KO, type SpecGroup } from '../../engine/squadSpec';
 import { PosTag } from './bits';
 import { OvrText } from './Scout';
 import { Crest } from './Crest';
@@ -15,6 +18,17 @@ export function boardEventText(w: World, kind: string, player?: string, players?
   const p = player ? w.players[player] : null;
   const name = p ? playerKo(p.id, p.name) : '';
   switch (kind) {
+    case 'cover': {
+      const ev = w.manager?.boardEvent?.kind === 'cover' ? w.manager.boardEvent : null;
+      if (!ev?.group) return { title: '이사회: "대표 차출로 자리가 모자랍니다"', body: '대표팀에 간 선수들 때문에 한 자리가 비었습니다.' };
+      const g = SPEC_KO[ev.group as SpecGroup];
+      const until = (ev.until ?? '').slice(5).replace('-', '/');
+      return {
+        title: `이사회: "대표 차출로 ${g} 자리가 모자랍니다"`,
+        body: `차출 선수를 빼면 ${g} ${ev.have}/${ev.need}명입니다 (보조 포지션 포함). 차출 선수는 늦어도 ${until} 에 돌아옵니다. ` +
+          (ev.mode === 'loan' ? '이적시장이 열려 있어 그날까지 단기 임대를 추진할 수 있습니다. 영구 영입이 아니라 주급 부담은 그 기간뿐입니다.' : '이적시장이 닫혀 있어 아카데미 선수를 그날까지 잠시 1군에 올릴 수 있습니다.'),
+      };
+    }
     case 'sellStar': return { title: `이사회: "${name}를 팔아 재정을 메우시오"`, body: `구단 잔고가 마이너스입니다. 이사회는 가장 값비싼 선수(시장 가치 ${p ? money(marketValue(w, p)) : '–'})를 팔기를 원합니다.` };
     case 'youth': return { title: '이사회: "유스 선수에게 기회를 주시오"', body: '이사회는 구단이 키운 젊은 선수들이 더 뛰기를 원합니다.' };
     case 'wanted': {
@@ -70,14 +84,54 @@ export function BoardEventModal() {
             </ul>
           )}
         </div>
-        <div className="space-y-2 px-4 sm:px-7 pb-7">
+        {ev.kind === 'cover' ? <CoverChoices /> : <div className="space-y-2 px-4 sm:px-7 pb-7">
           {ev.options.map((o) => (
             <button key={o.key} onClick={() => choose(o.key)} className="w-full rounded-xl bg-ink-900 px-4 py-3 text-left transition-colors hover:bg-ink-800">
               <div className="text-[14px] font-semibold">{o.label}</div>
             </button>
           ))}
-        </div>
+        </div>}
       </div>
+    </div>
+  );
+}
+
+/** 차출 대비 후보: 선수마다 주급 계산 (장부와 같은 방식: 남은 월요일 수 × 주급) · 주급 여유 변화 */
+function CoverChoices() {
+  const w = useWorld();
+  const ev = w.manager!.boardEvent!;
+  const choose = useGame((s) => s.boardChoose);
+  const offers = coverOffers(w, ev);
+  const room = wageRoom(w, w.userClubId);
+  const loan = ev.mode === 'loan';
+  const until = (ev.until ?? '').slice(5).replace('-', '/');
+  return (
+    <div className="space-y-2 px-4 sm:px-7 pb-7" data-testid="board-cover">
+      {offers.map((o) => {
+        const p = w.players[o.id] ?? academyOf(w).players.find((x) => x.id === o.id);
+        return (
+          <button key={o.id} onClick={() => choose(`p:${o.id}`)} className="w-full rounded-xl bg-ink-900 px-4 py-3 text-left transition-colors hover:bg-ink-800">
+            <div className="flex items-center gap-2">
+              <PosTag pos={o.pos} />
+              <span className="min-w-0 flex-1 truncate text-[14px] font-semibold">{loan ? '단기 임대' : '임시 콜업'} · {playerKo(o.id, o.name)}</span>
+              {p ? <OvrText w={w} p={p} className="text-[16px]" /> : <span className="tnum text-[16px] font-semibold">{o.ovr}</span>}
+            </div>
+            <div className="mt-1 text-[12px] text-lo">
+              {loan ? <span className="inline-flex items-center gap-1">{o.club && <Crest clubId={o.club} size={12} />}{clubKo(o.club ?? '')} · 임대료 없음 · 주급 100% 우리 구단</span> : <span>아카데미 · 계약 없이 그동안만 주급 · {until} 아카데미로 복귀</span>}
+            </div>
+            <div className="tnum mt-1.5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-[12px]">
+              <span className="text-lo">주급</span><span className="text-hi">{eurExact(o.wage)} / 주</span>
+              <span className="text-lo">기간</span><span className="text-hi">{until} 까지 · 주급 나가는 월요일 {o.weeks}번</span>
+              <span className="text-lo">총 주급</span><span className="font-semibold text-amber">{eurExact(o.wage)} × {o.weeks} = {eurExact(o.total)}</span>
+              <span className="text-lo">주급 여유</span><span className={room - o.wage < 0 ? 'text-red' : 'text-hi'}>{eurExact(room)} → {eurExact(room - o.wage)} / 주</span>
+            </div>
+          </button>
+        );
+      })}
+      <button onClick={() => choose('skip')} className="w-full rounded-xl bg-ink-900 px-4 py-3 text-left transition-colors hover:bg-ink-800">
+        <div className="text-[14px] font-semibold">지금 선수들로 버틴다</div>
+        <div className="mt-0.5 text-[12px] text-lo">추가 주급 없음 · 그 자리는 다른 포지션 선수가 메웁니다</div>
+      </button>
     </div>
   );
 }

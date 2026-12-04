@@ -1,7 +1,7 @@
 // 출전 시간과 충성도
 //  - 출전하면 충성도 ↑ (선발 > 교체 출전). 대신 체력은 떨어진다 (match.ts)
 //  - 뛸 수 있는데 못 나가면: 1~2경기는 유지, 연속 벤치가 길어질수록 점점 크게 ↓
-//  - 부상 · 징계(· 나중에 국가대표 차출)로 빠진 경기는 계산하지 않는다
+//  - 부상 · 징계 · 대륙 대회 차출 (callups.ts) 로 빠진 경기는 계산하지 않는다
 //  - 야망이 큰 선수일수록 벤치에 더 민감, 충성도가 낮아지면 사기도 떨어진다
 import { ROLE_EXPECT, ROLE_KO, ROLE_PROMISE, roleOf } from './roles';
 import type { PlayerState, World } from './types';
@@ -55,8 +55,8 @@ export function updatePlaytime(w: World, clubs: string[], minutes: Record<string
         p.startStreak = startedIds.has(id) ? (p.startStreak ?? 0) + 1 : 0;
       } else {
         p.startStreak = 0;
-        // 부상 · 징계로 못 뛴 경기는 제외
-        if (p.injury || p.suspension > 0) continue;
+        // 부상 · 징계 · 대표팀 차출로 못 뛴 경기는 제외
+        if (p.injury || p.suspension > 0 || p.away) continue;
         p.benchStreak += 1;
         const ambition = 0.6 + p.hidden.ambition / 25;           // 0.64 ~ 1.4
         // 내 구단: 약속한 역할의 출전 기대치 × 약속 배율 (핵심 · 주전은 더 민감, 로테이션 · 백업은 덜)

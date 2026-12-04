@@ -199,6 +199,8 @@ export function PlayerPanel({ p, age, ko, nation, actions, club, sheet }: { p: P
         </div>
         {p.cupStats?.apps ? <div className="mt-2 text-center text-[11px] text-lo">리그 기록 · 컵 대회 {p.cupStats.apps}경기 {p.cupStats.goals}골 {p.cupStats.assists}도움</div> : null}
         {p.intlStats?.apps ? <div className="mt-1 text-center text-[11px] text-sky">세계 대회 {p.intlStats.apps}경기 {p.intlStats.goals}골 {p.intlStats.assists}도움</div> : null}
+        {p.caps?.apps ? <div className="mt-1 text-center text-[11px] text-sky" title="이 게임에서 뛴 A매치 (실제 통산 기록 아님)">A매치 (이 게임) {p.caps.apps}경기 {p.caps.goals}골</div> : null}
+        {p.away ? <div className="mt-1 text-center text-[11px] font-semibold text-sky">{p.away.label} 대표 차출 중 · {p.away.until.slice(5).replace('-', '/')} 복귀 예정</div> : null}
       </div>
 
       {compact && (

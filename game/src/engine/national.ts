@@ -79,7 +79,7 @@ export function intlBreaks(season: string): string[] {
 
 /**
  * A매치 기간 차출 (그날 하루): 나라마다 상위 23명. 체력 −10 ~ −25 (경기 · 이동), 부상 1.5%, 경기 감각 +6.
- * 내 구단 선수가 뽑히면 받은편지함 소식
+ * 내 구단 선수가 뽑히면 받은편지함 소식. 두 경기 (토 · 화): 나라 안 상위 11명은 대개 뛰고 나머지는 가끔 → A매치 기록 (caps)
  */
 export function intlBreakDay(w: World, rng: Rng): GameEvent[] {
   if (!intlBreaks(w.season).includes(w.date)) return [];
@@ -88,7 +88,8 @@ export function intlBreakDay(w: World, rng: Rng): GameEvent[] {
   const nations = new Set(Object.values(w.players).filter((p) => p.clubId && !p.retired).map((p) => p.nation));
   for (const nation of nations) {
     if (w.intl && nation === w.intl.nation) continue;   // 세계 대회 모드: 내 나라는 실제 경기로
-    for (const p of selectSquad(w, nation, 23)) {
+    selectSquad(w, nation, 23).forEach((p, rank) => {
+      for (let g = 0; g < 2; g++) if (rng.chance(rank < 11 ? 0.85 : 0.35)) playCap(p, rng);
       p.fitness = Math.max(40, p.fitness - rng.int(10, 25));
       p.sharpness = Math.min(100, p.sharpness + 6);
       if (rng.chance(0.015 * (0.6 + p.hidden.injuryProne / 20))) {
@@ -97,8 +98,17 @@ export function intlBreakDay(w: World, rng: Rng): GameEvent[] {
         if (p.clubId === w.userClubId) { hurt.push(p.id); events.push({ type: 'injury', date: w.date, player: p.id, club: p.clubId, days, label: '대표팀 경기 중 부상' }); }
       }
       if (p.clubId === w.userClubId) mine.push(p.id);
-    }
+    });
   }
   if (mine.length) events.push({ type: 'callup', date: w.date, players: mine, injured: hurt });
   return events;
+}
+
+/** 포지션 묶음별 A매치 한 경기 득점 확률 */
+const CAP_GOAL: Record<string, number> = { GK: 0, DF: 0.04, MF: 0.12, FW: 0.3 };
+/** A매치 한 경기 출전 기록 */
+export function playCap(p: PlayerState, rng: Rng) {
+  const c = (p.caps ??= { apps: 0, goals: 0 });
+  c.apps++;
+  if (rng.chance(CAP_GOAL[posGroup(p.pos)] ?? 0.05)) c.goals++;
 }

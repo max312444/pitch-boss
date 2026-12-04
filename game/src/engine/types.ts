@@ -125,6 +125,12 @@ export interface PlayerState {
   stats: SeasonStats;
   /** 이번 시즌 컵 대회 기록 (리그 기록과 따로) */
   cupStats?: { apps: number; goals: number; assists: number };
+  /** 대표팀 차출로 구단을 떠나 있음 (겨울 대륙 대회, callups.ts): until 날까지 구단 경기에 못 나옴 */
+  away?: { until: string; label: string; /** 대회에서 간 곳 (0 조별리그 ~ 5 우승) */ stage?: number };
+  /** 차출 대비로 잠시 온 선수 (cover.ts): 단기 임대 (loan) · 유스 임시 콜업 (youth). until 날 원래 자리로. group = 메우는 묶음 */
+  cover?: { until: string; kind: 'loan' | 'youth'; club: string; group: string; since: string };
+  /** 이 게임에서 쌓은 A매치 기록 (A매치 기간 · 대륙 대회, 시즌이 바뀌어도 이어짐. 실제 통산 기록 아님) */
+  caps?: { apps: number; goals: number };
   /** 세계 대회 기록 (대회가 있는 시즌) */
   intlStats?: { apps: number; goals: number; assists: number };
   /** 지난 시즌 기록 (시즌이 끝날 때 쌓임) */
@@ -306,7 +312,9 @@ export type GameEvent =
   | { type: 'youth'; date: string; players: string[]; star?: string }
   | { type: 'retrain'; date: string; player: string; pos: Position }
   | { type: 'academy'; date: string; /** 입단 선수 번호 */ joined: string[]; /** 떠난 선수 이름 */ left: string[]; star?: string }
-  | { type: 'callup'; date: string; players: string[]; injured: string[] }
+  | { type: 'callup'; date: string; players: string[]; injured: string[];
+      /** 없으면 A매치 기간 (하루). continental = 겨울 대륙 대회로 떠남 · back = 대륙 대회에서 돌아옴 (callups.ts) */
+      kind?: 'continental' | 'back'; cup?: string; until?: string; champions?: string[] }
   | { type: 'worldcup'; date: string; year: number; result: 'start' | 'champion'; nation: string; players?: string[]; text?: string; scorer?: string };
 
 /** 은퇴 소식 (내 구단 선수 · 스타 선수) */

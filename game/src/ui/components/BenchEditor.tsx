@@ -1,7 +1,7 @@
 // 후보 명단 고치기 (전술 · 경기 준비 공통): 후보에서 빼기 (✕) · 명단 밖 선수 넣기 (+)
 //  선발 ↔ 후보 교체는 피치의 자리를 눌러 그 자리에 넣을 선수를 고르면 된다
 import type { PlayerState } from '../../engine/types';
-import { available } from '../../engine/squad';
+import { available, unavailableKo } from '../../engine/squad';
 import { playerKo } from '../../data/db';
 import { ConditionIcon, FitnessBar, PosTag } from './bits';
 
@@ -14,7 +14,7 @@ export function BenchEditor({ squad, starters, bench, size, onChange }: {
   const row = (p: PlayerState, action: React.ReactNode) => (
     <div key={p.id} className="flex items-center gap-2 py-1.5 text-[13px]">
       <PosTag pos={p.pos} />
-      <span className="min-w-0 flex-1 truncate">{playerKo(p.id, p.name)}{!available(p) && <span className="ml-2 text-[11px] text-red">{p.injury ? '부상' : '징계'}</span>}</span>
+      <span className="min-w-0 flex-1 truncate">{playerKo(p.id, p.name)}{!available(p) && <span className="ml-2 text-[11px] text-red">{unavailableKo(p)}</span>}</span>
       <ConditionIcon value={p.condition} />
       <FitnessBar value={p.fitness} />
       {action}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Position } from '../../data/types';
-import { available, famOf, FORMATIONS, isCustom, matchRules, MAX_CUSTOM, pickLineup } from '../../engine/squad';
+import { available, unavailableKo, famOf, FORMATIONS, isCustom, matchRules, MAX_CUSTOM, pickLineup } from '../../engine/squad';
 import type { Instr } from '../../engine/types';
 import { attr } from '../../engine/ratings';
 import { placeXY, ZONES } from '../../engine/placement';
@@ -182,7 +182,7 @@ export function TacticsView() {
                     <span className="min-w-0 flex-1 truncate">
                       {playerKo(p.id, p.name)}
                       {where >= 0 && <span className="ml-2 text-[12px] text-lo">선발 {slots[where]}</span>}
-                      {!ok && <span className="ml-2 text-[12px] text-red">{p.injury ? '부상' : '징계'}</span>}
+                      {!ok && <span className="ml-2 text-[12px] text-red">{unavailableKo(p)}</span>}
                     </span>
                     <ConditionIcon value={p.condition} />
                     <FitnessBar value={p.fitness} />

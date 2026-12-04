@@ -4,6 +4,8 @@ import { overall, formAvg } from '../../engine/ratings';
 import { ageOn } from '../../engine/condition';
 import { clubKo, nations, playerKo } from '../../data/db';
 import { chemistry } from '../../engine/chemistry';
+import { callupShort, SPEC_KO } from '../../engine/squadSpec';
+import { eurExact } from '../../engine/cover';
 import { currentLineup, matchRules } from '../../engine/squad';
 import { unrestReasons } from '../../engine/loyalty';
 import { chemTone, LockerRoom } from '../components/LockerRoom';
@@ -110,6 +112,24 @@ export function SquadView() {
             </button>
           );
         })()}
+        {(() => {
+          // 대표 차출 중일 때만: 남은 선수로 차출 대비 기준 (squadSpec.ts) 에 모자란 자리 · 잠시 온 선수 주급
+          const away = rows.filter((r) => r.p.away).length;
+          if (!away) return null;
+          const short = callupShort(w, w.userClubId);
+          const covers = rows.filter((r) => r.p.cover);
+          const coverWage = covers.reduce((s, r) => s + r.p.wage, 0);
+          return (
+            <div className={`mb-3 shrink-0 rounded-lg border px-4 py-2.5 text-[13px] ${short.length ? 'border-amber/40 bg-amber/10' : 'border-line bg-ink-850'}`}
+              title="차출 대비 기준: 스트라이커 3 · 윙어 4 · 중앙 미드필더 6 · 수비수 7 · 골키퍼 2 (보조 포지션 포함, 차출 선수 제외)">
+              <span className="font-semibold text-sky">대표 차출 {away}명</span>
+              {short.length
+                ? <span className="text-amber"> · 남은 선수로 모자란 자리: {short.map((s) => `${SPEC_KO[s.g]} ${s.have}/${s.need}`).join(' · ')}</span>
+                : <span className="text-mid"> · 남은 선수로 모든 자리를 채울 수 있습니다</span>}
+              {covers.length ? <span className="text-mid"> · 잠시 온 선수 {covers.length}명 주급 합계 {eurExact(coverWage)}/주</span> : null}
+            </div>
+          );
+        })()}
         {locker && <LockerRoom onClose={() => setLocker(false)} />}
 
         <div data-tour="squad-filter" className="mb-3 flex shrink-0 items-center gap-1 overflow-x-auto lg:flex-wrap lg:overflow-visible">
@@ -168,6 +188,8 @@ export function SquadView() {
                         <span className="font-semibold text-hi">{ko}</span>
                         {p.injury && <span title={`${p.injury.label} · ${p.injury.days}일`} className="rounded bg-red/15 px-1 text-[11px] font-semibold text-red">부상 {p.injury.days}일</span>}
                         {p.suspension > 0 && <span className="rounded bg-amber/15 px-1 text-[11px] font-semibold text-amber">징계 {p.suspension}</span>}
+                        {p.away && <span title={`${p.away.label} · ${p.away.until.slice(5).replace('-', '/')} 복귀 예정`} className="rounded bg-sky/15 px-1 text-[11px] font-semibold text-sky">대표 차출 ~{p.away.until.slice(5).replace('-', '/')}</span>}
+                        {p.cover && <span title={`차출 대비 · 주급 ${eurExact(p.wage)}/주 · ${p.cover.until.slice(5).replace('-', '/')} ${p.cover.kind === 'loan' ? '원소속 구단으로' : '아카데미로'} 복귀`} className="rounded bg-neon/10 px-1 text-[11px] font-semibold text-neon">{p.cover.kind === 'loan' ? '단기 임대' : '임시 콜업'} ~{p.cover.until.slice(5).replace('-', '/')}</span>}
                         {p.traits.map((id) => { const tr = TRAIT.get(id); return tr && <span key={id} title={tr.how} className={`rounded px-1 text-[11px] font-semibold ${tr.kind === 'positive' ? 'bg-neon/10 text-neon' : tr.kind === 'negative' ? 'bg-red/15 text-red' : 'bg-amber/15 text-amber'}`}>{tr.ko}</span>; })}
                         {p.precontract ? <span title={`${clubKo(p.precontract.club)}와 사전 계약 · 시즌 끝에 떠남`} className="rounded bg-red/15 px-1 text-[11px] font-semibold text-red">보스만 이적 예정</span>
                           : expiring(w, p) && <span title={`계약 ${p.contract} 만료`} className="rounded bg-amber/15 px-1 text-[11px] font-semibold text-amber">계약 만료 임박</span>}

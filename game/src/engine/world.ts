@@ -45,6 +45,8 @@ import { createCups, cupDay, shootout } from './cup';
 import { createEurope, euroDay, onEuroResult } from './europe';
 import { createWorldCup, onWorldCupResult, worldCupDay } from './worldcup';
 import { intlBreakDay } from './national';
+import { continentalDay } from './callups';
+import { coverDay, endCovers } from './cover';
 import { effectiveTraining, recoveryFactor, trainingInjuryChance, trainingMonth } from './training';
 import { academyFill } from './youth';
 
@@ -366,6 +368,9 @@ export function advanceDay(w: World): GameEvent[] {
   // 세계 대회 · A매치 기간 차출
   events.push(...worldCupDay(w));
   events.push(...intlBreakDay(w, rng));
+  events.push(...endCovers(w));             // 차출 대비 단기 임대 · 유스 임시 콜업 끝 (주급이 빠지기 전)
+  events.push(...continentalDay(w, rng));   // 겨울 대륙 대회 (아프리카 · 아시아) 차출 · 복귀
+  events.push(...coverDay(w));              // 차출로 모자란 자리: 이사회 제안 (내 구단) · 자동 대책 (AI)
   // 리그 종료 (플레이오프까지 모두 끝난 리그)
   for (const comp of Object.values(w.competitions)) {
     if (!comp.fixtures.some((f) => !f.result) && !w.inbox.some((e) => e.type === 'seasonEnd' && e.league === comp.id && e.date >= comp.fixtures.reduce((a, f) => (f.date < a ? f.date : a), '9999'))) {   // 이번 시즌 첫 경기 뒤에 나온 알림만 (지난 시즌 플레이오프가 8월에 끝나도 헷갈리지 않게)

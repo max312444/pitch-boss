@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useGame } from '../../store/game';
 import { useWorld } from '../hooks';
 import { clubKo, playerKo } from '../../data/db';
-import { FORMATIONS, available, famOf, matchRules } from '../../engine/squad';
+import { FORMATIONS, available, unavailableKo, famOf, matchRules } from '../../engine/squad';
 import { BenchEditor } from '../components/BenchEditor';
 import { unrestReasons } from '../../engine/loyalty';
 import { FamBar } from '../views/TacticsView';
@@ -191,7 +191,7 @@ export function MatchPrep() {
                         {name(p.id)}
                         {where >= 0 && <span className="ml-2 text-[12px] text-lo">선발 {slots[where]}</span>}
                         {where < 0 && d.bench.includes(p.id) && <span className="ml-2 text-[12px] text-lo">후보</span>}
-                        {!ok && <span className="ml-2 text-[12px] text-red">{p.injury ? '부상' : '징계'}</span>}
+                        {!ok && <span className="ml-2 text-[12px] text-red">{unavailableKo(p)}</span>}
                         {p.unhappy && <span className="ml-2 text-[12px] text-amber">불만: {unrestReasons(w, p)[0] ?? '출전 시간'}</span>}
                       </span>
                       <ConditionIcon value={p.condition} />

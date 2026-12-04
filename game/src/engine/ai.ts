@@ -11,7 +11,7 @@ const DEFENSIVE = ['4-2-3-1', '4-1-4-1', '4-5-1', '5-3-2', '5-4-1', '4-4-1-1'];
 
 /** 주전 11명 평균 능력 */
 export function teamStrength(w: World, clubId: string): number {
-  const top = w.clubs[clubId].squad.map((id) => w.players[id]).filter((p) => !p.injury && p.suspension === 0)
+  const top = w.clubs[clubId].squad.map((id) => w.players[id]).filter((p) => !p.injury && p.suspension === 0 && !p.away)
     .map(overall).sort((a, b) => b - a).slice(0, 11);
   return top.reduce((a, b) => a + b, 0) / Math.max(1, top.length);
 }

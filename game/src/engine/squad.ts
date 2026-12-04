@@ -89,8 +89,10 @@ export function trainFamiliarity(c: { tactics: { formation: string }; formFam?: 
 }
 export const famMult = (fam: number) => 0.94 + 0.06 * (fam / 100);
 
-/** 뛸 수 있는 선수 (부상 · 징계 · 출전 거부 태업이면 불가) */
-export const available = (p: PlayerState) => !p.injury && p.suspension === 0 && (p.saga?.stage ?? 0) < 3;
+/** 뛸 수 있는 선수 (부상 · 징계 · 출전 거부 태업 · 대륙 대회 차출이면 불가) */
+export const available = (p: PlayerState) => !p.injury && p.suspension === 0 && (p.saga?.stage ?? 0) < 3 && !p.away;
+/** 못 뛰는 이유 (화면 표시) */
+export const unavailableKo = (p: PlayerState) => (p.injury ? '부상' : p.suspension > 0 ? '징계' : p.away ? '대표 차출' : '태업');
 
 export interface Lineup {
   formation: string;

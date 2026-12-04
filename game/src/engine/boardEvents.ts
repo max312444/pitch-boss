@@ -17,10 +17,15 @@ import { askingPrice, marketValue, playerWillJoin, rankInClub, wageDemand, wageR
 import { saleTag } from './market';
 import { needOf, UNITS } from './analysis';
 import { clubRevenue as revenueOf, wageBillOf } from './finance';
+import { resolveCover } from './cover';
 
-export type BoardEventKind = 'sellStar' | 'youth' | 'wanted' | 'rumour' | 'protest' | 'sponsor' | 'tour' | 'charity' | 'meeting' | 'ticket' | 'dinner' | 'formPledge' | 'wageCut';
-/** players: 이사회가 원하는 선수 후보 (wanted, 최대 3명 · 한 명만 데려와도 성공) */
-export interface BoardEvent { kind: BoardEventKind; date: string; player?: string; players?: string[]; options: { key: string; label: string; hint: string }[] }
+export type BoardEventKind = 'sellStar' | 'youth' | 'wanted' | 'rumour' | 'protest' | 'sponsor' | 'tour' | 'charity' | 'meeting' | 'ticket' | 'dinner' | 'formPledge' | 'wageCut' | 'cover';
+/** players: 이사회가 원하는 선수 후보 (wanted, 최대 3명 · 한 명만 데려와도 성공) · 차출 대비 후보 (cover, cover.ts) */
+export interface BoardEvent {
+  kind: BoardEventKind; date: string; player?: string; players?: string[]; options: { key: string; label: string; hint: string }[];
+  /** cover: 모자란 묶음 · 차출 선수가 돌아오는 날 · 단기 임대 / 유스 임시 콜업 · 남은 인원 / 기준 */
+  group?: string; until?: string; mode?: 'loan' | 'youth'; have?: number; need?: number;
+}
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const addDays = (d: string, n: number) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
@@ -220,6 +225,7 @@ export function resolveBoardEvent(w: World, key: string): GameEvent[] {
   const p = ev.player ? w.players[ev.player] : null;
   const say = (text: string): GameEvent[] => [{ type: 'info', date: w.date, text }];
   switch (ev.kind) {
+    case 'cover': return say(resolveCover(w, ev, key));
     case 'sellStar':
       if (key === 'accept') { if (p && !(w.transferList ?? []).includes(p.id)) w.transferList = [...(w.transferList ?? []), p.id]; addRelation(w, 8); addFanMood(w, -4); return say("이사회가 팔라고 한 선수를 이적 명단에 올렸습니다 (이사회 관계 +)"); }
       addRelation(w, -12); m.budgetPenalty = 0.9; return say('이사회 요구를 거절했습니다 · 다음 시즌 예산이 줄어듭니다');

@@ -15,6 +15,7 @@ import { newPlayer } from './world';
 import { overall } from './ratings';
 import { withinRules } from './rules';
 import { wageForAbility } from './transfer';
+import { specGroup, type SpecGroup } from './squadSpec';
 
 /** 포지션별 능력치 편차 (데이터 파이프라인 모델과 같은 값) */
 const OFFSET: Record<string, Partial<Record<AttrKey, number>>> = {
@@ -79,7 +80,7 @@ export interface YouthIntake { club: string; players: string[] }
 /**
  * 시즌 시작 때 유스 입단. clubs = 이번에 유스를 받을 구단 (다음 시즌 데이터가 없는 리그의 구단)
  */
-export function youthIntake(w: World, clubs: ClubState[], season: string, maxSquad: number, opts: { count?: number; academy?: boolean; group?: string } = {}): YouthIntake[] {
+export function youthIntake(w: World, clubs: ClubState[], season: string, maxSquad: number, opts: { count?: number; academy?: boolean; group?: string; spec?: SpecGroup } = {}): YouthIntake[] {
   const out: YouthIntake[] = [];
   const pools = namePools(w);
   const y = +season.slice(0, 4);
@@ -91,7 +92,7 @@ export function youthIntake(w: World, clubs: ClubState[], season: string, maxSqu
     if (lg) (nationsOf.get(lg) ?? nationsOf.set(lg, []).get(lg)!).push(p.nation);
   }
   for (const club of clubs) {
-    const rng = createRng((w.seed ^ hashSeed(`youth:${season}:${club.id}:${w.date}${opts.group ? `:${opts.group}:${club.squad.length}` : ''}`)) >>> 0);
+    const rng = createRng((w.seed ^ hashSeed(`youth:${season}:${club.id}:${w.date}${opts.group || opts.spec ? `:${opts.group ?? opts.spec}:${club.squad.length}` : ''}`)) >>> 0);
     const n = opts.count ?? clamp(2 + (club.reputation >= 80 ? 1 : 0) + (rng.chance(0.4) ? 1 : 0), 2, 4);
     const made: string[] = [];
     for (let i = 0; i < n && club.squad.length < maxSquad; i++) {
@@ -99,7 +100,7 @@ export function youthIntake(w: World, clubs: ClubState[], season: string, maxSqu
       const counts: Record<string, number> = { GK: 0, DF: 0, MF: 0, FW: 0 };
       for (const id of club.squad) counts[GROUP[w.players[id].pos]]++;
       const short = Object.keys(MIN_GROUP).filter((g) => counts[g] < MIN_GROUP[g]);
-      const cands = POSITIONS.filter(([pos]) => opts.group ? GROUP[pos] === opts.group : !short.length || short.includes(GROUP[pos]));
+      const cands = POSITIONS.filter(([pos]) => opts.spec ? specGroup(pos) === opts.spec : opts.group ? GROUP[pos] === opts.group : !short.length || short.includes(GROUP[pos]));
       const pos: Position = opts.academy && counts.GK === 0 ? 'GK' : rng.weighted(cands, ([, wt]) => wt)[0];
       const potential = rollPotential(club.reputation, rng, facilityLevel(club, 'youth'));
       const age = rng.int(16, 18);
