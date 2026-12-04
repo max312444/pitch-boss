@@ -131,7 +131,9 @@ function ageAttributes(p: PlayerState, age: number, rng: Rng) {
   }
 }
 
-const retireChance = (age: number, ovrish: number) => (age < 33 ? 0 : age < 35 ? 0.15 : age < 37 ? 0.45 : age < 39 ? 0.8 : 1) * (ovrish > 80 ? 0.6 : 1);
+/** 능력치 평균 (은퇴 확률에 씀) */
+export const baseAvg = (p: PlayerState) => Object.values(p.base).reduce((a, b) => a + (b ?? 0), 0) / Math.max(1, Object.keys(p.base).length);
+export const retireChance = (age: number, ovrish: number) => (age < 33 ? 0 : age < 35 ? 0.15 : age < 37 ? 0.45 : age < 39 ? 0.8 : 1) * (ovrish > 80 ? 0.6 : 1);
 
 /**
  * 2) 다음 시즌 시작. next에는 다음 시즌 데이터가 있는 리그만 들어 있다 (없으면 빈 leagues → 성장 엔진).
@@ -333,7 +335,7 @@ export function startNextSeason(w: World, next: SeasonInput): SeasonReport {
     // 은퇴: 다음 시즌 데이터에 없고 나이가 많으면 확률적으로
     // 자유계약으로 시즌을 넘긴 선수: 29세 이상 · 또는 22세 이상이면서 능력 62 미만이면 은퇴 (FA 가 끝없이 쌓이지 않게)
     const faDone = !p.clubId && !d && (age >= 29 || (age >= 22 && overall(p) < 62));
-    if (faDone || (!d && rng.chance(retireChance(age, Object.values(p.base).reduce((a, b) => a + (b ?? 0), 0) / Math.max(1, Object.keys(p.base).length))))) {
+    if (faDone || (!d && rng.chance(retireChance(age, baseAvg(p))))) {
       // 은퇴 소식: 내 구단 선수 · 스타 선수 (전성기 능력 82 이상, 수상 경력, 레전드 호칭)
       const ovr = overall(p);
       const mine = p.clubId === w.userClubId;

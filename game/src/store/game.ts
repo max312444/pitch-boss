@@ -98,6 +98,7 @@ import type { Ceremony } from '../ui/components/TransferCeremony';
 import { startRetrain, stopRetrain } from '../engine/retrain';
 import { academyOn, academySeason, promote, releaseAcademy } from '../engine/academy';
 import { MAX_SQUAD } from '../engine/season';
+import { markTipSeen } from '../engine/tips';
 import type { Award } from '../engine/awards';
 
 /** 시즌 데이터 불러오기: 그 시즌 데이터가 있는 1부 · 2부 리그 전부 */
@@ -254,6 +255,8 @@ interface GameStore {
   /** 내 선수 재계약 제안 */
   precontract(playerId: string, wage: number, years: number, role?: Role, clause?: number): { ok: boolean; reason: string; left?: number; broken?: boolean };
   clearDeadline(): void;
+  /** 이적시장 팁 닫기 (같은 팁은 다시 안 띄움) */
+  seeTip(key: string): void;
   setCaptain(playerId: string | null): void;
   holdMeeting(): { ok: boolean; text: string };
   renew(playerId: string, wage: number, years: number, clause?: number, rel?: number): { ok: boolean; reason: string; left?: number; broken?: boolean };
@@ -1076,6 +1079,11 @@ export const useGame = create<GameStore>((set, get) => {
       w.inbox.push({ type: 'locker', date: w.date, kind: r.ok ? 'meetingOk' : 'meetingBad', players: [] });
       autosave(w); bump();
       return r;
+    },
+
+    seeTip(key) {
+      markTipSeen(get().world!, key);
+      bump();
     },
 
     clearDeadline() {

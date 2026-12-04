@@ -56,17 +56,23 @@ export function buyoutWageFactor(w: World, p: PlayerState, clause: number): numb
  *  - 데려가는 구단: 그 선수가 주전급인 구단(수준 −3 이상) 중 이적 예산 · 주급 · 재정 규정을 감당하고 선수도 가고 싶어 하는 곳, 명성이 가장 높은 곳
  *  - 하루 최대 1명
  */
+/** 다른 구단이 이 선수 바이아웃을 하루에 낼 확률 (바이아웃 ÷ 시장 가치). 이적시장 팁 (tips.ts) 도 같은 값 */
+export function buyoutDailyChance(w: World, p: PlayerState): number {
+  const clause = buyoutOf(w, p);
+  if (clause <= 0) return 0;
+  const r = clause / valueOf(w, p);
+  return r <= 1.3 ? 0.02 : r <= 2 ? 0.004 : r <= 3 ? 0.0008 : 0;
+}
+
 export function aiBuyoutRaids(w: World, rng: Rng): GameEvent[] {
   const me = w.clubs[w.userClubId];
   if (!me || w.intl) return [];
   for (const id of me.squad) {
     const p = w.players[id];
     if (p.loan || p.precontract) continue;
-    const clause = buyoutOf(w, p);
-    if (clause <= 0) continue;
-    const r = clause / valueOf(w, p);
-    const chance = r <= 1.3 ? 0.02 : r <= 2 ? 0.004 : r <= 3 ? 0.0008 : 0;
+    const chance = buyoutDailyChance(w, p);
     if (!chance || !rng.chance(chance)) continue;
+    const clause = buyoutOf(w, p);
     const ovr = overall(p);
     const wage = wageDemand(w, p);
     const club = Object.values(w.clubs)

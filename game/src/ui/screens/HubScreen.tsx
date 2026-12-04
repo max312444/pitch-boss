@@ -31,6 +31,7 @@ import { RetireNews } from '../components/RetireNews';
 import { SearchModals } from '../components/SearchModals';
 import { RenewalRequests } from '../components/RenewalRequests';
 import { DeadlineAlert } from '../components/DeadlineAlert';
+import { TipFloat } from '../components/TipFloat';
 import { NewsView } from '../views/NewsView';
 
 const TITLES: Record<HubTab, string> = {
@@ -75,6 +76,7 @@ export function HubScreen() {
       <RetireNews />
       <SearchModals />
       <RenewalRequests />
+      <TipFloat />
       <DeadlineAlert />
       <JobModal />
       <IntlJobModal />

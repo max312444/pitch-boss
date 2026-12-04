@@ -38,6 +38,8 @@ export interface ManagerState {
   lastBoardEvent?: string;
   /** 차출 대비 제안을 이미 낸 묶음 · 날짜 ("W:2024-02-09", cover.ts) */
   coverAsked?: string[];
+  /** 이적시장 팁: 이미 보여 준 팁 열쇠 (tips.ts) */
+  tipsSeen?: string[];
   youthPledge?: { until: string; base: number };
   wanted?: { player: string; players?: string[]; until: string };
   /** 이사회 단기 목표 (30일 리그 경기당 승점 1.5) · 주급 줄이기 약속 · 연속 무패 · 연속 패배 */
